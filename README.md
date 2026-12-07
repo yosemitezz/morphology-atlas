@@ -5,6 +5,10 @@
 - [完整线上演示](https://morphology-anatomy-atlas.yosemitenb667.chatgpt.site)
 - [在线上肢地图](https://morphology-anatomy-atlas.yosemitenb667.chatgpt.site/shoulder.html?view=map&region=shoulder)
 
+## 在 GitHub Codespaces 预览
+
+在仓库的 **Code → Codespaces** 中新建工作区。环境启动后会自动运行预览服务器。在 VS Code 的 **Ports** 面板打开 **Morphology Atlas（8000）**，即可浏览上肢地图和肩关节课。无需把转发端口设成 Public。
+
 ## 本地运行
 
 在仓库根目录运行：
