@@ -1,17 +1,20 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>解剖台 · 形态 Atlas</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="workstation.css"><link rel="stylesheet" href="atlas-interface.css"><link rel="stylesheet" href="atlas-search.css"><link rel="stylesheet" href="atlas-glass.css"><link rel="stylesheet" href="shoulder-brand.css"><link rel="stylesheet" href="atlas-workspace.css">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>解剖台 · 形态 Atlas</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="workstation.css"><link rel="stylesheet" href="atlas-interface.css"><link rel="stylesheet" href="atlas-search.css"><link rel="stylesheet" href="atlas-glass.css"><link rel="stylesheet" href="shoulder-brand.css"><link rel="stylesheet" href="atlas-workspace.css"><link rel="stylesheet" href="study-access.css"><link rel="stylesheet" href="liquid-atlas.css">
 <link rel="modulepreload" href="vendor/three.core.min.js"><link rel="modulepreload" href="vendor/three.module.min.js">
-</head>
-<body>
+<link rel="stylesheet" href="atlas-edition.css"><script type="module" src="atlas-lang.js"></script><script>try{const l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('atlas-language');if(l==='en')document.documentElement.lang='en'}catch{}</script></head>
+<body class="atlas-desk">
 <header class="top">
   <a class="brand" href="./" aria-label="形态 Atlas 首页"><span class="atlas-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>形态 Atlas</b></a>
   <span class="workspace-name">解剖台</span>
-  <div class="headerEnd">
+  <div class="headerEnd"><div class="language-switch" role="group" aria-label="Language / 语言" translate="no"><button type="button" lang="zh-CN" data-language="zh" aria-label="中文" aria-pressed="true">中</button><button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false">EN</button></div>
     <button id="catalogToggle" type="button" aria-controls="explorer" aria-expanded="false">模型目录</button>
     <details class="atlas-menu" id="toolsMenu"><summary aria-label="学习资料与帮助" title="学习资料与帮助">•••</summary>
       <div class="menu-panel">
         <button type="button" id="libraryTab">学习库</button>
         <button type="button" id="shortcuts">操作说明</button>
+        <label class="menu-pref"><input type="checkbox" id="autoReveal" checked>自动淡化遮挡</label>
+        <label class="menu-pref" hidden><input type="checkbox" id="haptics">点选时振动</label>
+        <button type="button" id="offlineOpen">离线学习</button>
         <button type="button" id="about">图谱来源</button>
       </div>
     </details>
@@ -20,15 +23,20 @@
 <main class="workspace">
 <aside class="left" id="explorer" aria-label="标本目录"><div class="mobilehead"><b>标本目录</b><button data-close>关闭</button></div>
 <div class="panelpad"><div class="panelTitle"><h2>模型目录</h2><i class="symbol">layers</i></div><select id="specimen" aria-label="选择模型"><option value="neuro">神经肌骨 · 全身模型</option><option value="male">成年男性 · 全身</option><option value="female">成年女性 · 器官</option><option value="carpal">右手骨 · CT 重建</option><option value="scan">躯干 CT · 同源三维分割</option></select>
-<label class="search"><i class="symbol">search</i><input id="find" placeholder="搜索结构或英文名" aria-label="搜索中英文结构名" autocomplete="off"><kbd>/</kbd></label>
+<div class="search" role="search"><i class="symbol" aria-hidden="true">search</i><input id="find" placeholder="搜索结构或英文名" aria-label="搜索中英文结构名" autocomplete="off" enterkeyhint="search"><kbd>/</kbd><button type="button" class="clear-query" aria-label="清空搜索" aria-controls="find">×</button></div>
 <details class="quality-fold"><summary>模型设置</summary><div class="qualityBar"><div class="qualityOptions"><label for="quality">模型精度</label><select id="quality" aria-label="模型精度"><option value="auto">自动精细</option><option value="high">高精模型</option><option value="base">标准模型</option></select></div><label id="contactOption" class="contactOption" title="在可见骨中载入同一高精版本的静态修整骨面；源标本可随时恢复。"><input type="checkbox" id="contactClean">静态骨面修整</label></div><span id="detailBadge"></span></details>
+<div class="search-facets" id="searchFacets" hidden>
+  <label><input type="checkbox" id="limitToRegion">仅当前部位</label>
+  <select id="searchTissue" aria-label="按组织系统筛选"><option value="">全部系统</option></select>
+</div>
 <h3 class="microTitle sysTitle">按系统检索</h3></div><div id="tree" class="tree"></div>
 <footer class="panelFoot"><span id="visibleCount"></span><button id="undo" disabled title="撤销上次显隐"><i class="symbol">rotate_left</i><span>撤销</span></button></footer></aside>
 <section class="stage" aria-label="人体三维模型"><div class="stageHeading"><div><small id="specLabel">Z-ANATOMY / 神经肌骨</small><h1 id="stageTitle">骨与关节</h1></div>
 <div class="viewtools"><button id="canvasToolsToggle" class="glassBtn" aria-controls="canvasTools" aria-expanded="false" title="画布工具" aria-label="画布工具"><i class="symbol">tune</i></button><button id="backView" class="glassBtn" disabled title="返回上一观察位置" aria-label="返回上一观察位置"><i class="symbol">arrow_back</i></button></div></div>
-<div id="viewport" role="region" aria-label="可旋转、缩放和点选的人体模型"></div><div id="loadStatus" role="status">正在打开标本…</div>
+<noscript>三维模型需要 JavaScript。可先查阅<a href="credits.html">图谱资料与教材来源</a>。</noscript>
+<div id="viewport" role="region" aria-label="可旋转、缩放和点选的人体模型"></div><div id="loadStatus" role="status" aria-live="polite">正在打开标本…</div>
 
-<div class="stageMobile"><button data-panel="desk">部位</button></div>
+<div class="stageMobile"><button data-panel="desk" type="button" aria-controls="desk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M14 4v16M6.5 9h4M6.5 13h2.5" stroke-linecap="round"/></svg><span>部位</span></button></div>
 <div id="sceneChips" aria-label="当前特写的结构" hidden></div>
 <div id="cutDeck" hidden aria-label="切面控制">
 <div class="cutModes" aria-label="画布手势"><button id="sliceDrag" title="拖动标本推进切面">推切</button><button id="sliceOrbit" title="拖动旋转标本">旋转</button></div>
@@ -42,7 +50,7 @@
 <button id="measureTool" title="测量长度或夹角" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m3 16 13-13 5 5L8 21zM12 7l2 2m-5 1 2 2m-5 1 2 2"/></svg><span>测量</span></button>
 <button id="colorTool" popovertarget="colorMenu" title="选择配色"><i class="symbol">palette</i><span>配色</span></button>
 <b></b><button id="minus" title="缩小" aria-label="缩小"><i class="symbol">remove</i></button><button id="plus" title="放大" aria-label="放大"><i class="symbol">add</i></button></div>
-<div class="stageBottom"><span id="gesture">拖动旋转 · 点肌肉透视，再点下方结构</span></div>
+<div class="stageBottom"><span id="gesture" role="status">点选肌肉 · 再点同一块可透视</span></div>
 <div id="peelDock" class="peel-dock" role="group" aria-label="恢复透明结构" hidden>
   <button type="button" id="restoreLast"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4 10l5 5M4 10h9a6 6 0 0 1 6 6v2"/></svg><span></span></button>
   <details id="peelChoices"><summary id="peelCount">透明清单</summary><div id="peelList"></div></details>
@@ -52,7 +60,7 @@
 <div id="guideMobileSlot"></div>
 <aside class="right" id="desk" aria-label="观察工具"><div class="mobilehead"><b>观察工具</b><button data-close>关闭</button></div>
 <div class="deskTabs" role="tablist" aria-label="观察工具"><button data-desk="navigate" aria-selected="true" role="tab">部位</button><button data-desk="slice" role="tab" aria-selected="false">CT 阅片</button><button data-desk="part" role="tab" aria-selected="false">结构</button></div>
-<div class="inspector">
+<div class="inspector" tabindex="-1">
 <div id="guideDesktopSlot"><section class="region-guide" id="regionGuide" aria-labelledby="regionGuideTitle" hidden>
   <div class="guide-heading"><div><p id="regionGuideType"></p><div class="guide-title-row"><h2 id="regionGuideTitle" aria-live="polite"></h2><button type="button" id="guideOverview" aria-label="清除选择，返回部位概览" title="清除选择（Esc）" hidden>×</button></div></div><button id="guideExpand" type="button" aria-expanded="false" aria-controls="guideDetail">展开详情</button></div>
   <p id="regionGuideSummary"></p>
@@ -87,23 +95,27 @@
 <div data-pane="joint" hidden><div id="jointHost"></div></div>
 </div></aside></main>
 <div id="colorMenu" popover><h2>模型配色</h2><label for="colors">着色方式</label><select id="colors"><option value="natural">标本组织色</option><option value="distinct">柔和辨色</option><option value="system">系统教学色</option></select><p class="hint">点选结构后，可在“结构”中单独标色。</p></div>
-<dialog id="keyDialog"><div class="dlgHead"><h2>画布操作</h2><button data-dismiss>关闭</button></div><div class="libbody keyList"><p>旋转标本 <kbd>拖动</kbd></p><p>平移视野 <kbd>右键拖动</kbd></p><p>放大 / 缩小 <kbd>滚轮</kbd></p><p>查找结构 <kbd>/</kbd></p><p>聚焦当前结构 <kbd>F</kbd></p><p>返回全身体位 <kbd>0</kbd></p><p>返回上一观察位置 <kbd>Alt + ←</kbd></p></div></dialog>
+<dialog id="keyDialog"><div class="dlgHead"><h2>画布操作</h2><button data-dismiss>关闭</button></div><div class="libbody keyList"><p>旋转标本 <kbd>拖动或方向键</kbd></p><p>移动准星 <kbd>Shift + 方向键</kbd></p><p>选中准星下的结构 <kbd>Enter</kbd></p><p>恢复透明结构 <span>画布右下角，点名称或打开清单</span></p><p>退出显影或关闭面板 <kbd>Esc</kbd></p><p>平移视野 <kbd>右键拖动</kbd></p><p>放大 / 缩小 <kbd>滚轮</kbd></p><p>查找结构 <kbd>/</kbd></p><p>聚焦当前结构 <kbd>F</kbd></p><p>返回全身体位 <kbd>0</kbd></p><p>返回上一观察位置 <kbd>Alt + ←</kbd></p></div></dialog>
 <dialog id="libraryDlg"><div class="dlgHead"><div><h2>学习库</h2></div><button data-dismiss aria-label="关闭学习库">关闭</button></div>
 <div class="libTabs"><button data-tab="cards" class="active">知识与自测</button><button data-tab="book">整本教材</button><button data-tab="notes">我的补充</button></div>
 <div id="libContent" class="libbody"></div></dialog>
+<dialog id="offlineDlg" aria-labelledby="offlineTitle"><div class="dlgHead"><h2 id="offlineTitle">离线学习</h2><button data-dismiss>关闭</button></div>
+  <div class="libbody prose"><p>保存本页已载入的模型和学习资料。换到新的部位后，可以再保存一次。电脑本机版也可通过图谱启动器离线打开。</p>
+  <button id="saveOffline" type="button" hidden>保存到此浏览器</button><p id="offlineStatus" role="status"></p></div>
+</dialog>
 <dialog id="aboutDlg"><div class="dlgHead"><h2>图谱说明</h2><button data-dismiss>关闭</button></div><div class="libbody prose">
 <h3>标本与剖面</h3><p>男性全身参考取自 BodyParts3D，女性器官联合参考取自 Human Reference Atlas，神经肌骨专项取自 Z-Anatomy。右手 CT 源自 Mayo Clinic 的独立右腕扫描，各标本分别观察。女性参考包含单列的妊娠相关组件。结构计数按可点选模型组件计算。</p>
 <p>模型按解剖系统、局部和组织类别编排，可以旋转、隐藏与单独着色。躯干 CT 使用 TotalSegmentator s1233 的检查数据，重建间距为 1.5 毫米。</p>
 <h3>怎么继续扩充</h3><p>“我的补充”可以记录课件页码和要点，选中结构后可绑定笔记。浏览器本地保存，可导出备份。结构同时保留英文名与来源编号；部分中文名为参考译名，需与课程教材核对。</p>
 <p><a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noreferrer">BodyParts3D</a> · <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noreferrer">Human Reference Atlas</a> · <a href="https://github.com/undergravity/human-atlas" target="_blank" rel="noreferrer">Human Atlas 网格转换</a></p><p><a href="credits.html" target="_blank" rel="noreferrer">版本、许可与教材来源</a></p></div></dialog>
-<div id="toast" role="status" hidden></div><script type="module" src="atlas-region-guide.js"></script><script type="module" src="app.js"></script>
+<div id="toast" role="status" hidden></div><script type="module" src="atlas-region-guide.js"></script><script type="module" src="app.js"></script><script type="module" src="liquid-atlas.js"></script>
 <script type="module">
 import './app.js';
 const menu = document.getElementById('toolsMenu');
 menu.addEventListener('click', event => { if (event.target.closest('button')) menu.open = false; });
 document.addEventListener('pointerdown', event => { if (!menu.contains(event.target)) menu.open = false; });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  if (event.key === 'Escape' && menu.open) { event.preventDefault(); menu.open = false; menu.querySelector('summary').focus(); }
 });
 const term = new URLSearchParams(location.search).get('search')?.trim();
 if (term) {

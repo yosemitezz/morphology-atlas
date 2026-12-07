@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three.module.min.js';
+import {reliefBytes,reliefShader} from './render-palette.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
 
 export const names = {
@@ -56,7 +57,13 @@ function makeMesh(part, buffer, pickMaterial) {
   geometry.setIndex(new THREE.BufferAttribute(new Uint16Array(buffer,part.indices,indexCount),1));
   geometry.computeBoundingBox();
   geometry.computeBoundingSphere();
-  const material = pickMaterial || new THREE.MeshStandardMaterial({color:palette[part.group],roughness:.74,metalness:0});
+  const material=pickMaterial||new THREE.MeshStandardMaterial({
+    color:palette[part.group],roughness:boneGroups.has(part.group) ? .54 : part.group==='labrum' ? .39 : .445,metalness:0
+  });
+  if(!pickMaterial){
+    geometry.setAttribute('atlasRelief',new THREE.BufferAttribute(reliefBytes(xyz,geometry.attributes.normal.array,geometry.index.array),1,true));
+    material.onBeforeCompile=reliefShader;
+  }
   const mesh = new THREE.Mesh(geometry,material);
   mesh.userData.group=part.group;
   mesh.userData.part=part;
@@ -78,6 +85,8 @@ function viewName(camera,target) {
   return ['右','左','前','后','上','下'].filter(x=>selected.includes(x)).join('')+'斜观';
 }
 
+import {bindSpecimen, tapFeedback, orbitButtons} from './study-input.js';
+
 export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMapReady,onContextError}) {
   const {manifest,buffer}=await loadGeometry();
   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
@@ -88,10 +97,10 @@ export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMa
   const controls=new OrbitControls(camera,canvas);
   controls.enablePan=false;controls.enableDamping=false;controls.rotateSpeed=.69;
   controls.minZoom=.65;controls.maxZoom=4;controls.zoomSpeed=.82;
-  scene.add(new THREE.HemisphereLight(0xf0f2ed,0x64707b,1.10),camera);
-  const key=new THREE.DirectionalLight(0xfff2df,1.95);key.position.set(-1.2,1.45,1.35);
-  const fill=new THREE.DirectionalLight(0xd2e7ff,.47);fill.position.set(1,-.08,.45);
-  const rim=new THREE.DirectionalLight(0xf9e6d3,1.22);rim.position.set(.45,.8,-1.15);
+  scene.add(new THREE.HemisphereLight(0xeff6ff,0x718196,.85),camera);
+  const key=new THREE.DirectionalLight(0xfff3e5,2.19);key.position.set(-1.62,1.82,1.03);
+  const fill=new THREE.DirectionalLight(0xc8e4ff,.39);fill.position.set(1,-.08,.45);
+  const rim=new THREE.DirectionalLight(0xd5ebff,1.13);rim.position.set(.9,.5,-1.70);
   // Camera-relative lighting preserves readable relief while the specimen turns.
   const lightTarget=new THREE.Object3D();lightTarget.position.z=-1;
   for(const light of [key,fill,rim]) light.target=lightTarget;
@@ -104,6 +113,7 @@ export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMa
   let width=0,height=0,cameraDirty=true;
   let mode='lesson',map=null,pendingContext=null,region='whole',mapLabels=true,mapColored=false;
   let mapMuscleOpacity=36,mapActiveWheel=false,mapTicket=0,mapSelection=null,mapEmphasis=null;
+  let inspected=null;
   const peeled={lesson:new Set(),map:new Set()};
   const courseMuscles=new Set(meshes.map(m=>m.userData.group).filter(k=>!boneGroups.has(k)&&k!=='labrum'));
   const isMuscle=group=>mode==='map'?map?.get(group)?.layer==='muscles':courseMuscles.has(group);
@@ -131,6 +141,7 @@ export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMa
     cameraDirty=true;schedule();
   }
 
+  const inspectTint=new THREE.Color('#ffac65');
   function appearance() {
     for(const mesh of meshes) {
       const group=mesh.userData.group;
@@ -138,9 +149,11 @@ export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMa
       if(group==='deltoid') opacity=deltoid/100;
       else if(section===1 && group==='humerus') opacity=.105;
       else if(section===1 && group==='supraspinatus') opacity=.19;
+      if(!practice&&inspected===group)opacity=1;
       if(!practice&&peeled.lesson.has(group))opacity=Math.min(.085,opacity*.19);
       const mat=mesh.material;
       mat.color.set(!colored&&boneGroups.has(group)?palette.bone:palette[group]);
+      if(!practice&&inspected===group)mat.color.lerp(inspectTint,.34);
       const translucent=opacity<.98;
       if(mat.transparent!==translucent) {mat.transparent=translucent;mat.needsUpdate=true;}
       mat.depthWrite=!translucent;mat.opacity=opacity;
@@ -191,8 +204,9 @@ export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMa
       el.dataset.x=x.toFixed(2);el.dataset.y=y.toFixed(2);
     }
   }
+  const orbitPad=orbitButtons(document.querySelector('.top-tools'),camera,controls,schedule);
   function draw(time) {
-    frame=0;
+    frame=0;orbitPad.tick(time);
     if(!width||!height) return;
     const inMap=mode==='map'&&map;
     const pulse=inMap&&map.advancePulse(time);
@@ -201,7 +215,7 @@ export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMa
       if(cameraDirty)map.projectLabels({camera,width,height,region,moving:dragging,enabled:mapLabels});
     } else if(mode==='lesson')projectMarks(cameraDirty);
     cameraDirty=false;
-    const label=viewName(camera,controls.target);
+    const direction=viewName(camera,controls.target),label=window.atlasText?.(direction)||direction;
     if(viewLabel.textContent!==label)viewLabel.textContent=label;
     if(pulse)schedule();
   }
@@ -238,41 +252,29 @@ export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMa
   },{capture:true,passive:true});
   let lastTouch=null,lastTouchFocus=-Infinity,lastMouseGroup=null,sameMouseSurface=true;
   canvas.addEventListener('dblclick',event=>{
-    if(mode!=='map'||!map||event.button!==0||!sameMouseSurface||performance.now()-lastTouchFocus<450)return;
+    if(mode!=='map'||!map||event.button!==0||!sameMouseSurface||isMuscle(lastMouseGroup)||performance.now()-lastTouchFocus<450)return;
     const b=canvas.getBoundingClientRect(),hit=pickAt(event.clientX-b.left,event.clientY-b.top);
     if(hit)centerOn(hit.point,(camera.top-camera.bottom)/(camera.zoom*1.65));
   });
-  let contact=null;
-  const pointers=new Set();
-  canvas.addEventListener('pointerdown',event=>{
-    pointers.add(event.pointerId);
-    mapActiveWheel=true;
-    if(pointers.size===1&&event.button===0) contact={id:event.pointerId,x:event.clientX,y:event.clientY,moved:false};
-    else if(contact)contact.moved=true;
-    aim.hidden=true;
-  });
-  canvas.addEventListener('pointermove',event=>{
-    if((pointers.has(event.pointerId)&&event.buttons===2)||contact && (pointers.size>1||Math.hypot(event.clientX-contact.x,event.clientY-contact.y)>5)) {
-      if(contact)contact.moved=true;
-      if(!dragging){
-        dragging=true;
-        if(mode==='map'&&stillRatio>1.12)renderer.setPixelRatio(1.12);
-        cameraDirty=true;schedule();
-      }
-    }
+  bindSpecimen(canvas,{
+    press(){mapActiveWheel=true;aim.hidden=true;},
+    cancel(){lastTouch=null;lastMouseGroup=null;sameMouseSurface=false;},
+    dragStart(){
+      dragging=true;
+      if(mode==='map'&&stillRatio>1.12)renderer.setPixelRatio(1.12);
+      cameraDirty=true;schedule();
+    },
+    dragEnd(){
+      if(renderer.getPixelRatio()!==stillRatio)renderer.setPixelRatio(stillRatio);
+      dragging=false;cameraDirty=true;schedule();
+    },
+    tap:release
   });
   function release(event) {
-    const wasTap=event.type==='pointerup'&&contact?.id===event.pointerId&&!contact.moved;
-    pointers.delete(event.pointerId);
-    if(!pointers.size){
-      if(dragging&&renderer.getPixelRatio()!==stillRatio)renderer.setPixelRatio(stillRatio);
-      dragging=false;contact=null;cameraDirty=true;schedule();
-    }
-    if(!wasTap)return;
     const b=canvas.getBoundingClientRect(),hit=pickAt(event.clientX-b.left,event.clientY-b.top);
     if(mode==='map'&&event.pointerType==='touch'){
       const now=performance.now();
-      if(hit&&lastTouch?.name===hit.name&&now-lastTouch.time<340&&Math.hypot(event.clientX-lastTouch.x,event.clientY-lastTouch.y)<22){
+      if(hit&&!isMuscle(hit.name)&&lastTouch?.name===hit.name&&now-lastTouch.time<340&&Math.hypot(event.clientX-lastTouch.x,event.clientY-lastTouch.y)<22){
         centerOn(hit.point,(camera.top-camera.bottom)/(camera.zoom*1.65));lastTouch=null;lastTouchFocus=now;return;
       }
       lastTouch={x:event.clientX,y:event.clientY,time:now,name:hit?.name};
@@ -280,9 +282,10 @@ export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMa
     }else if(mode==='map'){
       sameMouseSurface=hit?.name===lastMouseGroup;lastMouseGroup=hit?.name;
     }
+    if(hit&&event.pointerType==='touch')tapFeedback();
     onPick(hit?.name||null,'surface');
   }
-  canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
+  addEventListener('atlas:language',()=>{cameraDirty=true;schedule();});
   const reticle=new THREE.Vector2(.5,.5);
   canvas.addEventListener('blur',()=>{aim.hidden=true;});
   canvas.addEventListener('keydown',event=>{
@@ -310,7 +313,7 @@ export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMa
   return {
     setSection(index,keys,visible,opacity,options={}){
       ++mapTicket;mode='lesson';map?.leave();controls.enablePan=false;controls.zoomToCursor=false;
-      practice=Boolean(options.practice);
+      inspected=null;practice=Boolean(options.practice);
       controls.minZoom=.65;controls.maxZoom=4;meshes.forEach(m=>m.visible=true);
       section=index;requestedMarks=keys;showMarks=visible;deltoid=opacity;reset();appearance();marksFor(keys);
     },
@@ -323,7 +326,8 @@ export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMa
       else{colored=enabled;appearance();}
     },
     setOpacity(value){
-      if(mode==='map'){mapMuscleOpacity=clamp(value,0,100);styleMap();}
+      if(mode==='lesson'&&inspected==='deltoid')inspected=null;
+      if(mode==='map'){if(isMuscle(mapEmphasis))mapEmphasis=null;mapMuscleOpacity=clamp(value,0,100);styleMap();}
       else{deltoid=value;appearance();}
     },
     async setMap(target='whole'){
@@ -351,10 +355,19 @@ export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMa
     selectStructure(group,{focus=false,peel=false}={}){
       const record=map?.get(group);
       if(!record||mode!=='map'||!mapLayers[record.layer])return null;
-      if(peel&&record.layer==='muscles')peeled.map.add(group);else mapEmphasis=group;
+      if(peel&&record.layer==='muscles'){peeled.map.add(group);mapEmphasis=null;}else mapEmphasis=group;
       mapSelection=group;styleMap(true);
       if(focus){const fit=map.focus(group);centerOn(new V(...fit.target),fit.height);}
       return record;
+    },
+    inspectMuscle(id){
+      if(mode!=='lesson'||practice||inspected===id)return;
+      inspected=id;appearance();
+    },
+    hasNerveFocus(){return mode==='map'&&map?.get(mapEmphasis)?.layer==='nerves';},
+    releaseNerveFocus(){
+      if(!this.hasNerveFocus())return false;
+      mapEmphasis=null;styleMap();return true;
     },
     clearSelection(){if(mapSelection!==null||mapEmphasis!==null){mapSelection=null;mapEmphasis=null;styleMap();}},
     isMuscle,
@@ -363,6 +376,8 @@ export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMa
       if((mode==='lesson'&&practice)||!isMuscle(group))return false;
       const set=peeled[mode];if(set.has(group)===Boolean(enabled))return false;
       if(enabled)set.add(group);else set.delete(group);
+      if(mode==='lesson'&&group===inspected)inspected=null;
+      if(mode==='map'&&group===mapEmphasis)mapEmphasis=null;
       if(mode==='map')styleMap();else appearance();return true;
     },
     restoreAllMuscles(){
@@ -370,6 +385,27 @@ export async function shoulderScene({canvas,labelLayer,viewLabel,aim,onPick,onMa
       peeled[mode].clear();if(mode==='map')styleMap();else appearance();return true;
     },
     getMapData(){return map?.data||{structures:[],regions:[]};},ensureContext,
+    snapshot(){
+      return {position:camera.position.toArray(),target:controls.target.toArray(),zoom:camera.zoom,
+        peeled:[...peeled[mode]],layers:{...mapLayers},emphasis:mode==='map'?mapEmphasis:null};
+    },
+    restore(state){
+      if(!state)return;
+      if(Array.isArray(state.peeled)){
+        for(const id of state.peeled)if(isMuscle(id))peeled[mode].add(id);
+      }
+      if(mode==='map'){
+        if(state.emphasis===null||mapLayers[map?.get(state.emphasis)?.layer])mapEmphasis=state.emphasis;
+        styleMap();
+      }else appearance();
+      const vector=v=>Array.isArray(v)&&v.length===3&&v.every(x=>Number.isFinite(x)&&Math.abs(x)<100);
+      if(!vector(state.position)||!vector(state.target)||!Number.isFinite(state.zoom))return;
+      const p=new V(...state.position),t=new V(...state.target);
+      if(p.distanceTo(t)<.001)return;
+      controls.target.copy(t);camera.position.copy(p);
+      camera.zoom=clamp(state.zoom,controls.minZoom,controls.maxZoom);
+      camera.updateProjectionMatrix();controls.update();cameraDirty=true;schedule();
+    },
     zoom,reset
   };
 }

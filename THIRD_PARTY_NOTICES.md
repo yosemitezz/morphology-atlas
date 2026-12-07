@@ -7,3 +7,7 @@
 ## Rendering
 
 Three.js and OrbitControls: MIT, original notice in vendor/THREE-LICENSE.txt. Human Atlas conversion attribution remains in reference/atlas-source/assets/Human-Atlas-LICENSE.txt. External textbooks and reference sites retain their own terms and are not included. OpenStax-linked study material retains the originating attribution and applicable [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license; no textbook PDF is included.
+
+## Liquid Glass UI
+
+[Liquid Glass UI](https://liquidglass.onemorethink.dev/) by Bilal Abdullah Gürşen: MIT, with the original license notices embedded in `liquid-engine.js` and `liquid-physics.js`. The Atlas adapter is separate.

@@ -7,6 +7,7 @@
   <title>右上肢解剖地图与肩关节课 · 形态 Atlas</title>
   <link rel="stylesheet" href="shoulder.css">
   <link rel="stylesheet" href="shoulder-brand.css">
+  <link rel="stylesheet" href="study-access.css"><link rel="stylesheet" href="liquid-atlas.css">
   <link rel="preload" as="fetch" href="assets/shoulder/shoulder.json" crossorigin>
   <link rel="preload" as="fetch" href="assets/shoulder/shoulder.bin.gz" crossorigin>
   <link rel="modulepreload" href="shoulder-scene.js"><link rel="modulepreload" href="vendor/three.core.min.js"><link rel="modulepreload" href="vendor/three.module.min.js">
@@ -19,12 +20,13 @@
       }
     }
   </script>
-</head>
-<body>
+<link rel="stylesheet" href="atlas-edition.css"><script type="module" src="atlas-lang.js"></script><script>try{const l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('atlas-language');if(l==='en')document.documentElement.lang='en'}catch{}</script></head>
+<body class="atlas-course">
   <a class="skip" href="#workspace">跳到模型与学习内容</a>
   <header class="pack-header">
     <a href="./" class="brand" aria-label="形态 Atlas 首页"><span class="atlas-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>形态 Atlas</b></a>
     <nav class="crumbs" aria-label="当前位置"><a href="./#regions">部位目录</a><span>/</span><a id="limbCrumb" href="shoulder.html?view=map">右上肢</a><span class="course-crumb" hidden>/</span><b class="course-crumb" hidden>肩关节</b></nav>
+    <div class="language-switch" role="group" aria-label="Language / 语言" translate="no"><button type="button" lang="zh-CN" data-language="zh" aria-label="中文" aria-pressed="true">中</button><button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false">EN</button></div>
     <button id="sources" class="source-button" title="模型署名与教材来源">资料来源</button>
   </header>
   <main id="workspace" class="workbench" data-mode="lesson">
@@ -34,6 +36,7 @@
       <div class="lookup">
         <i class="search-icon" aria-hidden="true"></i>
         <input id="mapSearch" type="search" role="combobox" aria-label="搜索右上肢结构" aria-autocomplete="list" aria-controls="searchResults" aria-expanded="false" placeholder="查找解剖结构" autocomplete="off" disabled>
+        <button class="clear-query" type="button" aria-label="清空搜索" aria-controls="mapSearch">×</button>
         <div id="searchResults" role="listbox" aria-label="匹配结构" hidden></div>
       </div>
       <label class="region-row" for="regionFocus">观察部位<select id="regionFocus"><option value="whole">全上肢</option></select></label>
@@ -69,38 +72,50 @@
         <details id="fact"><summary>展开知识点</summary><p id="factText"></p></details>
       </div>
       <p id="feedback" role="status" aria-live="polite"></p>
-      <div id="lessonDone" hidden><p class="step-meta">自测完成</p><h2>右肩辨认完成</h2><p id="score"></p><ul id="results"></ul></div>
+      <div id="lessonDone" hidden><p class="step-meta">自测完成</p><h2>右肩辨认完成</h2><p id="score"></p><ul id="results"></ul>
+        <div class="study-review">
+          <label for="reviewMode">下一轮</label>
+          <select id="reviewMode">
+            <option value="suggest">给出复习建议</option>
+            <option value="adaptive">易错题优先</option>
+            <option value="manual">按原顺序自测</option>
+          </select>
+          <p id="reviewReason" aria-live="polite"></p>
+          <button type="button" id="reviewLink" hidden></button>
+        </div></div>
       <div class="step-actions"><button id="back" class="back" aria-label="上一步" disabled>←</button><button id="next" class="primary" disabled><span>下一步</span><span aria-hidden="true">→</span></button><button id="repeat" class="primary" hidden>重新自测 <span aria-hidden="true">↻</span></button></div>
     </section>
     <section class="specimen" aria-label="右上肢三维标本">
       <div class="model-space" id="modelFrame">
         <canvas id="model" tabindex="0" aria-label="可旋转的右上肢模型。方向键旋转，加减键缩放，Shift 加方向键移动准星，回车点选。" aria-describedby="gestures"></canvas>
-        <div class="top-tools"><button id="fullscreen" class="tool" aria-label="全屏观察" title="全屏观察"><i class="expand-icon" aria-hidden="true"></i></button><div id="mapChip" class="selection" hidden><button id="mapChipName" title="查看结构知识"></button><button id="clearChip" aria-label="取消选择">×</button></div></div>
+        <div class="top-tools"><button id="fullscreen" class="tool" aria-label="全屏观察" title="全屏观察"><i class="expand-icon" aria-hidden="true"></i></button><div id="mapChip" class="selection" hidden><button id="mapChipName" title="查看结构知识"></button><button id="clearChip" aria-label="取消选择" title="取消选择，结束临时显影，保留手动透视">×</button></div></div>
         <button id="labels" class="label-button" aria-pressed="true"><i class="label-icon" aria-hidden="true"></i><span>标注</span></button>
         <div id="labelLayer" aria-label="结构标注"></div>
         <div id="modelStatus" role="status"><span>正在打开标本…</span><button id="retry" hidden>重试</button></div>
         <div id="aim" aria-hidden="true" hidden>＋</div>
-        <div class="bottom-tools"><span id="viewLabel"></span><button id="zoomIn" title="放大" aria-label="放大">＋</button><button id="zoomOut" title="缩小" aria-label="缩小">−</button><button id="resetView" aria-label="复位视角" title="复位视角">⟲</button></div>
+        <div class="bottom-tools"><span id="viewLabel"></span><div class="zoom-glass" role="group" aria-label="缩放与复位"><button id="zoomIn" title="放大" aria-label="放大">＋</button><button id="zoomOut" title="缩小" aria-label="缩小">−</button><button id="resetView" aria-label="复位视角" title="复位视角">⟲</button></div></div>
+        <button id="restoreInView" type="button" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4 10l5 5M4 10h9a6 6 0 0 1 6 6v2"/></svg><span></span></button>
         <p id="gestures">拖动旋转 · 滚轮缩放 · 轻点辨认</p>
       </div>
       <div class="model-settings">
         <button id="colorBones" aria-pressed="true"><i class="switch" aria-hidden="true"></i>骨骼分色</button>
         <div id="legend" class="legend" aria-label="骨骼配色"></div>
-        <label class="opacity" for="muscleOpacity">三角肌显影 <input id="muscleOpacity" aria-label="三角肌显影强度" type="range" min="5" max="100" value="22"><output id="opacityValue" for="muscleOpacity">22%</output></label>
+        <div class="opacity-control"><label class="opacity" for="muscleOpacity">三角肌显影 <span class="liquid-range"><input id="muscleOpacity" aria-label="三角肌显影强度" type="range" min="5" max="100" value="22"></span><output id="opacityValue" for="muscleOpacity">22%</output></label><button type="button" id="solidMuscles" aria-controls="muscleOpacity" hidden>实色</button></div>
       </div>
       <div id="muscleTools" class="muscle-tools">
-        <p id="peelHint">点一块肌肉可将它透视，再点原处可选深层结构。</p>
+        <p id="peelHint">点选肌肉查看详情，再点同一块可透视。</p>
         <div id="peeledRow" class="peeled-row" hidden><span>已透视</span><div id="peeledMuscles" aria-label="逐块恢复肌肉"></div><button type="button" id="restoreAllMuscles">全部恢复</button></div>
       </div>
     </section>
   </main>
   <dialog id="sourceDialog" aria-labelledby="sourceTitle">
     <form method="dialog"><button aria-label="关闭来源" class="close">×</button></form><h2 id="sourceTitle">模型与教材</h2>
+    <button id="saveOffline" hidden type="button">保存本页供离线学习</button><p id="offlineStatus" role="status"></p>
     <p>上肢地图采用 Kalbodyar 分离、简化的右上肢与血管网格，以及同源 Z-Anatomy 标本。肩关节课保留教学用的精细骨面。地图内骨、肌肉、血管和神经按原位显示。</p>
     <p>Z-Anatomy 的模型由 Gauthier Kervyn 与贡献者制作。本站使用 Kalbodyar 与 pernelluvsya 的转换版，补入局部结构并压缩、标记网格。派生几何按 CC BY-SA 4.0 分发。</p>
     <p lang="en">BodyParts3D – The Database Center for Life Science – CC-BY-SA 2.1 Japan<br>Z-Anatomy – The libre 3D atlas of anatomy – CC-BY-SA 4.0</p>
     <div class="sources-links"><a href="https://lymphopod.com/en/upper-limb/" target="_blank" rel="noreferrer">Kalbodyar 上肢图谱与模型署名 ↗</a><a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noreferrer">Z-Anatomy 原始标本 ↗</a><a href="https://github.com/pernelluvsya/atlas-proto/tree/236f3a183108bcccc1f95fda1558be19d7486d00" target="_blank" rel="noreferrer">atlas-proto 转换版本 ↗</a><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans" target="_blank" rel="noreferrer">模型许可证 ↗</a><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints" target="_blank" rel="noreferrer">OpenStax 9.6 · 盂肱关节 ↗</a><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs" target="_blank" rel="noreferrer">OpenStax 11.5 · 肩部肌群 ↗</a><a href="https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/" target="_blank" rel="noreferrer">阿肯色大学医学院 · 上肢神经表 ↗</a></div>
   </dialog>
-  <noscript>请启用 JavaScript 以旋转模型和完成点选练习。</noscript><script type="module" src="shoulder.js"></script>
+  <noscript>请启用 JavaScript 以旋转模型和完成点选练习。</noscript><script type="module" src="shoulder.js"></script><script type="module" src="liquid-atlas.js"></script>
 </body>
 </html>

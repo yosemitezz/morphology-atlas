@@ -1,7 +1,26 @@
+import {resumeLink} from './study-session.js';
+resumeLink(document.getElementById('continueStudy'));
 (() => {
   const dialog = document.getElementById('searchDialog');
   const field = document.getElementById('portalSearch');
+  const picks={
+    upper:[['三角肌','Deltoid'],['肩胛骨','Scapula'],['腋神经','Axillary nerve'],['肱动脉','Brachial artery']],
+    lower:[['股骨','Femur'],['髌骨','Patella'],['胫骨','Tibia'],['坐骨神经','Sciatic nerve']],
+    head:[['下颌骨','Mandible'],['颞骨','Temporal bone'],['额骨','Frontal bone'],['枕骨','Occipital bone']],
+    trunk:[['胸骨','Sternum'],['肋骨','Rib'],['膈肌','Diaphragm'],['主动脉','Aorta']]
+  };
+  const choices=dialog.querySelector('.quick-picks>div');
+  function fillPicks(){
+    const id=document.querySelector('.body-tabs [aria-selected=true]')?.dataset.region;
+    choices.replaceChildren(...(picks[id]||picks.upper).map(([zh,en])=>{
+      const b=document.createElement('button');b.type='button';b.translate=false;
+      b.textContent=document.documentElement.lang==='en'?en:zh;
+      b.onclick=()=>{field.value=b.textContent;field.form.requestSubmit()};return b;
+    }));
+  }
+  addEventListener('atlas:language',()=>{if(dialog.open)fillPicks()});
   const showSearch = () => {
+    fillPicks();
     if (!dialog.open) dialog.showModal();
     field.focus();
   };
@@ -49,13 +68,30 @@
       pane.hidden = pane !== active;
       pane.setAttribute('role','tabpanel');
     }
-    const image = 'assets/shoulder/home/' + active.dataset.plate + '.webp';
-    if (preview.getAttribute('src') !== image) preview.src = image;
+    const image = 'assets/shoulder/home/plate-' + active.dataset.plate + '.webp';
+    link.dataset.region=active.id;
+    document.querySelector('.plate-number').textContent=String(panes.indexOf(active)+1).padStart(2,'0');
+    if(preview.getAttribute('src')!==image) {
+      const next=new Image();next.src=image;
+      const show=()=>{
+        if(link.dataset.region!==active.id)return;
+        preview.src=image;
+        if(matchMedia('(prefers-reduced-motion:no-preference)').matches){
+          preview.animate([{opacity:.1,clipPath:'inset(0 0 0 17%)',transform:'translateX(12px)'},{opacity:1,clipPath:'inset(0)',transform:'translateX(0)'}],{duration:390,easing:'cubic-bezier(.18,.78,.22,1)'});
+        }
+      };
+      next.decode().then(show,show);
+    }
     preview.alt = active.dataset.caption;
     caption.textContent = active.dataset.caption;
     link.href = active.querySelector('a').href;
     link.setAttribute('aria-label','打开' + active.dataset.caption + '模型');
-    if (remember) history.replaceState(null,'','#' + active.id);
+    if (remember) {
+      history.replaceState(null,'','#' + active.id);
+      if(matchMedia('(prefers-reduced-motion:no-preference)').matches){
+        [...active.children].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:230,delay:i*21,fill:'backwards',easing:'ease-out'}));
+      }
+    }
   }
   tabs.forEach((tab,i) => {
     tab.onclick = e => { if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return; e.preventDefault(); showRegion(tab.dataset.region,true); };

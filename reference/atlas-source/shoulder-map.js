@@ -59,6 +59,7 @@ const attachments={
 };
 export function createMapUI(scene,{isActive,changeURL,setStatus,onPeelChange}) {
   let catalogue=[],byGroup=new Map(),regions=[],region='whole',selected='',revision=0;
+  let muscleReady=null;
   let matches=[],cursor=-1,categoryGroups=new Map(),rows=new Map(),activeRow=null,overviewRevision='';
   const layers={muscles:true,bones:true,nerves:true,arteries:true,veins:true};
   function syncRows(){
@@ -134,16 +135,23 @@ export function createMapUI(scene,{isActive,changeURL,setStatus,onPeelChange}) {
     $('structureName').textContent=item?item.nameZh:'右上肢与臂丛';
     $('structureEnglish').textContent=item?item.name.replace(/^Right\s+/i,''):'Brachial plexus and upper limb';
     const action=$('toggleSelectedMuscle');action.hidden=item?.layer!=='muscles';
-    if(!item)return;
+    const concise=$('mapMobileIntro'),intro=guideRegion(region)||guideRegion('whole');
+    if(!item){
+      concise.firstElementChild.textContent=intro[1];
+      concise.setAttribute('aria-label','查看右'+intro[0]+'局部介绍');
+      return;
+    }
     $('mapChipName').textContent=item.nameZh;
     if(item.layer==='muscles'){
       const faded=scene.transparentMuscles().includes(item.group);
       action.textContent=faded?'恢复这块肌肉':'透视这块肌肉';action.setAttribute('aria-pressed',String(faded));
     }
-    const profile=guideFact(item);
+    const profile=guideFact(item.group==='deltoid'?{group:'deltoid',name:'Deltoid'}:item);
     if(profile){
       out.append(textNode('p',profile[1]),textNode('p',profile[2]));
     }else if(descriptions[item.group])out.append(textNode('p',descriptions[item.group]));
+    concise.firstElementChild.textContent=profile?.[1]||descriptions[item.group]||item.nameZh;
+    concise.setAttribute('aria-label','查看结构介绍 · '+item.nameZh);
     const anatomy=attachments[item.group];
     if(anatomy){
       const details=document.createElement('details');details.className='muscle-facts';
@@ -173,15 +181,18 @@ export function createMapUI(scene,{isActive,changeURL,setStatus,onPeelChange}) {
     if(profile){const source=document.createElement('div');attachSources(source,profile.slice(3));out.append(source);}
   }
   function clear(update=true){
-    selected='';scene.clearSelection();card();setPressed();if(update)changeURL(region,selected);
+    muscleReady=null;selected='';scene.clearSelection();card();setPressed();onPeelChange?.();if(update)changeURL(region,selected);
   }
-  function choose(group,focus=false,update=true,peel=false) {
+  function choose(group,focus=false,update=true,surface=false) {
     if(!isActive())return;
     const item=byGroup.get(group);
     if(!item){clear(update);return;}
     if(!layers[item.layer]){layers[item.layer]=true;scene.setLayers(layers);}
+    const study=surface&&item.layer==='muscles';
+    const peel=study&&selected===group&&muscleReady===group;
+    muscleReady=study&&!peel?group:null;
     selected=item.group;scene.selectStructure(selected,{focus,peel});card();setPressed();setStatus('');
-    if(peel&&item.layer==='muscles')onPeelChange?.();
+    onPeelChange?.();
     if(update)changeURL(region,selected);
   }
   async function applyRegion(next,focusGroup='',update=true) {
@@ -191,7 +202,7 @@ export function createMapUI(scene,{isActive,changeURL,setStatus,onPeelChange}) {
       const data=await scene.setMap(region);
       if(!isActive()||ticket!==revision)return;
       if(!data?.structures?.length)throw new Error('右上肢标本尚未载入');
-      if(!catalogue.length){catalogue=data.structures;byGroup=new Map(catalogue.map(p=>[p.group,p]));configureDirectory();}
+      if(!catalogue.length){catalogue=data.structures;window.registerAtlasNames?.(catalogue);byGroup=new Map(catalogue.map(p=>[p.group,p]));configureDirectory();}
       regions=data.regions||[];
       if(!regions.some(r=>r.id===region))region=regions[0]?.id||'whole';
       const list=$('regionFocus');list.replaceChildren();
@@ -226,21 +237,27 @@ export function createMapUI(scene,{isActive,changeURL,setStatus,onPeelChange}) {
       b.prepend(dot);b.append(textNode('small',categoryNames[categoryOf(p)]||''));b.onpointerdown=e=>e.preventDefault();b.onclick=()=>accept(p);list.append(b);
     });
   }
-  $('mapSearch').addEventListener('input',search);$('mapSearch').addEventListener('blur',closeSearch);
+  $('mapSearch').addEventListener('compositionend',search);
+  $('mapSearch').addEventListener('input',e=>{if(!e.isComposing)search();});$('mapSearch').addEventListener('blur',closeSearch);
   document.addEventListener('keydown',event=>{
+    if(event.defaultPrevented||event.isComposing||$('sourceDialog').open)return;
+    if(event.key==='Escape'&&selected&&!document.fullscreenElement&&!event.target.matches('input,textarea,select')){
+      event.preventDefault();clear();$('model').focus({preventScroll:true});return;
+    }
     if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.target.closest('input,textarea,select,dialog,[contenteditable=true]')&&!$('sourceDialog').open){
       event.preventDefault();$('mapSearch').focus();
     }
   });
   $('mapSearch').addEventListener('keydown',e=>{
+    if(e.isComposing||e.keyCode===229)return;
     if(e.key==='Escape'){e.preventDefault();closeSearch();return;}
     if(!matches.length)return;
     if(e.key==='Enter'){e.preventDefault();accept(matches[Math.max(0,cursor)]);}
     else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cursor=cursor<0?(e.key==='ArrowDown'?0:matches.length-1):(cursor+(e.key==='ArrowDown'?1:matches.length-1))%matches.length;highlightResult();}
   });
   for(const b of $('layersFold').querySelectorAll('button[data-layer]')) b.onclick=()=>{
-    const key=b.dataset.layer;layers[key]=!layers[key];scene.setLayers(layers);
-    if(byGroup.get(selected)?.layer===key&&!layers[key])clear();else setPressed();
+    muscleReady=null;const key=b.dataset.layer;layers[key]=!layers[key];scene.setLayers(layers);
+    if(byGroup.get(selected)?.layer===key&&!layers[key])clear();else{setPressed();onPeelChange?.();}
     setStatus(Object.values(layers).some(Boolean)?'':'所有图层已隐藏，可点上方按钮重新显示。');
   };
   $('regionFocus').onchange=e=>applyRegion(e.target.value);
@@ -252,14 +269,20 @@ export function createMapUI(scene,{isActive,changeURL,setStatus,onPeelChange}) {
   $('structureIndex').onclick=e=>{const button=e.target.closest('button[data-group]');if(button)choose(button.dataset.group,true);};
   $('toggleSelectedMuscle').onclick=()=>{
     if(!selected)return;
-    scene.setMuscleTransparent(selected,!scene.transparentMuscles().includes(selected));
+    muscleReady=null;scene.setMuscleTransparent(selected,!scene.transparentMuscles().includes(selected));
     card();syncRows();onPeelChange?.();
   };
   $('clearChip').onclick=()=>clear();
   $('mapBackOverview').onclick=()=>clear();
   function readCurrent(){(selected?$('structureCard'):$('mapOverview')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});}
   $('mapChipName').onclick=readCurrent;$('mapMobileIntro').onclick=readCurrent;
-  return {open:(r='whole',id='')=>applyRegion(r,id),choose,pick:(id,source)=>choose(id,false,true,source==='surface'),
-    refreshTransparency(){card();syncRows();},labelFor:id=>byGroup.get(id)?.nameZh||id,
+  return {open:(r='whole',id='')=>applyRegion(r,id),choose,
+    restoreLayers(saved){
+      for(const key of Object.keys(layers))if(typeof saved?.[key]==='boolean')layers[key]=saved[key];
+      if(byGroup.has(selected))layers[byGroup.get(selected).layer]=true;
+      scene.setLayers(layers);setPressed();
+      if(!Object.values(layers).some(Boolean))setStatus('所有图层已隐藏，可点上方按钮重新显示。');
+    },pick:(id,source)=>choose(id,false,true,source==='surface'),
+    refreshTransparency(){muscleReady=null;card();syncRows();},labelFor:id=>byGroup.get(id)?.nameZh||id,
     leave(){++revision;closeSearch();},get position(){return {region,selected}}};
 }

@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.min.js';
-import { materialStyle } from './render-palette.js';
+import { materialStyle, reliefBytes, reliefShader } from './render-palette.js';
 import { tracePreview } from './render-section-preview.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import {createStudyReveal} from './viewer-study-reveal.js';
@@ -223,6 +223,7 @@ function makeBatch(buffer,parts,mat) {
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.BufferAttribute(pos,3));
   geometry.setAttribute('normal',new THREE.BufferAttribute(norm,3,true));
+  geometry.setAttribute('atlasRelief',new THREE.BufferAttribute(reliefBytes(pos,norm,allIndices),1,true));
   geometry.setAttribute('surfaceStyle',new THREE.BufferAttribute(surface,2,true).setUsage(THREE.DynamicDrawUsage));
   geometry.setAttribute('color',new THREE.BufferAttribute(color,3,true).setUsage(THREE.DynamicDrawUsage));
   geometry.setIndex(new THREE.BufferAttribute(drawIndices,1).setUsage(THREE.DynamicDrawUsage));
@@ -248,7 +249,7 @@ function updateVisibility(batch,show,alphaFor) {
   batch.mesh.visible=cursor>0; batch.geometry.setDrawRange(0,cursor); batch.geometry.index.needsUpdate=true;
   for(const [alpha,ranges] of alphaGroups) {
     const geometry=new THREE.BufferGeometry(),indices=new Uint32Array(ranges.reduce((n,r)=>n+r.p.indexCount,0)),drawn=[];
-    for(const name of ['position','normal','color','surfaceStyle'])geometry.setAttribute(name,batch.geometry.attributes[name]);
+    for(const name of ['position','normal','color','surfaceStyle','atlasRelief'])geometry.setAttribute(name,batch.geometry.attributes[name]);
     let end=0;
     for(const {p,indexStart} of ranges){indices.set(batch.allIndices.subarray(indexStart,indexStart+p.indexCount),end);end+=p.indexCount;drawn.push({end,id:p.id});}
     geometry.setIndex(new THREE.BufferAttribute(indices,1));geometry.boundingSphere=batch.geometry.boundingSphere;
@@ -287,20 +288,31 @@ function orientationWidget(host) {
   const left=document.createElement('span'),right=document.createElement('span'),center=document.createElement('span');center.textContent='✛';center.style.opacity='.65';
   mid.append(left,center,right);box.append(top,mid,bottom,facing);host.append(box);
   const east=new V(),north=new V(),front=new V();
-  let previousLabels='';
-  return {box,update(q,axes){
+  let previousLabels='',localize=()=>{};
+  const compass={头:'H',足:'F',前:'A',后:'P',右:'R',左:'L',近:'Prox',远:'Dist',掌:'Pal',背:'Dor',桡:'Rad',尺:'Uln',上:'S',下:'I'};
+  for(const node of [top,mid,bottom,facing])node.translate=false;
+  const refresh=()=>localize();
+  addEventListener('atlas:language',refresh);
+  return {box,dispose(){removeEventListener('atlas:language',refresh);box.remove();},update(q,axes){
     east.set(1,0,0).applyQuaternion(q);north.set(0,1,0).applyQuaternion(q);front.set(0,0,1).applyQuaternion(q);
     const r=orientationName(east,axes),l=orientationName(east.negate(),axes),t=orientationName(north,axes),b=orientationName(north.negate(),axes),f=orientationName(front,axes);
     const labels=[r,l,t,b,f,axes===rightHandAxes].join('|');
     if(labels===previousLabels)return;
     previousLabels=labels;
-    top.textContent=t;bottom.textContent=b;left.textContent=l;right.textContent=r;facing.textContent='从'+f+'侧看';
+    localize=()=>{
+      const en=document.documentElement.lang==='en',name=s=>en?[...s].map(k=>compass[k]||k).join(''):s;
+      top.textContent=name(t);bottom.textContent=name(b);left.textContent=name(l);right.textContent=name(r);
+      facing.textContent=en?name(f)+' view':'从'+f+'侧看';
+    };
+    localize();
     const subject=axes===rightHandAxes?'右手':'人体';
     box.setAttribute('aria-label',`画面上方为${subject}${t}侧，下方为${b}侧，画面左方为${l}侧，右方为${r}侧。从${subject}${f}侧观察。`);
   }};
 }
 
-export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange=()=>{},onStatus=()=>{},onCameraChange=()=>{},onMeasureChange=()=>{},onLayerStatus=()=>{},onStudyReveal=()=>{}}={}) {
+import {bindSpecimen, spring, tapFeedback, orbitButtons} from './study-input.js';
+
+export function createViewer(host,{enableSections=true,hoverName=()=>'',onPick=()=>{},onCutChange=()=>{},onStatus=()=>{},onCameraChange=()=>{},onMeasureChange=()=>{},onLayerStatus=()=>{},onStudyReveal=()=>{}}={}) {
   const scene=new THREE.Scene(), renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
   const fullPixelRatio=Math.min(window.devicePixelRatio||1,1.65);
   renderer.setPixelRatio(fullPixelRatio);renderer.localClippingEnabled=true;
@@ -308,12 +320,18 @@ export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange
   const canvas=renderer.domElement;
   let viewportWidth=Math.max(1,host.clientWidth),viewportHeight=Math.max(1,host.clientHeight);
   canvas.style.cssText='display:block;width:100%;height:100%;touch-action:none;outline:none';
-  canvas.setAttribute('aria-label','可旋转的人体解剖模型'); canvas.tabIndex=0;host.append(canvas);
+  canvas.setAttribute('aria-label','人体模型，方向键旋转，加减键缩放。按住 Shift 和方向键移动准星，回车选择。');
+  const hover = document.createElement('span');
+  hover.className='specimen-hover';hover.hidden=true;hover.setAttribute('aria-hidden','true');
+  const aim = document.createElement('span');
+  aim.className='specimen-aim';aim.hidden=true;aim.setAttribute('aria-hidden','true');
+  host.append(hover,aim);
+   canvas.tabIndex=0;host.append(canvas);
   const camera=new THREE.OrthographicCamera(-1,1,1,-1,.002,50);
   const controls=new OrbitControls(camera,canvas);
   controls.enableDamping=false; controls.rotateSpeed=.7;controls.zoomSpeed=.9;controls.minZoom=.25;controls.maxZoom=1500;
-  const hemi=new THREE.HemisphereLight(0xf6f9fc,0x9ba5ab,1.3);scene.add(hemi);
-  const lamp=new THREE.DirectionalLight(0xfffdfa,1.83), rim=new THREE.DirectionalLight(0xe2ecf4,.62);scene.add(lamp,rim);
+  const hemi=new THREE.HemisphereLight(0xf1f7ff,0x8796a8,.97);scene.add(hemi);
+  const lamp=new THREE.DirectionalLight(0xfff6e9,2.24), rim=new THREE.DirectionalLight(0xcde8ff,1.26);scene.add(lamp,rim);
   const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.76,metalness:0,side:THREE.DoubleSide});
   // Each mesh batch carries a material response and selection weight per vertex.
   material.onBeforeCompile=shader=>{
@@ -322,6 +340,7 @@ export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange
       .replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.075,.30,.51),.32*atlasSurface.y);')
       .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=atlasSurface.x;')
       .replace('#include <opaque_fragment>','float rim=pow(1.0-abs(dot(normalize(normal),normalize(vViewPosition))),3.0); outgoingLight+=atlasSurface.y*(0.012+0.19*rim)*vec3(.11,.51,.90);\n#include <opaque_fragment>');
+    reliefShader(shader);
   };
   const clip=new THREE.Plane();
   const capMat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
@@ -429,6 +448,9 @@ export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange
     if(id===revealedId&&(id===null||studyReveal))return;
     const changed=new Set(studyReveal?.covered);studyReveal?.dispose();studyReveal=null;revealedId=id;
     if(id){
+      // A restored camera may not have had its first render yet. Trace from the
+      // correct view even when the rest of the scene is waiting on rAF.
+      camera.updateMatrixWorld(true);
       // Recreate solid pick proxies before tracing the next structure. Manual
       // translucency and individually peeled muscles keep their existing state.
       for(const b of batches)if(b.ranges.some(r=>changed.has(r.p.id)))updateBatchVisibility(b);
@@ -464,19 +486,35 @@ export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange
       travel=null;controls.target.copy(target);camera.position.copy(target).addScaledVector(to,distance);camera.zoom=finiteZoom;
       camera.updateProjectionMatrix();controls.update();requestRender();return;
     }
-    const from=camera.position.clone().sub(controls.target).normalize();
-    travel={start:performance.now(),origin:controls.target.clone(),target,from,to,
-      arc:new THREE.Quaternion().setFromUnitVectors(from,to),oldDistance:camera.position.distanceTo(controls.target),
-      distance,oldZoom:camera.zoom,zoom:finiteZoom};requestRender();
+    const orbit = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+    const goal = new THREE.Spherical().setFromVector3(to);
+    const theta = orbit.theta + Math.atan2(Math.sin(goal.theta-orbit.theta), Math.cos(goal.theta-orbit.theta));
+    travel = {
+      time:performance.now(), target, to, distance, zoom:finiteZoom, theta, phi:goal.phi,
+      orbit, velocity:travel?.velocity || Array(7).fill(0), end:performance.now()+440
+    };
+    requestRender();
   }
   function animateCamera(time){
     if(!travel)return;
-    const t=clamp((time-travel.start)/310,0,1),e=t*t*(3-2*t);
-    const dir=travel.from.clone().applyQuaternion(new THREE.Quaternion().slerp(travel.arc,e));
-    controls.target.lerpVectors(travel.origin,travel.target,e);
-    camera.position.copy(controls.target).addScaledVector(dir,THREE.MathUtils.lerp(travel.oldDistance,travel.distance,e));
-    camera.zoom=Math.exp(THREE.MathUtils.lerp(Math.log(travel.oldZoom),Math.log(travel.zoom),e));
-    camera.updateProjectionMatrix();controls.update();if(t>=1)travel=null;else requestRender();
+    const t=travel, dt=Math.max(0,time-t.time)/1000;
+    t.time=Math.max(time,t.time);
+    const done=time>=t.end||reduceMotion.matches;
+    function advance(index,value,target){
+      if(done)return target;
+      const [next,velocity]=spring(value,target,t.velocity[index],dt);
+      t.velocity[index]=velocity;
+      return next;
+    }
+    const center=controls.target;
+    center.set(advance(0,center.x,t.target.x),advance(1,center.y,t.target.y),advance(2,center.z,t.target.z));
+    t.orbit.theta=advance(3,t.orbit.theta,t.theta);
+    t.orbit.phi=advance(4,t.orbit.phi,t.phi);
+    t.orbit.radius=Math.max(.001,advance(5,t.orbit.radius,t.distance));
+    camera.position.setFromSpherical(t.orbit.makeSafe()).add(center);
+    camera.zoom=clamp(Math.exp(advance(6,Math.log(camera.zoom),Math.log(t.zoom))),controls.minZoom,controls.maxZoom);
+    camera.updateProjectionMatrix();controls.update();
+    if(done)travel=null;else requestRender();
   }
   function restoreCameraState(state,{animate=false}={}){
     if(!state || ![state.position,state.target].every(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)) || !(state.zoom>0&&Number.isFinite(state.zoom)))return false;
@@ -496,8 +534,12 @@ export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange
     handle.style.transform='translate(-50%,-50%) rotate('+(headOn?0:angle+90)+'deg)';
     handle.style.cursor=headOn||Math.abs((q.y-p.y)*h)>Math.abs((q.x-p.x)*w)?'ns-resize':'ew-resize';
   }
+  const orbitPad=orbitButtons(document.querySelector('.viewtools'),camera,controls,requestRender,()=>{
+    if(cut.enabled||rulerMode||disposed)return false;
+    travel=null;fitOnResize=false;return true;
+  });
   function render(time){
-    frame=0;animateCamera(time);
+    frame=0;animateCamera(time);orbitPad.tick(time);
     native?.setView?.(camera,controls.target);
     if(native&&sectionMode==='native'){cap.visible=false;outline.visible=false;}
     material.visible=!cut.sectionOnly;
@@ -506,7 +548,7 @@ export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange
     }
     const dir=camera.position.clone().sub(controls.target).normalize();
     const east=new V(1,0,0).applyQuaternion(camera.quaternion), up=new V(0,1,0).applyQuaternion(camera.quaternion);
-    lamp.position.copy(dir).addScaledVector(east,-.55).addScaledVector(up,.85);rim.position.copy(dir).negate().addScaledVector(east,.75).addScaledVector(up,.3);
+    lamp.position.copy(dir).addScaledVector(east,-.82).addScaledVector(up,1.11);rim.position.copy(dir).multiplyScalar(-.48).addScaledVector(east,1.14).addScaledVector(up,.56);
     const [backmost,frontmost]=projectionRange(bounds,dir),eye=camera.position.dot(dir);
     const near=Math.max(.001,eye-frontmost-.015),far=Math.max(near+.02,eye-backmost+.015);
     if(near!==camera.near||far!==camera.far){camera.near=near;camera.far=far;camera.updateProjectionMatrix();}
@@ -742,7 +784,7 @@ export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange
   }
   function zoomBy(factor){
     if(!(factor>0&&Number.isFinite(factor)))return;fitOnResize=false;
-    if(travel){travel.zoom=clamp(travel.zoom*factor,controls.minZoom,controls.maxZoom);return;}
+    if(travel){travel.zoom=clamp(travel.zoom*factor,controls.minZoom,controls.maxZoom);travel.end=performance.now()+440;return;}
     camera.zoom=clamp(camera.zoom*factor,controls.minZoom,controls.maxZoom);camera.updateProjectionMatrix();requestRender();
   }
   const ray=new THREE.Raycaster();
@@ -785,35 +827,60 @@ export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange
     }
     return null;
   }
-  let press=null;
-  const pressedPointers=new Set();
-  let precedingTap=false,doubleTapCandidate=false;
-  function cancelTap(){press=null;precedingTap=false;doubleTapCandidate=false;}
-  function pastTapRadius(e){return (e.clientX-press.x)**2+(e.clientY-press.y)**2>16;}
-  canvas.addEventListener('pointermove',e=>{
-    if(press?.id!==e.pointerId)return;
-    if(pastTapRadius(e)||e.getCoalescedEvents?.().some(pastTapRadius)){
-      cancelTap();
-      if(revealedId)setStudyReveal(null);
-    }
-  });
-  canvas.addEventListener('wheel',()=>{if(revealedId)setStudyReveal(null)},{passive:true});
-  canvas.addEventListener('pointerdown',e=>{
-    pressedPointers.add(e.pointerId);
-    if(pressedPointers.size!==1||!e.isPrimary||e.button!==0){cancelTap();return;}
-    press={id:e.pointerId,x:e.clientX,y:e.clientY};
-  });
-  function cancelPointer(e){pressedPointers.delete(e.pointerId);if(press?.id===e.pointerId)cancelTap();}
-  canvas.addEventListener('pointercancel',cancelPointer);
-  canvas.addEventListener('lostpointercapture',cancelPointer);
-  canvas.addEventListener('pointerup',e=>{
-    pressedPointers.delete(e.pointerId);
-    if(press?.id!==e.pointerId)return;
-    if(e.button!==0||pastTapRadius(e)){cancelTap();return;}
-    press=null;doubleTapCandidate=precedingTap;precedingTap=true;
+  let previousPick=null, doubleTapCandidate=false, hoverTimer;
+  function hideHover(){ clearTimeout(hoverTimer);hover.hidden=true; }
+  function chooseAt(e) {
     const hit=hitAt(e);
-    if(hit){if(pickArmed){setCutPick(false);throughPoint(hit.point);}else if(rulerMode)measurePoint(hit);else onPick(hit.id);}
-    else if(!rulerMode&&!pickArmed&&!dragMode&&!cut.enabled&&(revealedId||selected)){onPick(null);}
+    doubleTapCandidate=!!hit&&previousPick===hit.id;
+    previousPick=hit?.id||null;
+    if(hit){
+      if(e.pointerType==='touch')tapFeedback();
+      if(pickArmed){setCutPick(false);throughPoint(hit.point);}
+      else if(rulerMode)measurePoint(hit);
+      else if(onPick(hit.id)===true)doubleTapCandidate=false;
+    }else if(!rulerMode&&!pickArmed&&!dragMode&&!cut.enabled&&(revealedId||selected))onPick(null);
+  }
+  const unbindInput=bindSpecimen(canvas,{
+    tap:chooseAt, press:()=>{hideHover();aim.hidden=true;}, bypass:()=>!!drag,
+    cancel:()=>{previousPick=null;doubleTapCandidate=false;},
+    dragStart:()=>{if(revealedId)setStudyReveal(null);}
+  });
+  canvas.addEventListener('wheel',()=>{hideHover();if(revealedId)setStudyReveal(null);},{passive:true});
+  canvas.addEventListener('pointerleave',hideHover);
+  canvas.addEventListener('pointermove',e=>{
+    hideHover();
+    if(e.pointerType!=='mouse'||e.buttons||cut.enabled||rulerMode||travel)return;
+    hoverTimer=setTimeout(()=>{
+      if(disposed||travel||!canvas.matches(':hover'))return;
+      const hit=hitAt(e), name=hit&&hoverName(hit.id);
+      if(!name)return;
+      const box=canvas.getBoundingClientRect();
+      hover.textContent=name;hover.hidden=false;
+      hover.style.left=clamp(e.clientX-box.left+14,6,box.width-hover.offsetWidth-6)+'px';
+      hover.style.top=Math.max(6,e.clientY-box.top-hover.offsetHeight-10)+'px';
+    },310);
+  });
+  let aimX=.5,aimY=.5;
+  canvas.addEventListener('blur',()=>{aim.hidden=true;hideHover();});
+  canvas.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||cut.enabled)return;
+    const dx=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft');
+    const dy=Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
+    if(e.key==='Escape'&&!aim.hidden){aim.hidden=true;e.preventDefault();return;}
+    if(e.key==='Enter'&&!e.repeat){
+      const rect=canvas.getBoundingClientRect();
+      chooseAt({clientX:rect.left+rect.width*aimX,clientY:rect.top+rect.height*aimY});
+    }else if((dx||dy)&&e.shiftKey){
+      aimX=clamp(aimX+dx*5/viewportWidth,.005,.995);aimY=clamp(aimY+dy*5/viewportHeight,.005,.995);
+      aim.hidden=false;aim.style.left=aimX*100+'%';aim.style.top=aimY*100+'%';
+    }else if(dx||dy){
+      travel=null;fitOnResize=false;
+      const orbit=new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+      orbit.theta+=dx*.1;orbit.phi+=dy*.1;
+      camera.position.setFromSpherical(orbit.makeSafe()).add(controls.target);controls.update();requestRender();
+    }else if(['+','=','-'].includes(e.key))zoomBy(e.key==='-'?1/1.18:1.18);
+    else return;
+    hideHover();e.preventDefault();
   });
   canvas.addEventListener('dblclick',e=>{if(!doubleTapCandidate||rulerMode||pickArmed||dragMode||e.altKey)return;const hit=hitAt(e);if(!hit)return;if(cut.enabled)throughPoint(hit.point);else focus(hit.id);});
   canvas.addEventListener('wheel',event=>{
@@ -853,7 +920,7 @@ export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange
     if(!drag||e.pointerId!==drag.id)return;
     const x=e.clientX-drag.x,y=e.clientY-drag.y;
     if(!drag.moved&&Math.hypot(x,y)<3)return;
-    drag.moved=true;press=null;
+    drag.moved=true;
     const sx=e.clientX-drag.previousX,sy=e.clientY-drag.previousY,rate=(cutPrecision||e.shiftKey)?0.15:1;
     drag.position=clamp(drag.position+rate*2*(sx*drag.dx+sy*drag.dy)/(drag.dx*drag.dx+drag.dy*drag.dy),-1,1);
     drag.previousX=e.clientX;drag.previousY=e.clientY;drag.pending=drag.position;
@@ -861,7 +928,7 @@ export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange
   }
   function finishPointer(e){
     if(!drag||e.pointerId!==drag.id)return;
-    if(e.type==='pointerup')moveDrag(e);if(drag.moved)press=null;endCutInteraction();
+    if(e.type==='pointerup')moveDrag(e);endCutInteraction();
   }
   handle.addEventListener('pointerdown',e=>{e.stopPropagation();startDrag(e);if(drag)handle.setPointerCapture(e.pointerId);});
   for(const target of [handle,canvas]){
@@ -869,7 +936,7 @@ export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange
     for(const event of ['pointerup','pointercancel','lostpointercapture'])target.addEventListener(event,finishPointer,true);
   }
   canvas.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary){if(drag)endCutInteraction();press=null;return;}
+    if(!e.isPrimary){if(drag)endCutInteraction();return;}
     if(!pickArmed&&!rulerMode&&(dragMode||e.altKey))startDrag(e);
   },true);
   handle.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();stepCut((e.key==='ArrowUp'?1:-1)*(e.shiftKey?.1:1));}});
@@ -1072,9 +1139,9 @@ export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange
     setCTWindow(w){if(!['soft','bone','muscle','lung','tissue'].includes(w))return false;ctWindow=w;native?.setWindow?.(w);requestRender();return true;},
     sampleWorld(point){return native?.sampleWorld(point)??null;},clearMeasure(){setMeasure(null);},
     getPartColor(id){return records.has(id)?colorFor(records.get(id)):null;},clearPartColors(){manualColors.clear();if(native?.setPartColor)for(const p of records.values())native.setPartColor(p.id,colorFor(p));updateAppearance();},
-    select(id){setStudyReveal(null);const ids=new Set([id,selected]);const affectsAlias=aliases.has(id)||aliases.has(selected);selected=id;native?.setSelection?.(id);if(affectsAlias)redrawLayers();for(const b of batches)colorizeBatch(b,ids);colorizeCap();requestRender();},
-    setStudyReveal,
-    setVisible(ids){setStudyReveal(null);allowed=ids==null?null:new Set(ids);loadVisibleChunks?.();for(const b of batches)updateBatchVisibility(b);refreshSection();},
+    select(id){hideHover();setStudyReveal(null);const ids=new Set([id,selected]);const affectsAlias=aliases.has(id)||aliases.has(selected);selected=id;native?.setSelection?.(id);if(affectsAlias)redrawLayers();for(const b of batches)colorizeBatch(b,ids);colorizeCap();requestRender();},
+    setStudyReveal,clearHover:hideHover,
+    setVisible(ids){hideHover();setStudyReveal(null);allowed=ids==null?null:new Set(ids);loadVisibleChunks?.();for(const b of batches)updateBatchVisibility(b);refreshSection();},
     setPeeledMuscles(next){
       const changed=new Set([...peeledMuscles].filter(id=>!next.has(id)));
       for(const id of next)if(!peeledMuscles.has(id))changed.add(id);
@@ -1095,6 +1162,6 @@ export function createViewer(host,{enableSections=true,onPick=()=>{},onCutChange
     view(name){if(name==='section'){faceSection();if(cut.sectionOnly){if(appliedSectionVersion===version)frameSection();else frameNextSection=true;}}else {if(cut.sectionOnly)setCut({sectionOnly:false});placeCamera(name);}},focus,focusMany,zoom:zoomBy,getCameraState,restoreCameraState,
     reset(){setMeasure(null);scopeBounds=null;savedSectionCamera=null;setCut({...DEFAULT_CUT});fitFull();fullBox.getCenter(cutAnchor);updatePlane();},fit:fitFull,
     stats(){return {structures:records.size,batches:batches.length,detailParts:detailIds.size,duplicateSurfaces:[...new Set(aliases.values())].reduce((n,g)=>n+g.length-1,0),sectionVersion:version,appliedSectionVersion,previewFrames,visible:batches.reduce((n,b)=>n+b.drawn.length+b.ghosts.reduce((m,g)=>m+g.drawn.length,0),0),sectionTriangles:cap.visible?cap.geometry.attributes.position.count/3:0,sectionSegments:outline.visible?outline.geometry.attributes.position.count/2:0};},
-    dispose(){disposed=true;setStudyReveal(null,false);clearNative();materialCredit.remove();detailRequest++;detailAbort?.abort();worker?.terminate();resizeObserver.disconnect();controls.dispose();for(const b of batches)discardBatch(b);scene.traverse(o=>o.geometry?.dispose());[material,capMat,edgeMat,guide.material].forEach(m=>m.dispose());renderer.dispose();renderer.forceContextLoss();canvas.remove();handle.remove();orientation.box.remove();scale.remove();ruler.remove();sectionFeedback.remove();clearTimeout(timer);cancelAnimationFrame(frame);cancelAnimationFrame(dragFrame);},
+    dispose(){disposed=true;orbitPad.dispose();unbindInput();hideHover();hover.remove();aim.remove();setStudyReveal(null,false);clearNative();materialCredit.remove();detailRequest++;detailAbort?.abort();worker?.terminate();resizeObserver.disconnect();controls.dispose();for(const b of batches)discardBatch(b);scene.traverse(o=>o.geometry?.dispose());[material,capMat,edgeMat,guide.material].forEach(m=>m.dispose());renderer.dispose();renderer.forceContextLoss();canvas.remove();handle.remove();orientation.dispose();scale.remove();ruler.remove();sectionFeedback.remove();clearTimeout(timer);cancelAnimationFrame(frame);cancelAnimationFrame(dragFrame);},
   };
 }

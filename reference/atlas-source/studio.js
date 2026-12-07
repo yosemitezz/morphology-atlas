@@ -43,7 +43,7 @@ export function mountStudio(api){
    const mobileDesk=document.querySelector('.stageMobile [data-panel="desk"]');
    if(mobileDesk){
      const caption={navigate:'部位',slice:'CT 阅片',joint:'关节结构',part:'结构详情'}[key]||'工具';
-     mobileDesk.lastChild.textContent=caption;mobileDesk.ariaLabel='打开'+caption;
+     mobileDesk.querySelector('span').textContent=caption;mobileDesk.ariaLabel='打开'+caption;
    }
    document.querySelectorAll('[data-pane]').forEach(n=>n.hidden=n.dataset.pane!==key);
    document.querySelectorAll('[data-desk]').forEach(n=>n.setAttribute('aria-selected',n.dataset.desk===key));
@@ -54,15 +54,40 @@ export function mountStudio(api){
  }
  const backdrop=control('',closeDrawers,'mobileBackdrop');
  backdrop.ariaLabel='关闭面板';backdrop.hidden=true;document.body.append(backdrop);
- function closeDrawers(){document.querySelectorAll('aside.open').forEach(e=>e.classList.remove('open'));document.body.classList.remove('catalogOpen');$('catalogToggle').setAttribute('aria-expanded','false');backdrop.hidden=true}
+ let drawerReturn=null;
+ function closeDrawers(){
+   const opener=drawerReturn;
+   drawerReturn=null;
+   document.querySelectorAll('aside.open').forEach(e=>e.classList.remove('open'));
+   document.body.classList.remove('catalogOpen');
+   $('catalogToggle').setAttribute('aria-expanded','false');
+   backdrop.hidden=true;
+   if(opener?.isConnected)opener.focus({preventScroll:true});
+ }
+ function focusDrawer(id){
+   const drawer=$(id);
+   drawerReturn=document.activeElement;
+   if(id==='explorer')$('find').focus({preventScroll:true});
+   else drawer.querySelector('[data-close]').focus({preventScroll:true});
+ }
+ document.addEventListener('keydown',e=>{
+   if(e.key!=='Tab'||backdrop.hidden||document.querySelector('dialog[open]'))return;
+   const drawer=document.querySelector('aside.open')||$('explorer');
+   const stops=[...drawer.querySelectorAll('a[href],input,button,select,summary,[tabindex="0"]')].filter(n=>!n.disabled&&n.getClientRects().length);
+   if(!stops.length)return;
+   const i=stops.indexOf(document.activeElement);
+   if(i<0||(e.shiftKey?i===0:i===stops.length-1)){
+     e.preventDefault();stops[e.shiftKey?stops.length-1:0].focus();
+   }
+ });
  $('catalogToggle').onclick=()=>{
    const open=$('catalogToggle').getAttribute('aria-expanded')!=='true';
    closeDrawers();
    if(!open)return;
-   if(innerWidth<=800)openDrawer('explorer');else document.body.classList.add('catalogOpen');
+   if(innerWidth<=800)openDrawer('explorer');else {document.body.classList.add('catalogOpen');focusDrawer('explorer');}
    $('catalogToggle').setAttribute('aria-expanded','true');backdrop.hidden=false;
  };
- function openDrawer(id){closeDrawers();$(id).classList.add('open');if(id==='explorer')$('catalogToggle').setAttribute('aria-expanded','true');backdrop.hidden=false}
+ function openDrawer(id){closeDrawers();$(id).classList.add('open');if(id==='explorer')$('catalogToggle').setAttribute('aria-expanded','true');backdrop.hidden=false;focusDrawer(id)}
  const searchTrigger=control('',openStructureSearch);
  searchTrigger.id='atlasSearch';searchTrigger.ariaLabel='搜索解剖结构';searchTrigger.title='搜索解剖结构（/）';searchTrigger.setAttribute('aria-controls','explorer');
  const searchIcon=node('i','symbol','search');searchIcon.setAttribute('aria-hidden','true');
@@ -73,6 +98,7 @@ export function mountStudio(api){
    else{
      if(document.body.classList.contains('stageWide'))$('fullStage').click();
      if(!document.body.classList.contains('catalogOpen'))$('catalogToggle').click();
+     drawerReturn=searchTrigger;
    }
    $('find').focus();$('find').select();
  }
@@ -120,11 +146,12 @@ export function mountStudio(api){
  }
  function remember(){const state=capture();if(!state)return;backStack.push(state);if(backStack.length>12)backStack.shift();$('backView').disabled=false}
  async function ensureMode(mode,initialLocation){
-   if(workspaceLoading)await workspaceLoading;
-   const s=get();if(s.mode===mode&&s.viewer&&!s.loading&&$('loadStatus').hidden)return true;
-   workspaceLoading=api.load(mode,initialLocation);
-   try{await workspaceLoading}finally{workspaceLoading=null}
-   return get().mode===mode&&!get().loading&&$('loadStatus').hidden;
+   while(workspaceLoading)await workspaceLoading;
+   const s=get();if(s.mode===mode&&s.viewer&&!s.loading&&$('loadStatus').dataset.failed!=='true')return true;
+   const request=api.load(mode,initialLocation);
+   workspaceLoading=request;
+   try{await request}finally{if(workspaceLoading===request)workspaceLoading=null}
+   return get().mode===mode&&!get().loading&&$('loadStatus').dataset.failed!=='true';
  }
  function setContext(ids,mode='fade'){contextIds=ids;get().viewer?.setContext(ids,mode)}
  function clearContext(){contextOnly=false;focusIds=[];scopeIds=null;setContext(null);get().viewer?.setCutScope(null)}
@@ -211,7 +238,7 @@ export function mountStudio(api){
      const acts=node('div','microActions');acts.append(control(contextOnly?'显示邻骨':'隐藏邻骨',()=>{contextOnly=!contextOnly;showMicroPart(microPart,false)}));box.append(acts)}
    box.append(node('p','hint',activeMicro.note));
    const section=s.book.flatMap(ch=>ch.sections).find(sec=>sec.num===activeMicro.source);
-   if(section){const a=node('a','microSource','教材 '+section.num+' · '+section.zh);a.href='https://openstax.org/details/books/anatomy-and-physiology-2e#page='+section.page;a.target='_blank';a.rel='noreferrer';box.append(a)}
+   if(section){const a=node('a','microSource','教材 '+section.num+' · '+section.zh);a.href='library/openstax-ap2e.pdf#page='+section.page;a.target='_blank';a.rel='noreferrer';box.append(a)}
  }
  for(const item of closeups){
    const b=control('',()=>enterMicro(item),'plate'),picture=node('span','plateImage'),img=new Image();
@@ -230,7 +257,7 @@ export function mountStudio(api){
    const row=node('div','microActions'),prev=control('恢复浅层',()=>openLayer(layerPath,layerIndex-1)),next=control('揭开一层',()=>openLayer(layerPath,layerIndex+1));
    prev.disabled=layerIndex===0;next.disabled=layerIndex===layerPath.layers.length-1;row.append(prev,next);box.append(row);
    const a=node('a','microSource','教材 11.4 · 腹壁与胸壁的肌肉');const sec=get().book.flatMap(c=>c.sections).find(s=>s.num==='11.4');
-   if(sec){a.href='https://openstax.org/details/books/anatomy-and-physiology-2e#page='+sec.page;a.target='_blank';a.rel='noreferrer';box.append(a)}
+   if(sec){a.href='library/openstax-ap2e.pdf#page='+sec.page;a.target='_blank';a.rel='noreferrer';box.append(a)}
  }
  async function openLayer(path,index=0,save=true){
    if(!path||index<0||index>=path.layers.length)return;if(save)remember();const seq=++action;leaveJoint();
@@ -374,7 +401,7 @@ export function mountStudio(api){
    side=next;
    $('sides').querySelectorAll('[data-side]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side===side));
  }
- $('sides').querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{remember();showSide(b.dataset.side);if(layerPath){const path=layerPath,index=layerIndex;clearLayer();openLayer(path,index,false)}else if(activeMicro)enterMicro(activeMicro,false);else if(activeLocation?.paired)enterLocation(activeLocation,false)});
+ $('sides').querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{if(b.dataset.side===side)return;remember();showSide(b.dataset.side);if(layerPath){const path=layerPath,index=layerIndex;clearLayer();openLayer(path,index,false)}else if(activeMicro)enterMicro(activeMicro,false);else if(activeLocation?.paired)enterLocation(activeLocation,false)});
  function focusSelected(id=get().selection,save=true){
    if(!id){showDesk('navigate',true);api.toast('选择部位或点选模型，即可聚焦');return}
    if(save)remember();const s=get();focusIds=api.structureIds(id);scopeIds=focusIds;contextOnly=false;setContext(focusIds,'fade');s.viewer.setCutScope(scopeIds);
@@ -423,8 +450,12 @@ export function mountStudio(api){
    }catch(e){api.toast('关节研究未能打开，可重新进入');console.error(e)}
  }
  async function back(){
-   if(!backStack.length)return;const shot=backStack.pop(),seq=++action;$('backView').disabled=!backStack.length;leaveJoint();
-   if(!await ensureMode(shot.mode)||seq!==action)return;resetTools();api.setViewScope(shot.viewScope||shot.ids);api.visible(shot.ids,shot.preset);api.select(shot.selected);
+   if(!backStack.length)return;
+   return restore(backStack.pop());
+ }
+ async function restore(shot){
+   const seq=++action;$('backView').disabled=!backStack.length;leaveJoint();
+   if(!await ensureMode(shot.mode)||seq!==action)return;resetTools();api.setViewScope(shot.viewScope||shot.ids);api.visible(shot.ids,shot.preset,false);api.select(shot.selected);
    const s=get();focusIds=shot.focus;scopeIds=shot.scope;contextOnly=shot.faded;showSide(shot.side);
    activeLocation=locations.find(i=>i.id===shot.region)||null;activeMicro=closeups.find(i=>i.id===shot.micro)||null;microPart=shot.microPart;
    layerPath=dissectionPaths.find(p=>p.id===shot.layer)||null;layerIndex=shot.layerIndex||0;renderLayers();
@@ -432,7 +463,7 @@ export function mountStudio(api){
    for(const id of shot.opacity)api.dim(id,.25);
    $('contactClean').checked=!!shot.contact;$('colors').value=shot.color;s.viewer.setColorMode(shot.color);s.viewer.setCutScope(scopeIds);
    nativeTarget=shot.nativeTarget;s.viewer.setSectionMaterial(shot.material.mode);s.viewer.setCTWindow(shot.material.window);
-   s.viewer.setCut(shot.cut);s.viewer.restoreCameraState(shot.camera);api.setLabel(shot.label);showDesk('navigate');renderMicro();mark(activeLocation?.id);drawTargets();drawMaterial();scheduleDetail()
+   s.viewer.setCut(shot.cut);s.viewer.restoreCameraState(shot.camera);api.setLabel(shot.label);showDesk(shot.cut.enabled?'slice':shot.pane==='part'?'part':'navigate');renderMicro();mark(activeLocation?.id);drawTargets();drawMaterial();scheduleDetail()
  }
  $('backView').onclick=back;$('focusTool').onclick=()=>focusSelected();$('resetView').onclick=fullScene;
  const deck=$('cutDeck'),deckPlane=node('select','deckPlane');deckPlane.ariaLabel='画面切面方向';
@@ -550,13 +581,14 @@ export function mountStudio(api){
    if(e.target.matches('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey)return;
    if(e.altKey&&e.key==='ArrowLeft'){e.preventDefault();back();return}
    if(e.altKey)return;
+   if(e.defaultPrevented||e.isComposing)return;
    if(e.key==='/'){e.preventDefault();openStructureSearch()}
    if(e.key.toLowerCase()==='f')focusSelected();
    if(e.key.toLowerCase()==='x'&&get().mode==='scan')enableHere(true);
    if(e.key==='0')fullScene();
  });
  showDesk('navigate');showSide(side);
- return {paintPicker,remember,showDesk,focusSelected,scheduleDetail,openScan,enterLocation,fullScene,
+ return {capture,restore,paintPicker,remember,showDesk,focusSelected,scheduleDetail,openScan,enterLocation,fullScene,
    canPeel:()=>!jointOpen&&!get().viewer?.getCut().enabled,
    inJointStudy:()=>jointOpen,
    setScope(ids){focusIds=[...ids];scopeIds=focusIds;get().viewer?.setCutScope(scopeIds)},

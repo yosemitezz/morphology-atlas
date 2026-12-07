@@ -1,6 +1,8 @@
+import {readLocal,writeLocal,studySession,restoreScroll,setupOffline} from './study-session.js';
 import {shoulderScene,names,palette} from './shoulder-scene.js';
 
 const $=id=>document.getElementById(id);
+setupOffline();
 const query=new URLSearchParams(location.search);
 const mode=['map','practice'].includes(query.get('view'))?query.get('view'):'lesson';
 const inMap=mode==='map';
@@ -37,6 +39,58 @@ let scene=null,step=0,question=0,finished=false,labels=true,colored=true;
 let mapUI=null;
 let attempts=[0,0,0],solved=[false,false,false];
 const opacityFor=[22,13,18];
+let priorLevel=inMap?36:22;
+let order=[0,1,2], trialId='',reviewIndex=0;
+const trialPosition=()=>order.indexOf(question);
+const reviewKey='atlas:shoulder:attempts:1';
+const reviewMode=$('reviewMode');
+const preference=readLocal('atlas:review-mode','suggest');
+if(['manual','suggest','adaptive'].includes(preference))reviewMode.value=preference;
+const session=studySession(mode,()=>{
+  if(!scene||!$('modelStatus').hidden)return;
+  const current=mapUI?.position;
+  const label=inMap?($('mapChipName').textContent&&current?.selected?$('mapChipName').textContent:$('regionFocus').selectedOptions[0]?.textContent||'右上肢'):
+    finished?'右肩自测结果':isQuiz()?'右肩自测第 '+(trialPosition()+1)+' 题':sections[step].title;
+  return {label,state:{step,question,attempts,solved,order,trialId,finished,labels,colored,
+    level:Number($('muscleOpacity').value),camera:scene.snapshot(),current,top:scrollY,
+    factOpen:$('fact').open,category:$('catalogCategory').value,catalogOpen:$('catalogFold').open,
+    indexTop:$('structureIndex').scrollTop,layersOpen:$('layersFold').open}};
+});
+function validTrial(value){
+  return Array.isArray(value)&&value.length===3&&value.every(n=>Number.isSafeInteger(n)&&n>=0);
+}
+function trials(){
+  const rows=readLocal(reviewKey,[]);
+  return Array.isArray(rows)?rows.filter(r=>r&&typeof r.id==='string'&&validTrial(r.counts)).slice(-8):[];
+}
+// Beta(1,1) prior for the chance of needing another attempt, updated per
+// landmark from completed rounds. A tie keeps the original lesson order.
+function priorities(rows){
+  return [0,1,2].map(index=>{
+    const misses=rows.filter(row=>row.counts[index]>1).length;
+    return {index,misses,risk:(misses+1)/(rows.length+2)};
+  }).sort((a,b)=>b.risk-a.risk);
+}
+function recommend(rows=trials()){
+  const [first]=priorities(rows);
+  reviewIndex=first.index;
+  const evidence=reviewMode.value!=='manual'&&first.misses>0;
+  $('reviewReason').hidden=reviewMode.value==='manual';
+  $('reviewReason').textContent=evidence?
+    '本机最近 '+rows.length+' 轮里，'+names[sections[first.index].target]+' 有 '+first.misses+' 轮需要重试。'+
+      (reviewMode.value==='adaptive'?'下轮先练这题。':'建议先回看这处。')+' 排序只依据点选次数，误触也会计入。':
+    '最近的练习都一次点中，下一轮沿用课程顺序。';
+  $('reviewLink').hidden=!evidence;
+  $('reviewLink').textContent='回看'+names[sections[reviewIndex].target];
+}
+reviewMode.onchange=()=>{
+  writeLocal('atlas:review-mode',reviewMode.value);recommend();
+};
+$('reviewLink').onclick=()=>{
+  if(mode==='practice'){location.assign('shoulder.html?lesson='+(reviewIndex+1));return;}
+  finished=false;step=reviewIndex;showStep();$('model').focus({preventScroll:true});
+  $('modelFrame').scrollIntoView({block:'nearest'});
+};
 const isQuiz=()=>step===3&&!finished;
 
 function feedback(text,result='') {
@@ -56,16 +110,18 @@ function updateLegend() {
 function updateNext() {
   const button=$('next');
   button.disabled=!scene || (isQuiz()&&!solved[question]);
-  button.firstElementChild.textContent=step===2?'进入无标注自测':isQuiz()?question===2?'查看结果':'下一题':'下一步';
+  button.firstElementChild.textContent=step===2?'进入无标注自测':isQuiz()?trialPosition()===2?'查看结果':'下一题':'下一步';
 }
+let lessonMuscle=null;
 function showStep() {
+  lessonMuscle=null;
   const quiz=isQuiz(),section=sections[step===3?question:step];
   $('lessonContent').hidden=finished;$('lessonDone').hidden=!finished;
   $('next').hidden=finished;$('repeat').hidden=!finished;
-  $('back').disabled=!scene||(!finished&&(step===0||(mode==='practice'&&question===0)));
-  $('progressText').textContent=mode==='practice'?'0'+(question+1)+' / 03':'0'+(step+1)+' / 04';
+  $('back').disabled=!scene||(!finished&&(step===0||(mode==='practice'&&trialPosition()===0)));
+  $('progressText').textContent=step===3?'0'+(trialPosition()+1)+' / 03':'0'+(step+1)+' / 04';
   progress.forEach((b,i)=>{if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.classList.toggle('past',i<step);});
-  $('stageMeta').textContent=quiz?'无标注自测 · 第 '+(question+1)+' / 3 题':section.meta;
+  $('stageMeta').textContent=quiz?'无标注自测 · 第 '+(trialPosition()+1)+' / 3 题':section.meta;
   $('stageName').textContent=quiz?section.prompt:section.title;
   $('explanation').textContent=quiz?section.quizBody:section.body;
   $('task').hidden=quiz;
@@ -75,7 +131,7 @@ function showStep() {
   $('labels').disabled=step===3;
   $('labels').setAttribute('aria-pressed',String(step!==3&&labels));
   $('labels').lastElementChild.textContent=step===3?'标注已隐藏':'标注';
-  const level=opacityFor[step===3?question:step];
+  const level=opacityFor[step===3?question:step];priorLevel=level;
   $('muscleOpacity').value=level;$('opacityValue').value=level+'%';
   feedback(quiz&&solved[question]?section.success:quiz?'可以旋转、缩放，再轻点一次提交。':'',quiz&&solved[question]?'correct':'');
   updateNext();updateLegend();
@@ -84,20 +140,60 @@ function showStep() {
   if(!finished){const content=$('lessonContent');content.classList.remove('enter');void content.offsetWidth;content.classList.add('enter');}
 }
 function startQuiz() {
-  step=3;question=0;finished=false;attempts=[0,0,0];solved=[false,false,false];showStep();
+  trialId=crypto.randomUUID?.()||String(Date.now());
+  order=reviewMode.value==='adaptive'?priorities(trials()).map(x=>x.index):[0,1,2];
+  step=3;question=order[0];finished=false;attempts=[0,0,0];solved=[false,false,false];showStep();
 }
-function finish() {
+function finish(record=true) {
   finished=true;showStep();feedback('');
   const firstTry=attempts.filter(n=>n===1).length;
   $('score').textContent='三处都已辨认。首次点中 '+firstTry+' / 3 处。';
   const list=$('results');list.replaceChildren();
-  sections.forEach((s,i)=>{
+  const rows=trials();
+  if(!rows.some(r=>r.id===trialId)){
+    rows.push({id:trialId,counts:attempts.slice()});
+    if(record)writeLocal(reviewKey,rows.slice(-8));
+  }
+  recommend(rows.slice(-8));session.flush();
+  order.forEach(i=>{
+    const s=sections[i];
     const row=document.createElement('li'),detail=document.createElement('small');
     detail.textContent=attempts[i]===1?'首次点中':'第 '+attempts[i]+' 次点中';
     row.append(names[s.target],detail);list.append(row);
   });
 }
+// The in-frame action remains reachable when fullscreen hides the inspector.
+function updateRestore(){
+  const b=$('restoreInView'),hadFocus=b===document.activeElement;
+  const enabled=scene&&(inMap||step!==3);
+  const guided=enabled&&scene.hasNerveFocus();
+  const visible=enabled&&(!inMap||$('layersFold').querySelector('[data-layer=muscles]').getAttribute('aria-pressed')==='true');
+  const off=visible&&Number($('muscleOpacity').value)===0;
+  updateSolid();
+  const id=visible&&scene.transparentMuscles().at(-1);
+  const name=id&&(mapUI?.labelFor(id)||names[id]||id);
+  const text=guided?'恢复遮挡层':off?'显示肌肉':name?'恢复 '+name:'';
+  b.hidden=!text;
+  if(!text){if(hadFocus)$('model').focus({preventScroll:true});return;}
+  const caption=b.querySelector('span');
+  if(caption.textContent!==text)caption.textContent=text;
+  b.title=guided?'恢复周围组织，保留当前选择和视角':off?'将肌肉显影调到 100%':text;
+  b.setAttribute('aria-label',text);
+}
+function restoreMuscle(id){
+  if(!scene?.setMuscleTransparent(id,false))return;
+  updatePeeled();mapUI?.refreshTransparency();
+  if(!inMap)feedback(names[id]+'已恢复。');
+}
+$('restoreInView').onclick=()=>{
+  if(!scene)return;
+  if(scene.releaseNerveFocus()){updateRestore();return;}
+  const input=$('muscleOpacity');
+  if(Number(input.value)===0){input.value=100;input.dispatchEvent(new Event('input',{bubbles:true}));return;}
+  restoreMuscle(scene.transparentMuscles().at(-1));
+};
 function updatePeeled(){
+  updateRestore();
   const enabled=inMap||step!==3;$('muscleTools').hidden=!enabled;
   const ids=enabled&&scene?scene.transparentMuscles():[],list=$('peeledMuscles');
   list.replaceChildren();$('peeledRow').hidden=!ids.length;$('peelHint').hidden=Boolean(ids.length);
@@ -112,8 +208,15 @@ function picked(name,source='surface') {
   if(finished)return;
   if(!isQuiz()){
     if(source==='surface'&&name&&scene?.isMuscle(name)){
-      scene.setMuscleTransparent(name,true);updatePeeled();feedback(names[name]+'已透视。再点同一处可辨认深层结构。');return;
+      if(lessonMuscle===name){
+        lessonMuscle=null;scene.setMuscleTransparent(name,true);updatePeeled();
+        feedback(names[name]+'已透视。再点同一处可辨认深层结构。');return;
+      }
+      lessonMuscle=name;scene.inspectMuscle(name);
+      const note={deltoid:'覆盖肩关节外侧，中部肌束参与上臂外展。',supraspinatus:'位于肩胛冈上方，参与上臂外展。',infraspinatus:'位于肩胛冈下方，参与上臂外旋。',teresMinor:'紧邻冈下肌下缘，参与上臂外旋。',subscapularis:'位于肩胛骨前面，参与上臂内旋。'};
+      feedback(names[name]+' · '+(note[name]||'')+'再点同一块肌肉可透视。');return;
     }
+    lessonMuscle=null;scene?.inspectMuscle(null);
     feedback(name?'当前点选　'+names[name]:'点在了标本外。请轻点骨或肌肉的表面。');return;
   }
   if(solved[question])return;
@@ -121,24 +224,25 @@ function picked(name,source='surface') {
   if(!name){feedback('点在了标本外，请再点一次。');return;}
   attempts[question]++;
   if(name===s.target){
-    solved[question]=true;feedback(s.success,'correct');updateNext();return;
+    solved[question]=true;feedback(s.success,'correct');updateNext();session.flush();return;
   }
   if((s.target==='head'&&name==='humerus')||(s.target==='glenoid'&&name==='scapula'))feedback(s.sameBone,'wrong');
   else if(s.target==='glenoid'&&name==='labrum')feedback('这里是盂唇。试着点它环绕的浅凹内部。','wrong');
   else if(s.target==='infraspinatus'&&name==='deltoid')feedback('点到了表浅的三角肌。调低它的显影，再观察肩胛冈下方。','wrong');
   else feedback('点到了'+names[name]+'。再转一个角度，比较它和题目所述结构的位置。','wrong');
+  session.flush();
 }
 $('next').onclick=()=>{
   if($('next').disabled||finished)return;
   if(step<2){step++;showStep();}
   else if(step===2)startQuiz();
-  else if(question<2){question++;showStep();}
+  else if(trialPosition()<2){question=order[trialPosition()+1];showStep();}
   else finish();
 };
 $('back').onclick=()=>{
   if(!scene)return;
   if(finished){finished=false;showStep();}
-  else if(isQuiz()&&question>0){question--;showStep();}
+  else if(isQuiz()&&trialPosition()>0){question=order[trialPosition()-1];showStep();}
   else if(step>0){step--;showStep();}
 };
 $('repeat').onclick=startQuiz;
@@ -155,15 +259,41 @@ $('colorBones').onclick=()=>{
   colored=!colored;$('colorBones').setAttribute('aria-pressed',String(colored));scene?.setColors(colored);
   if(!inMap)updateLegend();
 };
+function updateSolid(){
+  const btn=$('solidMuscles');
+  btn.hidden=!scene||(!inMap&&step===3);
+  if(btn.hidden)return;
+  const full=Number($('muscleOpacity').value)===100&&!scene.hasNerveFocus()&&
+    (inMap?!scene.transparentMuscles().length&&$('layersFold').querySelector('[data-layer=muscles]').getAttribute('aria-pressed')==='true':!scene.transparentMuscles().includes('deltoid'));
+  const label=full?'调回':'实色';
+  if(btn.dataset.mode===label&&btn.dataset.level===String(priorLevel))return;
+  btn.dataset.mode=label;btn.dataset.level=priorLevel;btn.textContent=label;
+  btn.title=full?'调回之前的显影强度':inMap?'显示所有肌肉并恢复实色':'将三角肌恢复实色';
+  btn.setAttribute('aria-label',btn.title);
+}
+$('solidMuscles').onclick=()=>{
+  if(!scene||(!inMap&&step===3))return;
+  const input=$('muscleOpacity'),restore=$('solidMuscles').dataset.mode==='调回';
+  if(!restore){
+    if(Number(input.value)<100)priorLevel=Number(input.value);
+    if(inMap){
+      const layer=$('layersFold').querySelector('[data-layer=muscles]');
+      if(layer.getAttribute('aria-pressed')!=='true')layer.click();
+      scene.releaseNerveFocus();scene.restoreAllMuscles();mapUI?.refreshTransparency();
+    }else{scene.setMuscleTransparent('deltoid',false);lessonMuscle=null;}
+  }
+  input.value=restore?priorLevel:100;
+  input.dispatchEvent(new Event('input',{bubbles:true}));updatePeeled();
+};
 $('muscleOpacity').oninput=event=>{
-  const value=Number(event.target.value);$('opacityValue').value=value+'%';scene?.setOpacity(value);
+  if(lessonMuscle==='deltoid')lessonMuscle=null;
+  const value=Number(event.target.value),wasOff=$('opacityValue').value==='0%';
+  $('opacityValue').value=value+'%';scene?.setOpacity(value);
+  if(wasOff||value===0)updateRestore();else updateSolid();
 };
 $('peeledMuscles').onclick=event=>{
   const button=event.target.closest('[data-restore-group]');if(!button)return;
-  const group=button.dataset.restoreGroup;
-  if(scene?.setMuscleTransparent(group,false)){
-    updatePeeled();mapUI?.refreshTransparency();if(!inMap)feedback(names[group]+'已恢复。');
-  }
+  restoreMuscle(button.dataset.restoreGroup);
 };
 $('restoreAllMuscles').onclick=()=>{
   if(scene?.restoreAllMuscles()){
@@ -186,7 +316,7 @@ if(inMap){
   if(caption?.firstChild?.nodeType===Node.TEXT_NODE)caption.firstChild.textContent='肌肉显影 ';
   input.min=0;input.value=36;input.setAttribute('aria-label','肌肉显影强度');$('opacityValue').value='36%';
   const touch=matchMedia('(pointer: coarse)');
-  const gestures=()=>{$('gestures').textContent=touch.matches?'单指转动 · 双指缩放或平移 · 双击聚焦':'拖动旋转 · 点模型后滚轮向指针缩放 · 右键平移 · 双击聚焦';};
+  const gestures=()=>{$('gestures').textContent=touch.matches?'点肌肉查看 · 再点透视':'拖动旋转 · 滚轮缩放 · 点肌肉查看，再点透视';};
   gestures();touch.addEventListener('change',gestures);
 } else if(mode==='practice'){
   document.querySelector('.progress').hidden=true;
@@ -221,11 +351,11 @@ function changeURL(region,selected){
   const url=new URL(location.href);url.searchParams.set('view','map');
   if(region&&region!=='whole')url.searchParams.set('region',region);else url.searchParams.delete('region');
   if(selected)url.searchParams.set('structure',selected);else url.searchParams.delete('structure');
-  history.replaceState(null,'',url);
+  history.replaceState(history.state,'',url);
 }
 $('retry').onclick=()=>location.reload();
 function failure(reason){
-  scene=null;setStatus(reason,true);$('next').disabled=true;
+  session.suspend();scene=null;setStatus(reason,true);$('next').disabled=true;
 }
 $('model').addEventListener('webglcontextlost',event=>{event.preventDefault();failure('图形显示已中断，可重新载入右肩标本。');});
 try{
@@ -234,14 +364,49 @@ try{
     inMap?import('./shoulder-map.js'):null
   ]);
   scene=loaded;
+  const saved=session.saved;
+  if(typeof saved?.labels==='boolean')labels=saved.labels;
+  if(typeof saved?.colored==='boolean')colored=saved.colored;
+  $('colorBones').setAttribute('aria-pressed',String(colored));
   if(inMap){
     mapUI=module.createMapUI(scene,{isActive:()=>Boolean(scene),changeURL,setStatus,onPeelChange:updatePeeled});
-    const region=query.get('region')||'whole',aliases={fullLimb:'whole',proximalArm:'arm',girdle:'shoulder'};
-    await mapUI.open(aliases[region]||region,query.get('structure')||'');
+    const region=saved?.current?.region||query.get('region')||'whole',aliases={fullLimb:'whole',proximalArm:'arm',girdle:'shoulder'};
+    await mapUI.open(aliases[region]||region,saved?.current?.selected||query.get('structure')||'');
+    $('labels').setAttribute('aria-pressed',String(labels));
+    if(saved){
+      mapUI.restoreLayers(saved.camera?.layers);
+      $('layersFold').open=!!saved.layersOpen;
+      $('catalogCategory').value=saved.category||'all';
+      $('catalogFold').open=!!saved.catalogOpen;
+      if(saved.catalogOpen){
+        $('catalogCategory').dispatchEvent(new Event('change'));restoreScroll($('structureIndex'),saved.indexTop);
+      }
+    }
     scene.setLabels(labels);scene.setColors(colored);
     if(Number($('muscleOpacity').value)!==36)scene.setOpacity(Number($('muscleOpacity').value));
     updatePeeled();
   }else{
-    setStatus('');scene.setColors(colored);if(mode==='practice')startQuiz();else showStep();
+    setStatus('');scene.setColors(colored);
+    if(saved&&[0,1,2,3].includes(saved.step)&&[0,1,2].includes(saved.question)&&validTrial(saved.attempts)&&
+       Array.isArray(saved.order)&&saved.order.slice().sort().join(',')==='0,1,2'&&
+       Array.isArray(saved.solved)&&saved.solved.length===3&&saved.solved.every(value=>typeof value==='boolean')){
+      step=saved.step;question=saved.question;order=saved.order;trialId=saved.trialId;
+      attempts=saved.attempts;solved=saved.solved;
+      if(saved.finished&&solved.every(Boolean))finish(false);else showStep();
+      $('fact').open=!!saved.factOpen&&!isQuiz();
+    }else if(mode==='practice')startQuiz();
+    else{
+      const lesson=Number(query.get('lesson'));if([1,2,3].includes(lesson))step=lesson-1;
+      showStep();
+    }
   }
+  if(saved){
+    if(Number.isFinite(saved.level)){
+      $('muscleOpacity').value=saved.level;
+      $('muscleOpacity').dispatchEvent(new Event('input'));
+    }
+    scene.restore(saved.camera);updatePeeled();mapUI?.refreshTransparency();
+    restoreScroll(document.scrollingElement,saved.top);
+  }
+  session.start();
 }catch(error){failure(/WebGL/i.test(error.message)?'三维模型需要 WebGL 2。请在浏览器中启用图形加速后重试。':error.message);}

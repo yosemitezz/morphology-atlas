@@ -1,5 +1,5 @@
 const node=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
-const pdf='https://openstax.org/details/books/anatomy-and-physiology-2e';
+const pdf='library/openstax-ap2e.pdf';
 function link(label,url){const a=node('a',label);a.href=url;a.target='_blank';a.rel='noreferrer';return a}
 let goals;
 export async function mountBook(root,book,sourceLinks){

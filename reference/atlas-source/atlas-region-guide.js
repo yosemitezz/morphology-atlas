@@ -171,10 +171,23 @@ function mount(){
     $('guideMobileSlot').classList.toggle('expanded',expanded);
   }
   function nameOf(p){return p.nameZh||guideFact(p)?.[0]||p.name||'';}
+  const previousScroll=new Map();
+  let previousKey='',previousSelection,previousFocus='',previousContent='';
   function render(){
     const intro=guideRegion(region),active=Boolean(intro)&&!concealed;
     panel.hidden=!active;document.body.classList.toggle('has-region-guide',active);
-    if(!active)return;
+    if(!active){previousContent='';return;}
+    const groups=selected?[]:guideGroups(region,parts);
+    const contentKey=JSON.stringify([region,side,selected?.id,groups.map(g=>g.rows.map(p=>p.id))]);
+    if(previousContent===contentKey)return;
+    previousContent=contentKey;
+    const scroller=phone.matches?$('guideMobileSlot'):document.querySelector('#desk .inspector');
+    const key=region+'-'+side;
+    const change=key!==previousKey||previousSelection!==selected?.id;
+    if(previousKey&&!previousSelection&&change)previousScroll.set(previousKey,scroller.scrollTop);
+    const focus=document.activeElement;
+    if(focus?.matches('.guide-pick'))previousFocus=focus.dataset.id;
+    const returnToOverview=focus===$('guideOverview')&&previousSelection;
     const prefix=['shoulder','elbow','wrist-region','hip','knee','ankle'].includes(region)?(side==='left'?'左':side==='right'?'右':''):'';
     const title=prefix+intro[0];
     const fact=selected?guideFact(selected):null;
@@ -189,7 +202,7 @@ function mount(){
       attachSources($('guideSources'),fact?.slice(3)); 
     }else{
       content.append(text('p',intro[2]));
-      for(const {caption,tissue,rows} of guideGroups(region,parts)){
+      for(const {caption,tissue,rows} of groups){
         const group=text('div','','guide-link-group');group.append(text('h3',caption));const buttons=text('div','','guide-links');
         for(const p of rows){
           const button=text('button',guideFact(p)?.[0]||nameOf(p),'guide-pick');button.type='button';button.dataset.group=guideKey(p);button.dataset.id=p.id;button.dataset.tissue=p.system||tissue;
@@ -200,6 +213,15 @@ function mount(){
       attachSources($('guideSources'),intro.slice(3));
     }
     position();
+    if(change){
+      scroller.scrollTop=selected?0:(previousScroll.get(key)||0);
+      if(selected&&focus?.matches('.guide-pick'))$('guideOverview').focus({preventScroll:true});
+      if(!selected&&returnToOverview){
+        const origin=[...links.querySelectorAll('.guide-pick')].find(n=>n.dataset.id===previousFocus);
+        origin?.focus({preventScroll:true});
+      }
+      previousKey=key;previousSelection=selected?.id;
+    }
   }
   $('guideExpand').onclick=()=>{expanded=!expanded;position();};
   $('guideOverview').onclick=()=>window.dispatchEvent(new CustomEvent('atlas:select-structure',{detail:{id:null,group:null,side}}));

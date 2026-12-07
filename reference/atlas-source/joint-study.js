@@ -30,7 +30,7 @@ function cineView(){
  const row=node('div','j-frame'),range=node('input'),tools=node('div','j-options');range.type='range';range.min='0';range.step='1';range.ariaLabel='MRI 帧号';row.append(range,frame);
  const render=makeCine(canvas,frame);let index=0,timer=0,clip=cineClips[0];
  const stop=()=>{clearInterval(timer);timer=0;play.textContent='播放'};
- const paint=()=>{range.value=String(index);render(clip,index)};
+ const paint=()=>{range.value=String(index);range.style.setProperty('--progress',100*index/(clip.frames-1)+'%');render(clip,index)};
  const jump=n=>{stop();index=Math.max(0,Math.min(clip.frames-1,n));paint()};
  const play=action('播放',()=>{if(timer){stop();return}play.textContent='暂停';timer=setInterval(()=>{index=(index+1)%clip.frames;paint()},90)});
  tools.append(action('上一帧',()=>jump(index-1)),play,action('下一帧',()=>jump(index+1)));
@@ -38,18 +38,69 @@ function cineView(){
  body.append(pick,canvas,row,tools,note,credit);const setup=()=>{stop();clip=cineClips[+pick.value];range.max=clip.frames-1;index=0;canvas.width=clip.w;canvas.height=clip.h;frame.textContent='载入影像…';note.textContent=clip.plane+' · '+clip.note;paint()};pick.onchange=setup;range.oninput=()=>jump(+range.value);signal.addEventListener('abort',stop,{once:true});setup();return dialog;
 }
 
-function motionView(host,study,side,onExpand){
- let i=0,angle=0,direction=1,timer=0;const pick=node('select','j-structure'),canvas=node('canvas','j-motion-canvas'),frame=node('div','j-frame'),range=node('input'),value=node('output'),note=node('p','j-note'),tools=node('div','j-row');
- study.motions.forEach((m,i)=>pick.append(option(m.name+' · '+m.plane,i)));pick.ariaLabel='示意的关节动作';range.type='range';range.min='0';range.step='1';range.ariaLabel='示意运动角度';frame.append(range,value);
- const paint=()=>{const m=study.motions[i];drawMotion(canvas,m,angle,side);canvas.ariaLabel=m.name+'运动方向示意，当前 '+angle+' 度';range.value=angle;value.value=angle+'°'};
- const stop=()=>{clearInterval(timer);timer=0;play.textContent='播放方向图'};
- const play=action('播放方向图',()=>{if(timer){stop();return}play.textContent='暂停';timer=setInterval(()=>{angle+=direction;if(angle>=study.motions[i].limit){angle=study.motions[i].limit;direction=-1}else if(angle<=0){angle=0;direction=1}paint()},45)});
- function setup(){stop();i=Number(pick.value);angle=0;direction=1;range.max=study.motions[i].limit;note.textContent=study.motions[i].note;paint()}
- range.oninput=()=>{stop();angle=+range.value;paint()};pick.onchange=setup;
- tools.append(play,action('回到起始位',()=>{stop();angle=0;direction=1;paint()}));
- if(onExpand)tools.append(action('放大',onExpand));
- if(study.id==='wrist'){host.append(action('观察实测 4D CT　↗',openWristCT,'j-ct-link'),action('逐帧观察动态 MRI　↗',cineView,'j-cine-link'));}
- host.append(node('p','j-cap','运动方向示意'),pick,canvas,frame,tools,note,node('p','j-note','角度为演示输入，未建模软组织张力、活动极限和接触力。'));setup();return stop;
+function motionView(host,study,side,onExpand,initial=null,onReturn=null){
+ let i=0,angle=0,direction=1,frameId=0,last=0,rate=1,visibleAngle=-1;
+ const pick=node('select','j-structure'),canvas=node('canvas','j-motion-canvas'),frame=node('div','j-frame'),range=node('input'),value=node('output'),note=node('p','j-note'),tools=node('div','j-player'),wrap=node('div','j-diagram');
+ study.motions.forEach((m,i)=>pick.append(option(m.name+' · '+m.plane,i)));
+ pick.ariaLabel='示意的关节动作';range.type='range';range.min='0';range.step='1';range.ariaLabel='示意运动角度';
+ tools.role='group';tools.ariaLabel='运动控制';frame.append(range,value);
+ function paint(force=false){
+   const m=study.motions[i],rounded=Math.round(angle);
+   drawMotion(canvas,m,angle,side);
+   if(force||visibleAngle!==rounded){
+     visibleAngle=rounded;canvas.ariaLabel=m.name+'运动方向示意，当前 '+rounded+' 度';
+     range.value=rounded;range.style.setProperty('--progress',100*rounded/m.limit+'%');value.value=rounded+'°';
+   }
+ }
+ function icon(name,fn,cls,shape){
+   const btn=action('',fn,cls);btn.title=btn.ariaLabel=name;
+   btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+shape+'</svg>';
+   return btn;
+ }
+ function stop(){
+   cancelAnimationFrame(frameId);frameId=0;last=0;
+   play.setAttribute('aria-pressed','false');play.title=play.ariaLabel='播放方向图';
+ }
+ function sample(now){
+   if(!canvas.isConnected||document.hidden){stop();return}
+   const limit=study.motions[i].limit,dt=last?Math.min(now-last,60):0;
+   last=now;angle+=direction*rate*dt/45;
+   if(angle>=limit){angle=limit;direction=-1}
+   if(angle<=0){angle=0;direction=1}
+   paint();frameId=requestAnimationFrame(sample);
+ }
+ const play=icon('播放方向图',()=>{
+   if(frameId){stop();return}
+   play.setAttribute('aria-pressed','true');play.title=play.ariaLabel='暂停';
+   frameId=requestAnimationFrame(sample);
+ },'j-play','<path class="run" d="M7 4.6v14.8L19 12z" fill="currentColor" stroke-width="1.2"/><path class="pause" d="M8.6 5v14M15.4 5v14" stroke-width="3.3"/>');
+ const jump=next=>{stop();const limit=study.motions[i].limit;angle=Math.max(0,Math.min(next,limit));direction=angle>=limit?-1:1;paint(true)};
+ const speed=action('1×',()=>{rate=rate===1 ? .5 : rate===.5 ? 2 : 1;speed.textContent=rate+'×';speed.ariaLabel='播放速度 · '+rate+'×'},'j-rate');
+ speed.title='播放速度';speed.ariaLabel='播放速度 · 1×';
+ const back=icon('上一度',()=>jump(Math.round(angle)-1),'j-prev','<path d="M6.5 5v14M17 6l-7 6 7 6z"/>');
+ const forward=icon('下一度',()=>jump(Math.round(angle)+1),'j-next','<path d="M17.5 5v14M7 6l7 6-7 6z"/>');
+ const reset=icon('回到起始位',()=>jump(0),'j-reset','<path d="M4 5v5h5M4.4 10A8 8 0 1 1 5 16"/>');
+ tools.append(reset,back,play,forward,speed);
+ wrap.append(canvas,frame,tools);
+ const snapshot=()=>({index:i,angle,rate,direction});
+ const resume=state=>{
+   if(!pick.isConnected)return;
+   pick.value=String(state.index);setup();
+   rate=state.rate;speed.textContent=rate+'×';speed.ariaLabel='播放速度 · '+rate+'×';
+   angle=state.angle;direction=state.direction;paint(true);
+ };
+ if(onExpand)wrap.append(icon('放大',()=>{stop();onExpand(snapshot(),resume)},'j-open','<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>'));
+ const setup=()=>{i=Number(pick.value);range.max=study.motions[i].limit;note.textContent=study.motions[i].note;jump(0)};
+ range.oninput=()=>jump(+range.value);pick.onchange=setup;
+ const repaint=()=>paint(true);
+ const hide=()=>{if(document.hidden)stop()};
+ addEventListener('atlas:language',repaint);document.addEventListener('visibilitychange',hide);
+ const viewer=new IntersectionObserver(entries=>{if(!entries.at(-1).isIntersecting)stop()});
+ if(study.id==='wrist'){host.append(action('观察实测 4D CT　↗',openWristCT,'j-ct-link'),action('逐帧观察动态 MRI　↗',cineView,'j-cine-link'))}
+ host.append(node('p','j-cap','运动方向示意'),pick,wrap,note,node('p','j-note','角度为演示输入，未建模软组织张力、活动极限和接触力。'));
+ if(initial)resume(initial);else setup();
+ viewer.observe(canvas);
+ return ()=>{stop();viewer.disconnect();onReturn?.(snapshot());removeEventListener('atlas:language',repaint);document.removeEventListener('visibilitychange',hide)};
 }
 
 export {studies as jointStudies};
@@ -107,8 +158,8 @@ export function mountJointStudy(host,{ensureAtlas,applyScene}){
   const body=node('div');host.append(body);
   if(tab==='标本')sceneView(body);
   if(tab==='自测')quizView(body);
-  if(tab==='运动')stopAnimation=motionView(body,current,side,()=>{const {body:pop,signal}=makeModal(current.title+' · 运动方向');const cleanup=motionView(pop,current,side);signal.addEventListener('abort',cleanup,{once:true})});
-  const ref=node('p','j-note');ref.append(source('教材 · 相关章节','https://openstax.org/details/books/anatomy-and-physiology-2e#page='+current.page));host.append(ref);
+  if(tab==='运动')stopAnimation=motionView(body,current,side,(state,resume)=>{const {body:pop,signal}=makeModal(current.title+' · 运动方向');const cleanup=motionView(pop,current,side,null,state,resume);signal.addEventListener('abort',cleanup,{once:true})});
+  const ref=node('p','j-note');ref.append(source('教材 · 相关章节','library/openstax-ap2e.pdf#page='+current.page));host.append(ref);
  }
  function change(study){current=study;layer=0;tab='标本';selected=null;translucentBones=false;if(current.midline)side='Right';paint();return apply()}
  return {

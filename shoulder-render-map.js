@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three.module.min.js';
+import {reliefBytes,reliefShader} from './render-palette.js';
 export {decodeContextBuffer} from './assets/shoulder/context-codec.js';
 
 const hues={bones:'#e5e3de',muscles:'#e58a80',nerves:'#f7c72f',arteries:'#f04445',veins:'#4388f6'};
@@ -53,6 +54,7 @@ const innervation={
 
 const V=THREE.Vector3;
 const clamp=THREE.MathUtils.clamp;
+const touchLabels=matchMedia('(pointer:coarse)');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const colorCache=new Map();
 function rgba(hex,alpha){
@@ -127,7 +129,7 @@ function surfaceAtHeight(meshes,height,center){
 
 // Each source mesh remains available for exact ray hits. Render a pair of shared
 // index buffers per tissue layer so rotating the full limb takes only a few draws.
-function batchLayer(meshes,parent){
+function batchLayer(meshes,parent,layer){
   const total=meshes.reduce((n,m)=>n+m.geometry.attributes.position.count,0);
   const indicesLength=meshes.reduce((n,m)=>n+m.geometry.index.count,0);
   const position=new Float32Array(total*3),normal=new Int8Array(total*3),color=new Uint8Array(total*4);
@@ -145,12 +147,16 @@ function batchLayer(meshes,parent){
   }
   const pos=new THREE.BufferAttribute(position,3),norm=new THREE.BufferAttribute(normal,3,true);
   const colors=new THREE.BufferAttribute(color,4,true).setUsage(THREE.DynamicDrawUsage);
+  const relief=new THREE.BufferAttribute(reliefBytes(position,normal,index),1,true);
+  const response={bones:.54,muscles:.445,nerves:.50,arteries:.34,veins:.365};
   function drawMesh(transparent){
     const geometry=new THREE.BufferGeometry();
     geometry.setAttribute('position',pos);geometry.setAttribute('normal',norm);geometry.setAttribute('color',colors);
     geometry.setIndex(new THREE.BufferAttribute(new Index(indicesLength),1).setUsage(THREE.DynamicDrawUsage));
     geometry.computeBoundingSphere();
-    const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.79,transparent,depthWrite:!transparent});
+    geometry.setAttribute('atlasRelief',relief);
+    const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:transparent ? .62 : (response[layer]??.52),transparent,depthWrite:!transparent});
+    material.onBeforeCompile=reliefShader;
     const draw=new THREE.Mesh(geometry,material);draw.renderOrder=transparent?1:0;parent.add(draw);
     return draw;
   }
@@ -332,7 +338,7 @@ export function makeRegionalMap({scene,labelLayer,core,extras,coreManifest,conte
   const batches=new Map();
   for(const layer of Object.keys(hues)){
     const meshes=all.filter(m=>groups.get(m.userData.group).layer===layer);
-    if(meshes.length)batches.set(layer,batchLayer(meshes,root));
+    if(meshes.length)batches.set(layer,batchLayer(meshes,root,layer));
   }
   const pulse=makePulse(root),styles=new Map();
   let chosen=null,surfaces=[],opaque=[],labels=new Map(),active=false;
@@ -363,6 +369,8 @@ export function makeRegionalMap({scene,labelLayer,core,extras,coreManifest,conte
         else if(layer==='bones')opacity=.47;
         else if(layer==='muscles')opacity=muscleOpacity*.46;
         else opacity=.21;
+      }else if(emphasis===id&&layer==='muscles'&&muscleOpacity>0){
+        color='#e88163';opacity=1;
       }else if(emphasis===id&&layer!=='muscles'){
         color=layer==='bones'?'#f9e0ab':layer==='arteries'?'#ff7468':'#88b8ff';
         opacity=1;
@@ -508,7 +516,7 @@ export function makeRegionalMap({scene,labelLayer,core,extras,coreManifest,conte
       if(placed.size>=max||depthTests>=62)break;
       const s=groups.get(id),coords=(overview&&overviewAnchors[id])||regionAnchors?.[id]||s.anchor;
       const anchor=new V(...coords);
-      const title=s.short||s.nameZh,w=clamp([...title].reduce((n,c)=>n+(c.charCodeAt(0)>255?11.5:6.4),13),29,132),h=18;
+      const title=document.documentElement.lang==='en'?(window.atlasText?.(s.short||s.nameZh)||s.name):(s.short||s.nameZh),w=clamp([...title].reduce((n,c)=>n+(c.charCodeAt(0)>255?11.5:6.4),13),29,132),h=width<801||touchLabels.matches?25:22;
       let place=labelSite(id,anchor,w,h);
       if(!place&&overview&&overviewAlternates[id])for(const point of overviewAlternates[id]){
         place=labelSite(id,point,w,h);if(place)break;
@@ -529,6 +537,7 @@ export function makeRegionalMap({scene,labelLayer,core,extras,coreManifest,conte
         el.addEventListener('click',()=>onPick(id,'label'));
         labelLayer.append(el);labels.set(id,el);
       }
+      if(el.textContent!==title)el.textContent=title;
       el.hidden=false;el.dataset.selected=String(id===chosen);
       el.dataset.modelX=place.x.toFixed(2);el.dataset.modelY=place.y.toFixed(2);
       el.style.transform='translate('+Math.round(place.l)+'px,'+Math.round(place.t)+'px)';

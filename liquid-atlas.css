@@ -1,0 +1,215 @@
+/* Liquid Glass UI enhancements. A plain, usable control is always rendered first.
+   The print, forced colour and reduced transparency paths do not require WebGL. */
+:root {
+  --lens-track: #252c49;
+  --lens-pale: #b3ccff;
+  --lens-light: #f3f6ff;
+  --lens-ink: #121a36;
+  --lens-rail: #56617f;
+  --lens-fill: #96adff;
+  --lens-body: #171c36;
+  --lens-glow: #b6d4ff;
+}
+:root[data-theme=light] {
+  --lens-track: #d9e1f3;
+  --lens-pale: #334a99;
+  --lens-light: #1e2841;
+  --lens-ink: #fff;
+  --lens-rail: #aab5cd;
+  --lens-fill: #4459ab;
+  --lens-body: #f6f8ff;
+  --lens-glow: #fff;
+}
+.lg-local { position: relative; }
+.lg-surface { isolation: isolate; }
+.lg-surface.lg-fallback > canvas.lg-optics { display: none; }
+@media(prefers-reduced-transparency:reduce), (forced-colors:active) {
+  .plate-media .plate-lens { display: none; }
+}
+.lg-surface > canvas.lg-optics {
+  position: absolute; z-index: -1; display: block; pointer-events: none !important;
+  user-select: none; max-width: none; max-height: none; margin: 0; padding: 0;
+  border: none; background: transparent; border-radius: 0; box-shadow: none;
+}
+/* Home. The preview has a moving loupe. The surrounding type is never sampled. */
+.site-head .open-search, header.top #atlasSearch, header.top #catalogToggle, header.top .atlas-menu > summary {
+  border-radius: 999px; color: var(--lens-light); border: 1px solid #a6bdff4d;
+  background: linear-gradient(162deg,#ccd6ff21 0%,#8291ff0f 54%,#7a9cff19);
+  box-shadow: inset 0 1px #ffffff16, inset 0 -1px #90aaff0c;
+  background-color: var(--lens-body);
+}
+.site-head .open-search { padding-inline: 15px; }
+.site-head .open-search kbd, header.top #atlasSearch kbd { border-radius: 6px; }
+.site-head .open-search:hover, header.top .headerEnd > button:is(:hover,[aria-expanded=true]),
+header.top .atlas-menu[open] > summary { border-color: #cddaff82; }
+.intro a.primary {
+  width: fit-content; min-height: 56px; padding: 0 0 0 24px; gap: 36px; border-radius: 50px;
+  color: #0d2141; background: linear-gradient(120deg,#ccdfff,#96b8ff 70%,#bbeafc);
+  box-shadow: inset 0 1px 1px #fff9, inset 0 -2px 3px #6783c28a, 0 6px 18px -9px #05091870;
+  font-size: 1.0625rem; font-weight: 680; white-space: nowrap; letter-spacing: .01em;
+}
+.intro a.primary > span { display: grid; place-items: center; width: 56px; height: 56px; }
+.intro a.primary:hover { filter: none; }
+.intro a.primary:focus-visible { outline-offset: 6px; }
+.plate-media { position: relative; isolation: isolate; border-radius: 22px; overflow: hidden; }
+.plate-media::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff6b; pointer-events: none; }
+.plate-media .plate-lens {
+  position: absolute; top: 14px; right: 14px; width: 46px; height: 46px; display: grid;
+  place-items: center; color: #233259; border-radius: 50%; pointer-events: none;
+  background: #f4f7ffda; box-shadow: inset 0 0 0 1px white,0 2px 8px #141c3330;
+}
+.plate-lens svg { opacity: var(--loupe-icon,1); }
+.plate-media .plate-lens:not(.lg-live) svg { display: none; }
+.plate-media .plate-lens:not(.lg-live)::after { content: "↗"; font: 600 22px/1 "Segoe UI", sans-serif; }
+#previewLink.loupe-tracking { cursor: zoom-in; }
+.region-plate figcaption { margin-top: 10px; }
+#regions .body-tabs, #desk #sides:not([hidden]) {
+  position: relative; display: inline-flex; width: max-content; max-width: 100%; align-items: stretch;
+  border-radius: 100px; border: 1px solid #a0b5e747; background: linear-gradient(174deg,#a6bbef15,#737bca08),var(--lens-body);
+  box-shadow: inset 0 1px 1px #ffffff14, inset 0 -1px 2px #0001;
+  gap: 2px; padding: 4px; vertical-align: middle; isolation: isolate;
+}
+#regions .body-tabs { margin-top: 4px; }
+#regions .body-tabs a, #desk #sides button {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center;
+  line-height: 1.3; border: 0; border-radius: 80px; padding: 0 23px;
+  background: transparent; box-shadow: none; color: var(--lens-light); white-space: nowrap;
+  text-decoration: none; font-weight: 550; transition: color 120ms,background-color 150ms;
+}
+#regions .body-tabs a { min-height: 42px; }
+#desk #sides:not([hidden]) { padding: 3px; }
+#desk #sides button { padding: 0 13px; min-height: 34px; }
+#regions .body-tabs a[aria-selected=true], #desk #sides button[aria-pressed=true] {
+  color: white; background: linear-gradient(163deg,#576eac,#334781);
+  box-shadow: inset 0 1px 1px #e3fbff6e, inset 0 -1px #c0ccff55; font-weight: 650;
+}
+#regions .body-tabs.lg-live a[aria-selected=true], #desk #sides.lg-live button[aria-pressed=true] {
+  color: var(--lens-light); background: transparent; box-shadow: none;
+}
+#regions .body-tabs a:focus-visible, #desk #sides button:focus-visible { outline-offset: -3px; }
+#regions .body-panes > section { padding-top: 17px; padding-left: 3px; }
+#regions .body-panes a::after { margin-left: 1px; color: var(--muted); }
+.intro .continue-study { margin-top: 14px; }
+/* Floating instruments. Only the instruments get this material, not the specimen. */
+.stage .viewtools .glassBtn, .stage .stageMobile button, .stage .jointMapBar .jointToggle {
+  border: 1px solid #8b9ebc99; background: linear-gradient(155deg,#fffffffa,#f1f7ffd9);
+  color: #233554; border-radius: 22px;
+  box-shadow: 0 3px 10px #283c5c13, inset 0 1px 1px white, inset 0 -1px 2px #9fb4d740;
+}
+.stage .viewtools .glassBtn:not([hidden]) { min-width: 40px; height: 40px; }
+.stage .jointMapBar .jointToggle { min-height: 36px; padding-inline: 13px; font-size: 12px; }
+.stage .viewtools #canvasToolsToggle[aria-expanded=true] { box-shadow: 0 0 0 2px #536aae; }
+.stage #canvasTools.toolDock, .stage .peel-dock, .atlas-menu .menu-panel {
+  border: 1px solid #c7d3eb; color: #1d3057; border-radius: 20px;
+  background: linear-gradient(147deg,#ffffffec,#f3f6ffeb 68%,#e4edffea);
+  box-shadow: inset 0 1px 1px white, inset 0 -1px 1px #c3d4f791, 0 6px 20px -6px #17284e44;
+}
+.stage .peel-dock { border-radius: 25px; padding: 4px; }
+.stage .peel-dock :is(button,summary) { border-radius: 24px; }
+.stage .peel-dock #restoreLast { background: #dae6ff; color: #203765; }
+.stage #canvasTools.toolDock :is(button,select) { border-radius: 15px; }
+.stage #canvasTools.expanded { top: 67px; }
+@media (max-width:800px) {
+  .stage #canvasTools.expanded { top: 63px; }
+}
+@media (max-width:440px) and (min-height:540px) {
+  .stage:has(#peelDock:not([hidden])) #viewport > div[role=img] { translate: 0 -58px; }
+}
+header.top .atlas-menu .menu-panel {
+  color: #e9efff; background: linear-gradient(140deg,#292f4efa,#161b35fb);
+  border-color: #95a6de70; box-shadow: inset 0 1px 0 #ffffff23,0 10px 28px -6px #0005;
+  padding: 7px;
+}
+header.top .menu-panel :is(.menu-pref,button) { border-radius: 13px; }
+#workspace .zoom-glass { display: flex; align-items: center; border-radius: 40px; border: 1px solid #a5b8ed59; background: var(--lens-track); }
+#workspace .zoom-glass button { position: relative; color: var(--lens-light); background: transparent; border: 0; border-radius: 50%; }
+#workspace .zoom-glass button:hover { background: #a9c7ff29; }
+#workspace #viewLabel { margin-right: 5px; }
+#workspace #restoreInView {
+  display:flex; position:absolute; z-index:4; bottom:12px; left:12px; align-items:center; gap:6px;
+  border-radius:24px; padding:0 14px; min-height:40px; max-width:calc(100% - 220px);
+  font:600 .8125rem/1.35 var(--font); background:#bed7ff; color:#102344; border:1px solid transparent;
+}
+#workspace #restoreInView[hidden], #workspace #restoreInView:not([hidden]) ~ #gestures { display:none; }
+#restoreInView svg { flex:none; }
+#restoreInView span { min-width:0; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+@media (max-width:710px), (pointer:coarse) {
+  #workspace #restoreInView { min-height:44px; }
+}
+@media (max-width:710px) {
+  #workspace #restoreInView { bottom:8px; left:8px; max-width:calc(100% - 158px); padding:0 10px; gap:5px; }
+  #modelFrame:has(#restoreInView:not([hidden])) #viewLabel { display:none; }
+}
+#workspace :is(#labels,#fullscreen) { background: var(--lens-track); border: 1px solid #b6ccff5a; color: var(--lens-light); border-radius: 22px; }
+#workspace #labels { min-width: 58px; padding-inline: 13px; }
+#workspace #labels[aria-pressed=true] { box-shadow: 0 0 0 1px #9ab1fb; }
+#workspace .step-actions .primary {
+  border-radius: 28px; background: linear-gradient(110deg,#c6dcff,#9bb8ff,#b5dafb);
+  color: #102344; font-weight: 650; padding-inline: 18px;
+}
+#workspace .step-actions #back { border-radius: 50%; }
+#workspace .step-actions :is(#back,.primary) { min-height: 44px; }
+/* Transparent backgrounds are enabled only after the first successful GPU frame. */
+.intro a.primary.lg-live, .plate-media .plate-lens.lg-live, .site-head #openSearch.lg-live,
+header.top #atlasSearch.lg-live, .stage .viewtools #canvasToolsToggle.lg-live,
+#workspace .zoom-glass.lg-live, #workspace #labels.lg-live,
+#workspace #restoreInView.lg-live, #workspace .step-actions .primary.lg-live {
+  background: transparent; border-color: transparent;
+}
+.intro a.primary.lg-live, .plate-media .plate-lens.lg-live, #workspace #labels.lg-live:not([aria-pressed=true]),
+.site-head #openSearch.lg-live, header.top #atlasSearch.lg-live { box-shadow: none; }
+#workspace .model-settings #colorBones { gap: 8px; min-height: 44px; }
+#workspace #colorBones .switch {
+  flex: none; display: inline-block; width: 41px; height: 24px; background: var(--lens-rail);
+  border-radius: 18px; box-shadow: inset 0 1px 3px #0e18363d;
+}
+#workspace #colorBones[aria-pressed=true] .switch { background: #536cbb; }
+#workspace #colorBones .switch::after { width: 18px; height: 18px; left: 3px; box-shadow: 0 1px 3px #17234350; }
+#workspace #colorBones[aria-pressed=true] .switch::after { left: 20px; }
+#workspace #colorBones .switch.lg-live::after { display: none; }
+#workspace .opacity { min-height: 44px; }
+#workspace .opacity output { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+#workspace .liquid-range { position: relative; width: clamp(100px,11vw,180px); height: 40px; display: inline-grid; align-items: center; }
+#workspace .liquid-range #muscleOpacity { height: 40px; width: 100%; max-width: none; margin: 0; padding: 0; cursor: pointer; touch-action: pan-y; }
+#workspace .liquid-range.lg-live #muscleOpacity { appearance: none; background: transparent; }
+#workspace .liquid-range.lg-live #muscleOpacity::-webkit-slider-thumb { appearance: none; width: 24px; height: 30px; background: transparent; }
+#workspace .liquid-range.lg-live #muscleOpacity::-moz-range-thumb { width: 24px; height: 30px; border: none; background: transparent; }
+#workspace .liquid-range.lg-live #muscleOpacity::-moz-range-track { background: transparent; }
+#workspace .liquid-range.lg-live::before {
+  content: ""; position: absolute; z-index: -2; left: 0; right: 0; top: calc(50% - 3px); height: 6px; border-radius: 6px;
+  background: linear-gradient(to right,var(--lens-fill) var(--level),var(--lens-rail) var(--level));
+}
+#workspace .specimen .model-settings { gap: 4px 12px; }
+@media(max-width:800px), (pointer:coarse) {
+  #workspace .zoom-glass button, #desk #sides button, .stage .viewtools .glassBtn:not([hidden]),
+  .stage .jointMapBar .jointToggle { min-height: 44px; min-width: 44px; }
+  #regions .body-tabs a { min-height: 44px; padding-inline: clamp(10px,3.8vw,20px); }
+  #workspace .specimen .model-settings { gap: 2px 7px; }
+  #workspace .liquid-range { width: clamp(80px,24vw,130px); }
+  .stage .peel-dock { padding: 3px; }
+  #regions .body-tabs { max-width: 100%; }
+  #workspace #labels { min-width: 48px; padding-inline: 9px; }
+}
+@media(max-width:370px) {
+  #workspace .opacity { gap: 4px; }
+  #workspace .liquid-range { width: 72px; }
+  #workspace .specimen .model-settings { column-gap: 4px; }
+  #workspace .model-settings #colorBones { gap: 5px; }
+  #desk #sides button { padding-inline: 10px; }
+  .plate-media .plate-lens { width: 38px; height: 38px; top: 10px; right: 10px; }
+}
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
+  #previewLink .plate-lens svg { display: none; }
+  #previewLink .plate-lens::after { content: "↗"; font: 600 22px/1 "Segoe UI",sans-serif; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes lg-open { from { opacity: .48; transform: translateY(-4px) scale(.975); } }
+  header.top .atlas-menu[open] .menu-panel, #canvasTools.expanded { transform-origin: top right; animation: lg-open 185ms cubic-bezier(.23,.72,.3,1); }
+}
+@media (forced-colors:active) {
+  #regions .body-tabs a[aria-selected=true], #desk #sides button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -3px; }
+  #workspace #colorBones .switch { border: 1px solid ButtonText; }
+  #workspace #colorBones .switch::after { background: ButtonText; }
+  .plate-lens { display: none !important; }
+}
+

@@ -1,16 +1,24 @@
 # 形态 Atlas | Morphology Atlas
 
-交互式中文人体解剖图谱。拖动旋转右上肢，直接点选三角肌使其透明，再观察深面的骨和神经。肩关节互动课可练习辨认肱骨头、关节盂与盂唇。
+基于线上 **v18** 的开源版。拖动旋转右上肢，先点选肌肉查看结构，再点同一块肌肉透视；可单独恢复透明组织。新版支持中英文切换、视角自动环绕和分步转动，以及更新后的液态玻璃界面和骨骼、肌肉、血管渲染。
 
 - [完整线上演示](https://morphology-anatomy-atlas.yosemitenb667.chatgpt.site)
-- [在线肩部演示](https://morphology-anatomy-atlas.yosemitenb667.chatgpt.site/shoulder.html?view=map&region=shoulder)
+- [在线上肢地图](https://morphology-anatomy-atlas.yosemitenb667.chatgpt.site/shoulder.html?view=map&region=shoulder)
 
 ## 本地运行
 
-在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，浏览器打开 http://127.0.0.1:8000/。需要启用 WebGL。右上肢和肩关节课可独立运行，不需要访问外网。
+在仓库根目录运行：
 
-根目录是可运行的公开版。`reference/atlas-source/` 保留全身图谱的前端代码供参考，不是可直接运行的完整全身数据包。没有发布真人 CT 切片、医学影像、教材 PDF、课程资料、高清全身模型、私有构建数据或原仓库历史。
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+打开 http://127.0.0.1:8000/。需要支持 WebGL 的浏览器。根目录包含可运行的右上肢地图和肩关节互动课，模型和界面不依赖外网；原文链接需要联网。首次从旧版已运行的地址更新时，可按 Ctrl+F5 刷新。
+
+## 本仓库包含什么
+
+`reference/atlas-source/` 是 v18 的全身图谱前端参考源码，包括关节运动界面和双语切换，不是可独立运行的完整全身版。仓库不包含全身模型数据、真人 CT 切片、教材 PDF、课程资料或网站构建历史。
 
 ## 许可
 
-原项目自己的独立界面与程序代码采用 MIT（见 LICENSE）。Three.js 和 OrbitControls 保留各自 MIT 许可。上肢模型及模型索引按 CC BY-SA 4.0，其他第三方资料不因收录而改为 MIT。见 THIRD_PARTY_NOTICES.md 及随附署名。仅作学习演示，不用于诊断。
+原项目代码采用 MIT（见 LICENSE）。第三方代码和数据保留各自许可，右上肢模型按 CC BY-SA 4.0 分发。见 [第三方声明](THIRD_PARTY_NOTICES.md)。仅用于学习，不用于诊断。

@@ -21,35 +21,38 @@
   </script>
   <link rel="stylesheet" href="shoulder-brand.css">
   <link rel="stylesheet" href="shoulder-home.css">
-</head>
-<body>
+  <link rel="stylesheet" href="study-access.css"><link rel="stylesheet" href="liquid-atlas.css">
+<link rel="stylesheet" href="atlas-edition.css"><script type="module" src="atlas-lang.js"></script><script>try{const l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('atlas-language');if(l==='en')document.documentElement.lang='en'}catch{}</script></head>
+<body class="atlas-home">
   <a class="skip" href="#main">跳到主要内容</a>
   <header class="site-head">
     <a class="identity" aria-label="形态 Atlas 首页" href="./"><span class="atlas-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>形态 Atlas</b></a>
-    <button id="openSearch" class="open-search" type="button" aria-label="搜索解剖结构" title="搜索解剖结构（/）"><i class="search-glyph" aria-hidden="true"></i><span>搜索结构</span><kbd>/</kbd></button>
+    <div class="header-functions"><div class="language-switch" role="group" aria-label="Language / 语言" translate="no"><button type="button" lang="zh-CN" data-language="zh" aria-label="中文" aria-pressed="true">中</button><button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false">EN</button></div>
+    <button id="openSearch" class="open-search" type="button" aria-label="搜索解剖结构" title="搜索解剖结构（/）"><i class="search-glyph" aria-hidden="true"></i><span>搜索结构</span><kbd>/</kbd></button></div>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="title">
       <div class="intro">
         <h1 id="title">人体解剖图谱</h1>
-        <p>点选肌肉，让它变透明，观察深面的骨。</p>
-        <a class="primary" href="atlas.html">进入解剖台 <span aria-hidden="true">→</span></a>
+        <p>点选肌肉，了解它的位置与作用。再点一次，观察深层结构。</p>
+        <a class="primary" href="atlas.html">进入解剖台<span aria-hidden="true"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
+        <a id="continueStudy" class="continue-study" hidden></a>
       </div>
       <a id="previewLink" href="shoulder.html?view=map" aria-label="打开右上肢三维模型">
         <figure class="region-plate">
-          <img id="preview" src="assets/shoulder/home/upper-limb.webp" alt="右上肢前面略斜观，显示骨骼、肩臂肌肉、神经和血管" width="768" height="768" fetchpriority="high">
-          <figcaption id="caption">右上肢 · 前面略斜观</figcaption>
+          <div class="plate-media"><img id="preview" src="assets/shoulder/home/plate-upper-limb.webp" alt="右肩前斜观" width="1440" height="1200" fetchpriority="high"><div class="plate-guides" aria-hidden="true"><span style="--x:53.5%;--y:25.9%;--drop:-36px">锁骨</span><span style="--x:34.6%;--y:42%;--drop:0px">三角肌</span><span style="--x:36.2%;--y:72%;--drop:8px">头静脉</span></div><span class="plate-lens" aria-hidden="true"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6.4"/><path d="m15 15 5 5M7.5 10h5M10 7.5v5"/></svg></span></div>
+          <figcaption><span class="plate-number" aria-hidden="true">03</span><span id="caption">右肩前斜观</span></figcaption>
         </figure>
       </a>
     </section>
     <section class="region-section" id="regions" aria-labelledby="regionHeading">
-      <h2 id="regionHeading">按部位浏览</h2>
+      <div class="region-bar"><h2 id="regionHeading">按部位浏览</h2>
       <nav class="body-tabs" aria-label="人体区域">
-        <a id="tab-head" href="#head" data-region="head">头颈</a>
-        <a id="tab-trunk" href="#trunk" data-region="trunk">躯干</a>
-        <a id="tab-upper" href="#upper" data-region="upper">上肢</a>
-        <a id="tab-lower" href="#lower" data-region="lower">下肢</a>
-      </nav>
+        <a id="tab-head" href="#head" data-region="head"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 21v-4.5c2.2-1.3 3.2-3.1 3.2-6.4A6.6 6.6 0 0 0 12 3.4c-4.2 0-6.2 2.7-6.2 5.4L4 12.2l2.1.7.5 3.3 3 .5V21 M11.8 11.1q-1.1-2.6.8-2.7c2.8-.1 2.1 3.7.2 4.2"/></svg>头颈</a>
+        <a id="tab-trunk" href="#trunk" data-region="trunk"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v2L5 6.5 3.2 11l3 1.1 1.1 5.2L7 21h10l-.3-3.7 1.1-5.2 3-1.1L19 6.5 15 5V3 M7 10q2 1.5 5 1.1 3 .4 5-1.1 M12 11v6.2"/></svg>躯干</a>
+        <a id="tab-upper" href="#upper" data-region="upper"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13q-1 2-2.2 1.1C3.2 11.4 3.4 7.7 5 5l3-1.4 2 1.9-1 2-2.2-.2-.2 4.2C9 9 12.1 9.4 13.3 11.8 16 8 20 9 21 14v2c-4.3 3.8-12.2 5.6-17.2.3L3.8 14"/></svg>上肢</a>
+        <a id="tab-lower" href="#lower" data-region="lower"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l-1.2 6.2c-.7 2-1 3.2-.1 5.2l.7 3.4-4 1.8-.1 1.4h8c1.1 0 1.1-.8.6-2.2l.2-2.8c1.6-2 2.3-4.7.9-6.6L17 3 M9.3 9.5l2.2.8"/></svg>下肢</a>
+      </nav></div>
       <div class="body-panes">
         <section id="head" data-plate="head" data-caption="颅与面骨 · 右前斜观" aria-labelledby="tab-head">
           <a href="atlas.html?scene=skull">颅面骨</a><a href="atlas.html?scene=brain">脑</a><a href="atlas.html?scene=neck">颈部</a>
@@ -58,8 +61,8 @@
           <a href="atlas.html?scene=chest">胸廓</a><a href="atlas.html?scene=heart">心脏</a><a href="atlas.html?scene=lungs">肺</a><a href="atlas.html?scene=abdomen">肝与胆囊</a><a href="atlas.html?scene=pelvis">骨盆</a><a href="atlas.html?scene=spine">脊柱</a>
           <details class="region-images"><summary>躯干 CT</summary><div><a href="atlas.html?scene=scan&amp;labelKey=lung_upper_lobe_right">胸部</a><a href="atlas.html?scene=scan&amp;region=abdomen&amp;cut=coronal">腹部</a><a href="atlas.html?scene=scan&amp;region=kidney">肾脏</a></div></details>
         </section>
-        <section id="upper" data-plate="upper-limb" data-caption="右上肢 · 前面略斜观" aria-labelledby="tab-upper">
-          <a href="shoulder.html?view=map">上肢全貌</a><a id="shoulder" href="shoulder.html?view=map&amp;region=shoulder">肩部</a><a href="atlas.html?scene=elbow">肘部</a><a href="shoulder.html?view=map&amp;region=forearm">前臂</a><a href="shoulder.html?view=map&amp;region=hand">腕与手</a>
+        <section id="upper" data-plate="upper-limb" data-caption="右肩前斜观" aria-labelledby="tab-upper">
+          <a href="shoulder.html?view=map">上肢全貌</a><a id="shoulder" href="atlas.html?scene=shoulder">肩部</a><a href="atlas.html?scene=elbow">肘部</a><a href="shoulder.html?view=map&amp;region=forearm">前臂</a><a href="shoulder.html?view=map&amp;region=hand">腕与手</a>
         </section>
         <section id="lower" data-plate="knee" data-caption="右下肢 · 膝关节" aria-labelledby="tab-lower">
           <a href="atlas.html?scene=hip">髋部</a><a href="atlas.html?scene=knee">膝部</a><a href="atlas.html?scene=ankle">踝足部</a>
@@ -71,10 +74,11 @@
   <dialog id="searchDialog" aria-labelledby="searchTitle">
     <div class="dialog-head"><h2 id="searchTitle">搜索解剖结构</h2><form method="dialog"><button type="submit" aria-label="关闭搜索">×</button></form></div>
     <form action="atlas.html" id="searchForm" class="search-form">
-      <input type="search" name="search" id="portalSearch" placeholder="输入结构的中文名或英文名" aria-label="结构名" autocomplete="off" required>
+      <div class="portal-field"><i class="search-glyph" aria-hidden="true"></i><input type="search" name="search" id="portalSearch" placeholder="结构名称" aria-label="结构名" autocomplete="off" enterkeyhint="search" required><button class="clear-query" aria-label="清空搜索" aria-controls="portalSearch" type="button">×</button></div>
       <button type="submit">搜索</button>
     </form>
+    <div class="quick-picks" aria-label="常用结构" role="group"><span>常用结构</span><div></div></div>
   </dialog>
-  <script defer src="shoulder-home.js"></script>
+  <script type="module" src="shoulder-home.js"></script><script type="module" src="liquid-atlas.js"></script>
 </body>
 </html>
