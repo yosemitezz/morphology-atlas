@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111329">
+  <meta name="description" content="查看人体骨骼、肌肉、神经、血管和器官的三维位置，按身体部位进入解剖台。">
+  <meta property="og:title" content="形态 Atlas · 人体解剖图谱">
+  <meta property="og:description" content="在同一三维标本上查看骨、肌肉、神经与血管。">
+  <meta property="og:image" content="https://morphology-anatomy-atlas.yosemitenb667.chatgpt.site/assets/shoulder/home/upper-limb.webp">
+  <meta property="og:image:alt" content="骨骼、肌肉、神经与血管同屏的右上肢模型">
+  <title>形态 Atlas · 人体解剖图谱</title>
+  <script>
+    const entryParams = new URLSearchParams(location.search);
+    if (['scene','joint','cut','palette','labelKey','region','side','search'].some(key => entryParams.has(key))) {
+      location.replace('atlas.html' + location.search + location.hash);
+    }
+    try {
+      if (localStorage.getItem('atlas-appearance') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="shoulder-brand.css">
+  <link rel="stylesheet" href="shoulder-home.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="site-head">
+    <a class="identity" aria-label="形态 Atlas 首页" href="./"><span class="atlas-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>形态 Atlas</b></a>
+    <button id="openSearch" class="open-search" type="button" aria-label="搜索解剖结构" title="搜索解剖结构（/）"><i class="search-glyph" aria-hidden="true"></i><span>搜索结构</span><kbd>/</kbd></button>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">人体解剖图谱</h1>
+        <p>点选肌肉，让它变透明，观察深面的骨。</p>
+        <a class="primary" href="atlas.html">进入解剖台 <span aria-hidden="true">→</span></a>
+      </div>
+      <a id="previewLink" href="shoulder.html?view=map" aria-label="打开右上肢三维模型">
+        <figure class="region-plate">
+          <img id="preview" src="assets/shoulder/home/upper-limb.webp" alt="右上肢前面略斜观，显示骨骼、肩臂肌肉、神经和血管" width="768" height="768" fetchpriority="high">
+          <figcaption id="caption">右上肢 · 前面略斜观</figcaption>
+        </figure>
+      </a>
+    </section>
+    <section class="region-section" id="regions" aria-labelledby="regionHeading">
+      <h2 id="regionHeading">按部位浏览</h2>
+      <nav class="body-tabs" aria-label="人体区域">
+        <a id="tab-head" href="#head" data-region="head">头颈</a>
+        <a id="tab-trunk" href="#trunk" data-region="trunk">躯干</a>
+        <a id="tab-upper" href="#upper" data-region="upper">上肢</a>
+        <a id="tab-lower" href="#lower" data-region="lower">下肢</a>
+      </nav>
+      <div class="body-panes">
+        <section id="head" data-plate="head" data-caption="颅与面骨 · 右前斜观" aria-labelledby="tab-head">
+          <a href="atlas.html?scene=skull">颅面骨</a><a href="atlas.html?scene=brain">脑</a><a href="atlas.html?scene=neck">颈部</a>
+        </section>
+        <section id="trunk" data-plate="chest" data-caption="胸廓 · 右前斜观" aria-labelledby="tab-trunk">
+          <a href="atlas.html?scene=chest">胸廓</a><a href="atlas.html?scene=heart">心脏</a><a href="atlas.html?scene=lungs">肺</a><a href="atlas.html?scene=abdomen">肝与胆囊</a><a href="atlas.html?scene=pelvis">骨盆</a><a href="atlas.html?scene=spine">脊柱</a>
+          <details class="region-images"><summary>躯干 CT</summary><div><a href="atlas.html?scene=scan&amp;labelKey=lung_upper_lobe_right">胸部</a><a href="atlas.html?scene=scan&amp;region=abdomen&amp;cut=coronal">腹部</a><a href="atlas.html?scene=scan&amp;region=kidney">肾脏</a></div></details>
+        </section>
+        <section id="upper" data-plate="upper-limb" data-caption="右上肢 · 前面略斜观" aria-labelledby="tab-upper">
+          <a href="shoulder.html?view=map">上肢全貌</a><a id="shoulder" href="shoulder.html?view=map&amp;region=shoulder">肩部</a><a href="atlas.html?scene=elbow">肘部</a><a href="shoulder.html?view=map&amp;region=forearm">前臂</a><a href="shoulder.html?view=map&amp;region=hand">腕与手</a>
+        </section>
+        <section id="lower" data-plate="knee" data-caption="右下肢 · 膝关节" aria-labelledby="tab-lower">
+          <a href="atlas.html?scene=hip">髋部</a><a href="atlas.html?scene=knee">膝部</a><a href="atlas.html?scene=ankle">踝足部</a>
+        </section>
+      </div>
+    </section>
+    <footer><a href="assets/shoulder/home/sources.html">来源与许可</a></footer>
+  </main>
+  <dialog id="searchDialog" aria-labelledby="searchTitle">
+    <div class="dialog-head"><h2 id="searchTitle">搜索解剖结构</h2><form method="dialog"><button type="submit" aria-label="关闭搜索">×</button></form></div>
+    <form action="atlas.html" id="searchForm" class="search-form">
+      <input type="search" name="search" id="portalSearch" placeholder="输入结构的中文名或英文名" aria-label="结构名" autocomplete="off" required>
+      <button type="submit">搜索</button>
+    </form>
+  </dialog>
+  <script defer src="shoulder-home.js"></script>
+</body>
+</html>

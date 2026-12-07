@@ -1,0 +1,390 @@
+/* Keep global navigation separate from the controls of the active specimen. */
+header.top {
+  z-index: 22;
+  height: 64px;
+  padding-inline: clamp(16px, 3vw, 42px);
+  gap: 16px;
+  background: #111329;
+  border-bottom: 1px solid #303551;
+}
+header.top .brand { display: inline-flex; align-items: center; gap: 8px; color: #eceefb; }
+header.top .brand b { color: inherit; font: 750 19px/1 "Segoe UI","Microsoft YaHei",sans-serif; letter-spacing: -.04em; }
+.workspace-name { padding-left: 15px; border-left: 1px solid #454963; color: #b6bcd6; font-size: 14px; }
+header.top .headerEnd { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+header.top .headerEnd > button, .atlas-menu > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 11px;
+  min-height: 36px;
+  border: 1px solid #373d5a;
+  border-radius: 9px;
+  background: transparent;
+  color: #e0e4f5;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+}
+header.top #atlasSearch { background: transparent; border-color: #373d5a; color: #e0e4f5; }
+header.top #atlasSearch kbd { color: #aeb4d0; border-color: #424960; }
+header.top .headerEnd > button:hover, header.top #catalogToggle[aria-expanded=true],
+header.top #atlasSearch:hover, .atlas-menu[open] > summary { background: #252b49; color: #fff; }
+.atlas-menu { position: relative; }
+.atlas-menu summary { width: 38px; padding: 0; list-style: none; letter-spacing: 1px; }
+.atlas-menu summary::-webkit-details-marker { display: none; }
+.atlas-menu .menu-panel {
+  display: grid;
+  position: absolute;
+  z-index: 32;
+  top: calc(100% + 7px);
+  right: 0;
+  width: 152px;
+  padding: 5px;
+  border: 1px solid #39405c;
+  border-radius: 10px;
+  background: #1b2039;
+  box-shadow: 0 8px 24px #11152940;
+}
+.atlas-menu:not([open]) .menu-panel { display: none; }
+header.top .menu-panel button {
+  display: block;
+  padding: 9px 11px;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: #e0e4f5;
+  text-align: left;
+  font-size: 14px;
+}
+header.top .menu-panel button:hover { background: #2c3150; }
+.workspace {
+  height: calc(100dvh - 64px);
+  grid-template-columns: minmax(0,1fr) clamp(265px,24vw,330px);
+  background: #e8eaf1;
+}
+.workspace > .left { left: 0; top: 0; }
+.catalogOpen .mobileBackdrop { inset: 64px 0 0; }
+.workspace #desk { background: #15182d; border-left: 1px solid #303551; }
+.workspace #desk .inspector { background: transparent; }
+#desk #navPane { color: #e7eaf7; }
+#desk #navPane .structureNav { padding: 26px 22px 22px; background: transparent; border: 0; }
+#desk #navPane .sectionhead { align-items: center; margin: 0 0 15px; }
+#desk #navPane .sectionhead h2 { margin: 0; color: #e7eaf7; font: 650 19px/1.45 "Segoe UI","Microsoft YaHei",sans-serif; }
+#desk .regionTabs {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 15px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+#desk .regionTabs button {
+  padding: 10px 1px;
+  min-height: 44px;
+  border: 0;
+  border-top: 1px solid #373c54;
+  border-radius: 0;
+  background: none;
+  color: #d1d7ec;
+  box-shadow: none;
+  text-align: left;
+}
+#desk .regionTabs button::after { content: "⌄"; float: right; color: #939cbd; }
+#desk .regionTabs button:hover, #desk .regionTabs button[aria-pressed=true] { color: #9ba5ff; background: transparent; }
+#desk .regionTabs button[aria-pressed=true]::after { content: "⌃"; }
+#desk #quickLocations { display: flex; flex-wrap: wrap; margin: 8px 0; gap: 6px; }
+#desk #quickLocations:empty, #desk #quickLocations:not(:has(button:not([hidden]))) { display: none; }
+#desk #quickLocations button, #desk #sides button {
+  min-height: 33px;
+  padding: 5px 9px;
+  background: transparent;
+  color: #d0d6eb;
+  border: 1px solid #414760;
+  border-radius: 6px;
+  box-shadow: none;
+}
+#desk #quickLocations button.active, #desk #sides button[aria-pressed=true] { color: #e5e8ff; background: #363e66; }
+#desk #quickLocations button[hidden], #desk #sides[hidden], #desk .region-action[hidden] { display: none; }
+#desk #sides { background: transparent; border: 0; padding: 0; }
+#desk #sides button { min-height: 25px; padding: 2px 6px; font-size: 11px; }
+.region-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 9px 0;
+  color: #9ba5ff;
+  font-size: 14px;
+  text-decoration: none;
+}
+#desk #navPane .region-action { color: #b7c2ff; }
+#desk #navPane .region-action:hover { color:#e0e5ff; text-decoration:underline; text-underline-offset:3px; }
+#desk #navPane .region-action:focus-visible { outline:2px solid #aab7ff; outline-offset:2px; }
+.region-action small { font-size: 11px; color: #aeb6d0; }
+#desk .study-tools { border-top: 1px solid #333850; }
+#desk .study-tools > summary { padding: 15px 22px; cursor: pointer; color: #adb4cd; font-size: 13px; }
+#desk .study-tools[open] { background: #f0f2f7; }
+#desk .study-tools[open] > summary { color: #38455b; }
+#desk .study-tools section { color: #293748; }
+.combo-label { display: block; margin-bottom: 6px; font-size: 13px; color: #435167; }
+.workspace #desk .deskTabs { display: none; }
+.workspace #desk.detailMode .deskTabs, .ct-workspace .workspace #desk .deskTabs { display: flex; }
+.workspace #desk.detailMode, .workspace #desk.jointMode, .ct-workspace .workspace #desk { background: #f7f8fb; }
+.ct-workspace #desk #navPane { background: #15182d; }
+.ct-workspace #desk #scanLocations { background: #f7f8fb; }
+body:not(.ct-workspace) #sliceTool, body:not(.ct-workspace) [data-desk="slice"] { display: none !important; }
+.quality-fold { margin: 12px 0 15px; color: #46556a; font-size: 13px; }
+.quality-fold summary { cursor: pointer; }
+.quality-fold .qualityBar { display: block; margin: 6px 0; }
+#detailBadge { display: inline-block; font-size: 12px; }
+.workspace .stage { border: none; box-shadow: none; background: radial-gradient(ellipse at 50% 43%, #f1f1f5, #e3e5ed); }
+.stage .stageHeading { padding-inline: clamp(15px,2vw,30px); }
+.stage .stageHeading h1 { color: #29324a; font-size: clamp(22px,2.15vw,32px); }
+.stage .stageHeading small { display: none; }
+.stage .viewtools .glassBtn { box-shadow: none; }
+.stage .viewtools #canvasToolsToggle { display: inline-flex; align-items: center; justify-content: center; }
+.stage #backView:disabled { display: none; }
+.stage #canvasTools:not(.expanded) { display: none !important; }
+.stage .stageBottom #gesture { color: #536078; }
+.workspace .stageMobile { display: none; }
+@media(min-width:801px) {
+  .stageWide .workspace { grid-template-columns: minmax(0,1fr); }
+}
+@media(max-width:800px) {
+  header.top { height: 55px; padding: 0 12px; gap: 9px; }
+  header.top .brand { gap: 6px; }
+  header.top .brand b { font-size: 16px; }
+  header.top .brand .atlas-mark { width: 25px; height: 25px; }
+  header.top .headerEnd { gap: 5px; }
+  header.top #atlasSearch, header.top .atlas-menu > summary { width: 34px; min-width: 34px; }
+  header.top .menu-panel #shortcuts, header.top .menu-panel #about { display: block; width: 100%; padding: 9px 11px; }
+  .workspace-name { font-size: 12px; padding-left: 8px; }
+  .workspace { display: block; height: calc(100dvh - 55px); }
+  .workspace > .left.open, .workspace > .right.open { top: 55px; }
+  .mobileBackdrop, .catalogOpen .mobileBackdrop { inset: 55px 0 0; }
+  .workspace .stageMobile { display: flex; }
+  .workspace #desk .mobilehead { background: #171a30; color: #e4e8f7; }
+  .workspace #desk .mobilehead button { background: transparent; color: #d4dcf7; }
+}
+@media(max-width:360px) {
+  header.top { gap: 7px; padding-inline: 8px; }
+  .workspace-name { display: none; }
+}
+/* The canvas toolbar opens next to its trigger. Keep icons and labels on one line. */
+.stage #canvasTools.expanded {
+  position: absolute;
+  height: auto;
+  top: 58px;
+  right: 18px;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  display: grid;
+  width: 244px;
+  min-width: 0;
+  max-width: calc(100% - 24px);
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-content: start;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid #c8cdda;
+  border-radius: 12px;
+  background: #f8f9fc;
+  box-shadow: 0 6px 20px #28304024;
+}
+.stage #canvasTools.expanded #angle {
+  grid-column: 1/-1;
+  width: 100%;
+  max-width: none;
+  min-height: 34px;
+  margin: 0 0 3px;
+}
+.stage #canvasTools.expanded > button {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 9px;
+  width: 100%;
+  height: 34px;
+  min-width: 0;
+  padding: 0 9px;
+  border-radius: 6px;
+  color: #343c54;
+  font-size: 13px;
+}
+.stage #canvasTools.expanded > button:hover { background: #e6e9f5; }
+.stage #canvasTools.expanded > button[aria-pressed=true] { background: #dde2f5; color: #343968; }
+.stage #canvasTools.expanded > button > :is(i,svg) { width: 16px; flex: none; }
+.stage #canvasTools.expanded > button > span,
+.stage #canvasTools.expanded > #resetView > span { display: inline !important; }
+.stage #canvasTools.expanded > :is(#colorTool,#sliceTool) { grid-column: 1/-1; }
+.stage #canvasTools.expanded > b { display:none; }
+.stage #canvasTools.expanded #minus::after { content: "缩小"; }
+.stage #canvasTools.expanded #plus::after { content: "放大"; }
+@media(max-width:800px) {
+  .stage #canvasTools.expanded { top: 49px; right: 12px; }
+}
+
+#desk .place-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#desk .structureNav #region {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin: 0 0 7px;
+  padding-inline: 10px;
+  border: 1px solid #414863;
+  border-radius: 8px;
+  color: #e3e7f8;
+  background: #1c213b;
+  font-size: 14px;
+}
+#desk #navPane .local-layers {
+  padding: 0 22px 20px;
+  background: transparent;
+  border: 0;
+}
+#desk .local-layers[hidden], .stage .peel-dock[hidden], .peel-dock [hidden] { display: none; }
+#desk .local-layers h2 {
+  margin: 0 0 9px;
+  color: #aeb7d1;
+  font-size: 13px;
+  font-weight: 550;
+}
+#layerChoices { display: flex; flex-wrap: wrap; gap: 7px; }
+#layerChoices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 3px 8px;
+  border: 1px solid #3a425c;
+  border-radius: 7px;
+  color: #dce2f6;
+  cursor: pointer;
+  font-size: 13px;
+}
+#layerChoices input { margin: 0; accent-color: #91a1ff; }
+.stage .peel-dock {
+  position: absolute;
+  z-index: 6;
+  right: 12px;
+  bottom: 27px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 3px;
+  border: 1px solid #c5cada;
+  border-radius: 10px;
+  background: #fbfcff;
+  color: #39445a;
+  box-shadow: 0 2px 10px #25304b12;
+  font-size: 13px;
+}
+.peel-dock button, .peel-dock summary {
+  box-sizing: border-box; min-height: 38px; padding: 6px 9px;
+  border: 0; border-radius: 6px; background: none; color: inherit;
+  font: inherit; white-space: nowrap; cursor: pointer;
+}
+.peel-dock #restoreLast { display: flex; gap: 6px; align-items: center; min-width: 0; color: #373c78; background: #edf0ff; font-weight: 600; }
+.peel-dock #restoreLast svg, .peel-dock #restoreAll, .peel-dock details { flex: none; }
+.peel-dock #restoreLast span { max-width: 23ch; overflow: hidden; text-overflow: ellipsis; }
+.peel-dock summary { display: list-item; align-content: center; }
+.peel-dock summary:hover, .peel-dock button:hover { background: #e8ecf5; }
+.peel-dock :is(summary,button):focus-visible { outline: 2px solid #525b9b; outline-offset: -2px; }
+#guideMobileSlot { display: none; }
+#guideDesktopSlot:empty { display: none; }
+#regionGuide[hidden], #regionGuide [hidden] { display: none !important; }
+#desk .inspector #regionGuide, #guideMobileSlot #regionGuide {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 23px 22px 15px;
+  border: 0;
+  border-bottom: 1px solid #343950;
+  background: #191d34;
+  color: #edf0fa;
+  text-align: left;
+}
+.guide-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.guide-title-row { display: flex; align-items: center; gap: 4px; }
+#regionGuide #regionGuideType { margin: 0 0 3px; color: #b5bfdc; font-size: 12px; font-weight: 550; }
+#regionGuide #regionGuideTitle { margin: 0; color: #f2f3fc; font-size: 24px; font-weight: 650; line-height: 1.37; letter-spacing: -.025em; }
+#regionGuide #regionGuideSummary, #regionGuide #guideFacts p { margin: 11px 0 0; color: #e0e5f2; font-size: 14px; line-height: 1.68; }
+#regionGuide #guideFacts p { color: #c2cbe0; }
+#regionGuide #guideFacts h3, #regionGuide #guideStructures h3 { margin: 0; color: #aeb8d2; font-size: 12px; line-height: 1.5; font-weight: 550; }
+#regionGuide #guideFacts h3 { margin-top: 15px; }
+#regionGuide #guideFacts h3 + p { margin-top: 3px; }
+#guideStructures { display: grid; gap: 8px; margin-top: 16px; }
+#guideStructures:empty { display: none; }
+.guide-link-group { display: grid; grid-template-columns: 53px minmax(0,1fr); align-items: baseline; gap: 7px; }
+.guide-links { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+#regionGuide .guide-pick, #regionGuide #guideOverview, #regionGuide #guideExpand {
+  width: auto; min-height: 29px; margin: 0; padding: 1px 0; border: 0; border-radius: 3px; background: none;
+  color: #e6eafa; box-shadow: none; font: inherit; font-size: 13px; line-height: 1.55; text-align: left; cursor: pointer;
+}
+#regionGuide .guide-pick { display: inline-flex; align-items: center; gap: 5px; }
+.guide-pick::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #c6ccd6; flex: none; }
+.guide-pick[data-tissue=nervous]::before { background: #edce71; }
+.guide-pick[data-tissue=arterial]::before { background: #f58687; }
+.guide-pick[data-tissue=venous]::before { background: #8ba9f2; }
+.guide-pick[data-tissue=muscular]::before { background: #e6918a; }
+.guide-pick[data-tissue=skeletal]::before { background: #e6d4ab; }
+#regionGuide #guideOverview, #regionGuide #guideExpand { color: #b7c2ff; }
+#regionGuide #guideOverview { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; color: #bfcae2; font: 24px/1 system-ui,sans-serif; }
+#regionGuide #guideOverview:hover { background: #2c334e; text-decoration: none; }
+#regionGuide :is(button,summary,a):hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+#regionGuide :is(button,a,summary):focus-visible { outline: 2px solid #aab7ff; outline-offset: 2px; }
+.guide-references { margin: 11px 0 0; color: #acb6ce; font-size: 12px; line-height: 1.65; }
+.guide-references summary { cursor: pointer; width: max-content; }
+.guide-references a { display: block; margin: 4px 0 1px; color: inherit; text-underline-offset: 3px; }
+@media(max-width:800px) {
+  .has-region-guide .workspace { display: flex; flex-direction: column; overflow: hidden; }
+  .has-region-guide .workspace > .stage { flex: 1 1 0; height: auto; min-height: 0; width: 100%; }
+  .has-region-guide #guideMobileSlot { display: block; flex: 0 0 clamp(114px,17.5dvh,151px); overflow: auto; overscroll-behavior: contain; }
+  .has-region-guide #guideMobileSlot.expanded { flex-basis: min(39dvh,335px); }
+  #guideMobileSlot #regionGuide { min-height: 100%; padding: 10px 16px 12px; border-top: 1px solid #384058; border-bottom: 0; }
+  #regionGuide #regionGuideTitle { font-size: 20px; }
+  #regionGuide #regionGuideType { font-size: 11px; margin: 0; }
+  #regionGuide #regionGuideSummary { margin-top: 5px; }
+  #regionGuide #guideExpand { flex-shrink: 0; }
+  #regionGuide #guideOverview { height: 36px; }
+  #guideMobileSlot:not(.expanded) #regionGuideSummary { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  #regionGuide .guide-pick { min-height: 35px; }
+}
+#peelList {
+  position: absolute; bottom: calc(100% + 4px); right: 0;
+  display: grid; min-width: min(100%,170px); width: max-content; max-width: min(280px,calc(100vw - 24px));
+  max-height: 30dvh; overflow: auto; padding: 4px; border: 1px solid #c5cada;
+  border-radius: 9px; background: #fbfcff; box-shadow: 0 3px 12px #25304b18;
+}
+#peelList button {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: #39445a;
+  text-align: left;
+  white-space: normal;
+  font: inherit;
+}
+#peelList button:hover { background: #eff1f8; }
+@media(max-width:800px) {
+  .stage .peel-dock { right: 8px; max-width: calc(100% - 16px); }
+  .peel-dock button, .peel-dock summary { min-height: 42px; padding-inline: 7px; }
+  #regionGuide #guideOverview { width: 42px; }
+}

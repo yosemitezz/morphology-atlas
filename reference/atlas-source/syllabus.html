@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f4"><title>本科局部解剖范围 · 形态 Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f4;color:#25332c;font:15px/1.65 "Microsoft YaHei UI","Segoe UI",sans-serif}a{color:#295d48;text-underline-offset:3px}header{background:#fcfdf9;border-bottom:1px solid #d5ded4}header>div,main{max-width:1060px;margin:auto;padding:15px clamp(18px,4vw,52px)}header>div{display:flex;align-items:center;justify-content:space-between}.brand{font-size:20px;font-weight:700}.brand em{font:bold italic 22px Georgia}header a{font-size:13px}main{padding-top:30px;padding-bottom:80px}h1{margin:0;font-size:clamp(28px,5vw,43px);line-height:1.2;letter-spacing:-.04em}h2{margin:0;font-size:22px}.intro{max-width:60em;margin:15px 0;color:#43534b}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.filters{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:26px 0 12px}.filters label{display:grid;gap:3px;font-size:13px;font-weight:600}.filters input,.filters select{font:inherit;background:#fff;border:1px solid #aebcb0;border-radius:5px;padding:8px 10px;min-height:39px}.filters input{width:min(290px,80vw)}.filters output{font-size:13px;color:#55675b;padding:8px 0}.region{padding:20px 0;border-top:1px solid #cbd6ca}.region summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none}.region summary::-webkit-details-marker{display:none}.region summary h2{display:inline}.region summary small{color:#526358;font:13px/1.5 "Segoe UI",sans-serif}.region summary:after{content:'＋';color:#536e60}.region[open] summary:after{content:'−'}.region summary small{margin-left:auto}.lesson{border-left:3px solid #85a590;padding:5px 12px;margin:16px 0;background:#edf2e9}.lesson strong{margin-right:7px}.refs{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px}.region ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.region li{display:flex;gap:9px;border-bottom:1px solid #e1e5dd;padding:6px 0}.region li b{color:#64806d;font:12px/24px Consolas,monospace;font-weight:normal;min-width:27px}.legend{max-width:66em;font-size:13px;color:#5a685e}.empty{padding:14px;background:white}footer{padding-top:20px;border-top:1px solid #cbd6ca;color:#56665b;font-size:13px}footer p{margin:5px 0}.region li[hidden],[hidden]{display:none}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #42775a;outline-offset:3px}@media(max-width:600px){.region ol{grid-template-columns:1fr}.filters{gap:8px}.filters label:nth-child(2){flex:1}.filters input{width:100%}.filters output{width:100%;padding:0}.region{padding:15px 0}main{padding-top:22px}}
+</style></head><body>
+<header><div><span class="brand">形态 <em>Atlas</em></span><a href="atlas.html">返回解剖台</a></div></header>
+<main><h1>本科局部解剖范围</h1>
+<p class="intro">按 Anatomical Society 的医学本科毕业核心大纲查找 156 项学习目标。中文检索词与英文原条目编号对应，分为基础术语和七个身体区域。展开区域后，可先做一个定位练习，再打开本地教材或原文核对。</p>
+<nav aria-label="参考资料"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4694160/" target="_blank" rel="noopener">156 项英文原文 ↗</a><a href="https://www.anatsoc.org.uk/educational-resources/core-syllabi/medical-anatomy-syllabus/" target="_blank" rel="noopener">学会与适用人群 ↗</a><a href="https://openstax.org/details/books/anatomy-and-physiology-2e" target="_blank" rel="noopener">离线教材</a></nav>
+<div class="filters"><label>区域<select id="region"><option value="">全部区域</option></select></label><label>目标编号或中文检索词<input id="query" type="search" placeholder="如 腓总神经、肝、135" autocomplete="off"></label><output id="count" aria-live="polite"></output></div>
+<p class="legend">条目表示大纲涵盖的主题。每条的动作要求、临床联系和影像要求见所在区域的原文。学习进度和模型可点选结构另计。</p>
+<div id="sections"></div><p class="empty" id="empty" hidden>没有匹配的目标，可以更换区域或使用较短的检索词。</p>
+<footer><p>来源为 Smith 等发表于 <i>Journal of Anatomy</i> 的医学本科局部解剖共识，2016 年，第 228 卷，15–23 页，DOI 10.1111/joa.12405。原文版权归 Anatomical Society（2015）所有。本页自编中文主题索引与练习。</p>
+<p>这一框架源于英国及爱尔兰的医学教育背景，可供医学本科课程对照。各校考核、组织学、胚胎学、系统性神经解剖等内容需结合各自课程补充。英文教材索引指向本地图谱附带的 OpenStax <i>Anatomy and Physiology 2e</i>。</p></footer>
+</main><script src="library/syllabus-regions.js"></script><script>
+const regionSelect=document.getElementById('region'),query=document.getElementById('query'),sections=document.getElementById('sections');
+const source='https://pmc.ncbi.nlm.nih.gov/articles/PMC4694160/#joa12405-sec-';
+function element(tag,value){const el=document.createElement(tag);if(value)el.textContent=value;return el;}
+function link(text,url){const a=element('a',text);a.href=url;a.target='_blank';a.rel='noopener';return a;}
+const views=syllabusRegions.map((r,i)=>{
+  regionSelect.add(new Option(r.name,r.name));
+  const details=element('details');details.className='region';details.open=i===0;
+  const topics=r.topics.split('|'),summary=element('summary');
+  summary.append(element('h2',r.name),element('small',r.start+'–'+(r.start+topics.length-1)+' · '+topics.length+' 项'));details.append(summary);
+  const lesson=element('p');lesson.className='lesson';lesson.append(element('strong','定位练习'),document.createTextNode(r.exercise));details.append(lesson);
+  const refs=element('div');refs.className='refs';refs.append(link('本区大纲原文 ↗',source+r.anchor));
+  for(const [page,title] of r.reading)refs.append(link('教材 · '+title,'https://openstax.org/details/books/anatomy-and-physiology-2e#page='+page));details.append(refs);
+  const ol=element('ol');
+  const rows=topics.map((topic,j)=>{
+    const n=r.start+j,li=element('li');li.id='objective-'+n;li.append(element('b',String(n).padStart(3,'0')),element('span',topic));ol.append(li);
+    return {li,topic,n};
+  });
+  details.append(ol);sections.append(details);return {r,details,rows};
+});
+function filter(){
+  const q=query.value.trim(),group=regionSelect.value,digits=/^\d+$/.test(q);let total=0;
+  for(const {r,details,rows} of views){
+    let local=0;
+    for(const {li,topic,n} of rows){
+      const show=(!group||r.name===group)&&(!q||(digits?n===Number(q):topic.includes(q)||r.name.includes(q)||(syllabusSearchTerms[n]||'').includes(q)));
+      li.hidden=!show;if(show)local++;
+    }
+    details.hidden=!local;if(group||q)details.open=!!local;total+=local;
+  }
+  document.getElementById('count').textContent=total+' / 156 项';document.getElementById('empty').hidden=!!total;
+}
+regionSelect.addEventListener('change',filter);query.addEventListener('input',filter);filter();
+if(/^#objective-\d+$/.test(location.hash)){const target=document.getElementById(location.hash.slice(1));if(target){target.closest('details').open=true;target.scrollIntoView();}}
+</script></body></html>

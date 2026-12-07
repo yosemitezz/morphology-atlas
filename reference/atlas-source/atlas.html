@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>解剖台 · 形态 Atlas</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="workstation.css"><link rel="stylesheet" href="atlas-interface.css"><link rel="stylesheet" href="atlas-search.css"><link rel="stylesheet" href="atlas-glass.css"><link rel="stylesheet" href="shoulder-brand.css"><link rel="stylesheet" href="atlas-workspace.css">
+<link rel="modulepreload" href="vendor/three.core.min.js"><link rel="modulepreload" href="vendor/three.module.min.js">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="形态 Atlas 首页"><span class="atlas-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>形态 Atlas</b></a>
+  <span class="workspace-name">解剖台</span>
+  <div class="headerEnd">
+    <button id="catalogToggle" type="button" aria-controls="explorer" aria-expanded="false">模型目录</button>
+    <details class="atlas-menu" id="toolsMenu"><summary aria-label="学习资料与帮助" title="学习资料与帮助">•••</summary>
+      <div class="menu-panel">
+        <button type="button" id="libraryTab">学习库</button>
+        <button type="button" id="shortcuts">操作说明</button>
+        <button type="button" id="about">图谱来源</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main class="workspace">
+<aside class="left" id="explorer" aria-label="标本目录"><div class="mobilehead"><b>标本目录</b><button data-close>关闭</button></div>
+<div class="panelpad"><div class="panelTitle"><h2>模型目录</h2><i class="symbol">layers</i></div><select id="specimen" aria-label="选择模型"><option value="neuro">神经肌骨 · 全身模型</option><option value="male">成年男性 · 全身</option><option value="female">成年女性 · 器官</option><option value="carpal">右手骨 · CT 重建</option><option value="scan">躯干 CT · 同源三维分割</option></select>
+<label class="search"><i class="symbol">search</i><input id="find" placeholder="搜索结构或英文名" aria-label="搜索中英文结构名" autocomplete="off"><kbd>/</kbd></label>
+<details class="quality-fold"><summary>模型设置</summary><div class="qualityBar"><div class="qualityOptions"><label for="quality">模型精度</label><select id="quality" aria-label="模型精度"><option value="auto">自动精细</option><option value="high">高精模型</option><option value="base">标准模型</option></select></div><label id="contactOption" class="contactOption" title="在可见骨中载入同一高精版本的静态修整骨面；源标本可随时恢复。"><input type="checkbox" id="contactClean">静态骨面修整</label></div><span id="detailBadge"></span></details>
+<h3 class="microTitle sysTitle">按系统检索</h3></div><div id="tree" class="tree"></div>
+<footer class="panelFoot"><span id="visibleCount"></span><button id="undo" disabled title="撤销上次显隐"><i class="symbol">rotate_left</i><span>撤销</span></button></footer></aside>
+<section class="stage" aria-label="人体三维模型"><div class="stageHeading"><div><small id="specLabel">Z-ANATOMY / 神经肌骨</small><h1 id="stageTitle">骨与关节</h1></div>
+<div class="viewtools"><button id="canvasToolsToggle" class="glassBtn" aria-controls="canvasTools" aria-expanded="false" title="画布工具" aria-label="画布工具"><i class="symbol">tune</i></button><button id="backView" class="glassBtn" disabled title="返回上一观察位置" aria-label="返回上一观察位置"><i class="symbol">arrow_back</i></button></div></div>
+<div id="viewport" role="region" aria-label="可旋转、缩放和点选的人体模型"></div><div id="loadStatus" role="status">正在打开标本…</div>
+
+<div class="stageMobile"><button data-panel="desk">部位</button></div>
+<div id="sceneChips" aria-label="当前特写的结构" hidden></div>
+<div id="cutDeck" hidden aria-label="切面控制">
+<div class="cutModes" aria-label="画布手势"><button id="sliceDrag" title="拖动标本推进切面">推切</button><button id="sliceOrbit" title="拖动旋转标本">旋转</button></div>
+<div class="cutTrack"><label for="deckPosition"><span id="deckRange">切面位置</span><output id="deckValue"></output></label><div class="trackRow"><button data-cut-step="-1" aria-label="向后移动切面" title="后移，按住可连续移动">−</button><input id="deckPosition" type="range" min="0" max="100" step=".25" aria-label="在画面中移动切面"><button data-cut-step="1" aria-label="向前移动切面" title="前移，按住可连续移动">＋</button></div></div>
+<button id="fineCut" aria-pressed="false" title="减慢画布推切，滑杆显示前后 10 毫米，按钮每次移动 0.25 毫米">精调</button><button id="undoCut" disabled aria-label="撤销切面移动" title="撤销切面移动（Ctrl / ⌘ Z）">↶</button><button id="leaveCut" title="结束剖切" aria-label="结束剖切">×</button></div><div id="measureBar" hidden><div role="group" aria-label="测量工具"><button data-measure="distance">长度</button><button data-measure="angle">夹角</button></div><output id="measureValue" aria-live="polite"></output><button id="endMeasure" aria-label="结束测量">×</button></div>
+<div id="canvasTools" class="toolDock" aria-label="画布工具">
+<select id="angle" aria-label="模型观察方向"><option value="">选择视角</option><option value="front">前面观</option><option value="back">后面观</option><option value="left">左侧观</option><option value="right">右侧观</option><option value="top">上面观</option><option value="bottom">下面观</option><option value="iso-superior">头侧俯斜观</option><option value="iso-front-right">右前斜位</option><option value="iso-front-left">左前斜位</option><option value="iso-back-right">右后斜位</option><option value="iso-back-left">左后斜位</option></select><button id="fullStage"  title="展开画布" aria-label="展开画布"><i class="symbol">fullscreen</i><span>展开画布</span></button>
+<button id="resetView" title="全身复位（0）"><i class="symbol">accessibility_new</i><span>全身</span></button>
+<button id="focusTool" title="聚焦当前结构（F）"><i class="symbol">filter_center_focus</i><span>聚焦</span></button>
+<button id="sliceTool" title="CT 阅片（X）"><i class="symbol">layers</i><span>CT 阅片</span></button>
+<button id="measureTool" title="测量长度或夹角" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m3 16 13-13 5 5L8 21zM12 7l2 2m-5 1 2 2m-5 1 2 2"/></svg><span>测量</span></button>
+<button id="colorTool" popovertarget="colorMenu" title="选择配色"><i class="symbol">palette</i><span>配色</span></button>
+<b></b><button id="minus" title="缩小" aria-label="缩小"><i class="symbol">remove</i></button><button id="plus" title="放大" aria-label="放大"><i class="symbol">add</i></button></div>
+<div class="stageBottom"><span id="gesture">拖动旋转 · 点肌肉透视，再点下方结构</span></div>
+<div id="peelDock" class="peel-dock" role="group" aria-label="恢复透明结构" hidden>
+  <button type="button" id="restoreLast"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4 10l5 5M4 10h9a6 6 0 0 1 6 6v2"/></svg><span></span></button>
+  <details id="peelChoices"><summary id="peelCount">透明清单</summary><div id="peelList"></div></details>
+  <button type="button" id="restoreAll">全部恢复</button>
+</div>
+</section>
+<div id="guideMobileSlot"></div>
+<aside class="right" id="desk" aria-label="观察工具"><div class="mobilehead"><b>观察工具</b><button data-close>关闭</button></div>
+<div class="deskTabs" role="tablist" aria-label="观察工具"><button data-desk="navigate" aria-selected="true" role="tab">部位</button><button data-desk="slice" role="tab" aria-selected="false">CT 阅片</button><button data-desk="part" role="tab" aria-selected="false">结构</button></div>
+<div class="inspector">
+<div id="guideDesktopSlot"><section class="region-guide" id="regionGuide" aria-labelledby="regionGuideTitle" hidden>
+  <div class="guide-heading"><div><p id="regionGuideType"></p><div class="guide-title-row"><h2 id="regionGuideTitle" aria-live="polite"></h2><button type="button" id="guideOverview" aria-label="清除选择，返回部位概览" title="清除选择（Esc）" hidden>×</button></div></div><button id="guideExpand" type="button" aria-expanded="false" aria-controls="guideDetail">展开详情</button></div>
+  <p id="regionGuideSummary"></p>
+  <div id="guideDetail"><div id="guideFacts"></div><div id="guideStructures"></div><div id="guideSources"></div></div>
+</section></div>
+<div id="navPane" data-pane="navigate">
+<section id="scanLocations" hidden><div class="sectionhead"><h2>躯干 CT 定位</h2></div><div class="specimenTargets" data-landmarks></div></section>
+<section class="structureNav">
+  <div class="sectionhead"><h2>身体部位</h2>
+    <div id="sides" class="sideToggle" aria-label="选择人体侧别" hidden><button data-side="left">左侧</button><button data-side="right" aria-pressed="true">右侧</button></div>
+  </div>
+  <label class="place-label" for="region">选择部位</label><select id="region" aria-label="选择身体部位"><option value="overview">全身总览</option></select>
+  <a class="region-action" id="limbModel" href="shoulder.html?view=map" hidden>右上肢分层标本 <span aria-hidden="true">›</span></a>
+  <a class="region-action" id="shoulderCourse" href="shoulder.html?start=1" hidden>右肩关节第一课 <small>3 分钟</small></a>
+  <a class="region-action" id="trunkScan" href="atlas.html?scene=scan&amp;region=abdomen" hidden>胸腹部 CT 影像 <span aria-hidden="true">›</span></a>
+</section>
+<section id="layerDeck" class="local-layers" hidden><h2>当前图层</h2><div id="layerChoices"></div></section>
+<details class="study-tools"><summary>学习工具</summary>
+<section class="boneShelf"><details id="smallBoneShelf"><summary><span>小骨图谱</span><small id="microCount" class="smallMeta"></small></summary><div id="microPlates" class="plates"></div><div id="microReader" hidden></div><div class="ctEntry"><button id="openCarpal"><span>右腕 CT 重建</span><small>查看八块腕骨</small></button><button id="wristMotion">观察 4D 运动 ↗</button></div></details></section>
+<section><div class="sectionhead"><h2>逐层解剖</h2></div><div id="layerPaths" class="chips"></div><div id="layerReader" hidden></div></section>
+<section><details class="oldLabs"><summary>局部解剖练习</summary><div id="labs" class="chips"></div><p id="labTask" class="hint" hidden></p></details></section></details></div>
+<div id="slicePane" data-pane="slice" hidden><section><div class="sectionhead"><h2>CT 阅片</h2><label class="switch"><input type="checkbox" id="cutOn" aria-label="启用剖切"><span></span></label></div>
+<div class="materialSettings"><label for="sectionMaterial">断面显示</label><select id="sectionMaterial" aria-label="断面显示"><option value="native">CT 密度</option><option value="flat">结构分色</option></select><label id="ctWindowLabel" for="ctWindow" hidden>CT 窗</label><select id="ctWindow" aria-label="CT 窗设置" hidden><option value="tissue">组织分色</option><option value="soft">软组织窗</option><option value="bone">骨窗</option><option value="muscle">肌肉窗</option><option value="lung">肺窗</option></select></div>
+<div id="cuts" class="planeGrid"><button data-plane="axial"><i class="planeModel"></i>横断<span>上下</span></button><button data-plane="coronal"><i class="planeModel"></i>冠状<span>前后</span></button><button data-plane="sagittal"><i class="planeModel"></i>矢状<span>左右</span></button><button data-plane="oblique"><i class="planeModel"></i>斜切<span>自由角度</span></button></div>
+<fieldset id="cutFields" disabled><div class="sliceActions"><button id="cutPoint"><i class="symbol">pan_tool_alt</i>点击模型落刀</button><button id="cutLocal">以当前部位为范围</button></div>
+<label class="rangeTitle" for="offset">切面位置 <output id="offsetVal">50%</output></label><input type="range" min="-100" max="100" step="0.05" value="0" id="offset">
+<div class="stepRow"><button id="stepMinus" aria-label="切面后移一步">−</button><select id="stepSize" aria-label="切片步长"><option value=".25">0.25 mm</option><option value="1" selected>1 mm</option><option value="5">5 mm</option><option value="10">10 mm</option></select><button id="stepPlus" aria-label="切面前移一步">＋</button></div>
+<div id="oblique" hidden><label class="rangeTitle" for="yaw">方位角 <output id="yawVal">0°</output></label><input id="yaw" type="range" min="-180" max="180" value="0"><label class="rangeTitle" for="tilt">倾角 <output id="tiltVal">0°</output></label><input id="tilt" type="range" min="-90" max="90" value="0"></div>
+<div class="split"><button id="reverse">翻转保留侧</button><button id="faceCut">正对切面</button><button id="readAxial" title="从足侧朝头侧看，人体右侧在图像左侧">横断阅片位</button></div><label class="checkline"><input type="checkbox" id="onlySlice">仅看断面</label><label class="checkline"><input type="checkbox" id="guide" checked>显示切面导引</label></fieldset>
+<p class="hint" id="cutTip">选择方向开启切片。按住 Shift 滚动可微调位置。</p></section><section class="sliceSpecimens" hidden><h2>躯干 CT 定位</h2><div class="specimenTargets" data-landmarks></div></section></div>
+<div data-pane="part" hidden><section><div class="sectionhead"><h2>结构观察</h2><label class="inline"><input type="checkbox" id="showInfo" checked>显示知识</label></div><div id="selectedBox" class="selection"></div></section></div>
+<div data-pane="joint" hidden><div id="jointHost"></div></div>
+</div></aside></main>
+<div id="colorMenu" popover><h2>模型配色</h2><label for="colors">着色方式</label><select id="colors"><option value="natural">标本组织色</option><option value="distinct">柔和辨色</option><option value="system">系统教学色</option></select><p class="hint">点选结构后，可在“结构”中单独标色。</p></div>
+<dialog id="keyDialog"><div class="dlgHead"><h2>画布操作</h2><button data-dismiss>关闭</button></div><div class="libbody keyList"><p>旋转标本 <kbd>拖动</kbd></p><p>平移视野 <kbd>右键拖动</kbd></p><p>放大 / 缩小 <kbd>滚轮</kbd></p><p>查找结构 <kbd>/</kbd></p><p>聚焦当前结构 <kbd>F</kbd></p><p>返回全身体位 <kbd>0</kbd></p><p>返回上一观察位置 <kbd>Alt + ←</kbd></p></div></dialog>
+<dialog id="libraryDlg"><div class="dlgHead"><div><h2>学习库</h2></div><button data-dismiss aria-label="关闭学习库">关闭</button></div>
+<div class="libTabs"><button data-tab="cards" class="active">知识与自测</button><button data-tab="book">整本教材</button><button data-tab="notes">我的补充</button></div>
+<div id="libContent" class="libbody"></div></dialog>
+<dialog id="aboutDlg"><div class="dlgHead"><h2>图谱说明</h2><button data-dismiss>关闭</button></div><div class="libbody prose">
+<h3>标本与剖面</h3><p>男性全身参考取自 BodyParts3D，女性器官联合参考取自 Human Reference Atlas，神经肌骨专项取自 Z-Anatomy。右手 CT 源自 Mayo Clinic 的独立右腕扫描，各标本分别观察。女性参考包含单列的妊娠相关组件。结构计数按可点选模型组件计算。</p>
+<p>模型按解剖系统、局部和组织类别编排，可以旋转、隐藏与单独着色。躯干 CT 使用 TotalSegmentator s1233 的检查数据，重建间距为 1.5 毫米。</p>
+<h3>怎么继续扩充</h3><p>“我的补充”可以记录课件页码和要点，选中结构后可绑定笔记。浏览器本地保存，可导出备份。结构同时保留英文名与来源编号；部分中文名为参考译名，需与课程教材核对。</p>
+<p><a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noreferrer">BodyParts3D</a> · <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noreferrer">Human Reference Atlas</a> · <a href="https://github.com/undergravity/human-atlas" target="_blank" rel="noreferrer">Human Atlas 网格转换</a></p><p><a href="credits.html" target="_blank" rel="noreferrer">版本、许可与教材来源</a></p></div></dialog>
+<div id="toast" role="status" hidden></div><script type="module" src="atlas-region-guide.js"></script><script type="module" src="app.js"></script>
+<script type="module">
+import './app.js';
+const menu = document.getElementById('toolsMenu');
+menu.addEventListener('click', event => { if (event.target.closest('button')) menu.open = false; });
+document.addEventListener('pointerdown', event => { if (!menu.contains(event.target)) menu.open = false; });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+});
+const term = new URLSearchParams(location.search).get('search')?.trim();
+if (term) {
+  const specimen = document.getElementById('specimen');
+  const find = document.getElementById('find');
+  const ready = () => {
+    if (specimen.disabled || !document.getElementById('loadStatus').hidden) return;
+    observer.disconnect();
+    document.getElementById('atlasSearch').click();
+    find.value = term;
+    find.dispatchEvent(new Event('input', {bubbles:true}));
+  };
+  const observer = new MutationObserver(ready);
+  observer.observe(specimen, {attributes:true, attributeFilter:['disabled']});
+  ready();
+}
+</script></body></html>

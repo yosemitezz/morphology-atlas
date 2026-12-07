@@ -1,0 +1,179 @@
+/* The specimen stays untinted. Glass is confined to the controls around it. */
+:root {
+  --atlas-sea: #155f62;
+  --atlas-glass-edge: #a9c4cd;
+  --atlas-surface: linear-gradient(145deg, #fffffffa, #edf7f8ef 62%, #e6eff7f2);
+  --atlas-bevel: inset 0 1px 0 #fff, inset 1px 0 0 #ffffffbf, inset 0 -1px 0 #c1d6dd;
+  --atlas-float: 0 6px 16px -6px #1f506839, 0 2px 4px -2px #31566538;
+  --atlas-ease: cubic-bezier(.2,.72,.25,1);
+}
+
+header.top {
+  background: linear-gradient(105deg, #f1faf9, #fff 34%, #f8fbfd);
+  border-bottom-color: #c5d7de;
+}
+header.top .brand { color: #173f48 }
+.brand-mark i, .brand-mark i:nth-child(2), .brand-mark i:last-child { border-color: #337481 }
+.brand-mark i:nth-child(2) { background: #a4d6d1 }
+.brand-mark i:last-child { background: #468593 }
+header.top .nav {
+  position: relative;
+  isolation: isolate;
+  align-self: center;
+  height: auto;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid #c8dadd;
+  border-radius: 14px;
+  background: linear-gradient(165deg, #edf7f5, #e4eef2 70%, #edf3f8);
+  box-shadow: inset 0 1px 1px #c1d8dc70, 0 1px 0 white;
+}
+.top .navItem { border-radius: 10px; height: 34px; color: #455f6c }
+header.top #navSlice:not(.on),
+.stage:not(.cutActive) #canvasTools #sliceTool:not([aria-pressed=true]),
+.stage:not(.cutActive) + .right .deskTabs [data-desk=slice]:not([aria-selected=true]) { display: none }
+.top .navItem.on, .top .navItem.on:hover {
+  color: #135456;
+  background: linear-gradient(155deg, #fff 16%, #f6fcfa 64%, #e0f0ee);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 3px #27576438;
+}
+header.top #atlasSearch { background: #f7fbfc; border-color: #c5d8dd; border-radius: 10px }
+
+.workspace { background: #eaf1f3 }
+.workspace .stage {
+  background: radial-gradient(ellipse at 50% 45%, #f1f4f5 0%, #eaf0f2 39%, transparent 72%),
+              radial-gradient(ellipse at 0% 0%, #c8e5e1 0%, transparent 55%),
+              linear-gradient(132deg, #e0edec 8%, #e8f0f3 46%, #cedce9 100%);
+}
+.stage .stageHeading h1 { color: #1b3c46; font-weight: 660; letter-spacing: -.025em }
+.stage .stageHeading small { color: #46646d; letter-spacing: .06em }
+.workspace .layerRail {
+  background: linear-gradient(162deg, #f4faf9, #f9fbfc 60%, #eff5f7);
+  border-right-color: #d4e2e6;
+}
+.layerRail button { border-radius: 10px }
+.layerRail #catalogToggle[aria-expanded=true], .layerRail button[aria-pressed=true] {
+  color: var(--atlas-sea);
+  background: #dcefea;
+  box-shadow: inset 0 0 0 1px #bedbd6;
+}
+.workspace .right { background: linear-gradient(157deg, #f4faf9, #fff 26%); border-color: #cedee3 }
+.workspace .deskTabs [aria-selected=true] { color: var(--atlas-sea); box-shadow: inset 0 -2px #2a7b78 }
+.workspace .regionTabs [aria-pressed=true], .sideToggle [aria-pressed=true] { color: #155a59; background: #dcedea }
+.workspace .inspector .sectionhead h2 { color: #234651 }
+.workspace .locations button:after { color: #718d9b }
+.workspace .right .joint-study :is(.j-tabs, .j-row) button[aria-pressed=true] {
+  background: var(--atlas-sea); border-color: var(--atlas-sea); color: white;
+}
+.qualityBar, .panelFoot { background: #f1f7f8; border-color: #d1e1e4 }
+
+.stage #canvasTools, .stage #measureBar, #colorMenu {
+  border: 1px solid var(--atlas-glass-edge);
+  border-radius: 14px;
+  background: var(--atlas-surface);
+  box-shadow: var(--atlas-bevel), var(--atlas-float);
+}
+.stage #canvasTools { isolation: isolate; padding: 5px }
+.stage #canvasTools button { border-radius: 9px }
+.stage #canvasTools button[aria-pressed=true] { background: #d2e9e6; color: #114f54 }
+.stage #canvasTools b { background: #c8dadd }
+.stage .viewtools :is(.glassBtn, select), .stage .stageMobile button,
+.stage .jointMapBar button, .stage .jointHeadGroup .jointHeadSwitch {
+  background: var(--atlas-surface);
+  border-color: #afc8d1;
+  border-radius: 8px;
+  color: #2b515e;
+  box-shadow: var(--atlas-bevel), 0 2px 5px -3px #315a6960;
+}
+.stage .jointMapBar .jointToggle[aria-pressed=true]::before {
+  background: #347c77;
+  border-color: #347c77;
+  box-shadow: inset 0 0 0 1.5px #effaf6;
+}
+.stage .jointPins .jointPin span { color: #2f4e5b; background: #f3f8f8ed }
+.stage .stageBottom output, .workspace output { font-variant-numeric: tabular-nums }
+
+@media (min-width: 801px) {
+  .workspace > .stage { margin: 10px; border: 1px solid #bccfd6; border-radius: 18px }
+  .stageWide .workspace > .stage { margin: 0; border: 0; border-radius: 0 }
+}
+@media (max-width: 800px) {
+  header.top .nav { flex: 0 1 auto; gap: 1px; padding: 2px; border-radius: 11px }
+  header.top .navItem { border-radius: 8px }
+  header.top .headerEnd { margin-inline-start: auto }
+  .stage .stageMobile button { min-height: 31px }
+  .stage .viewtools .glassBtn, .stage .viewtools select { min-height: 33px }
+  .stage #canvasTools { background: linear-gradient(145deg, #fff, #e8f3f6) }
+  .stage #canvasTools button { min-height: 40px }
+  .workspace > .left.open, .workspace > .right.open {
+    background: #fdfefe;
+    box-shadow: 0 12px 46px #25485540;
+  }
+}
+@media (max-width: 1100px) {
+  .stage.cutActive #canvasTools #colorTool { grid-column: 1 / -1 }
+  .stage #canvasTools :is(#minus, #plus) { justify-content: center; background: #e4eef1 }
+}
+@media (max-width: 385px) {
+  header.top .nav { padding: 1px; gap: 0 }
+  header.top .navItem { padding-inline: 3px }
+}
+
+.stage #canvasTools { backdrop-filter: none; -webkit-backdrop-filter: none }
+
+@media (hover: hover) and (pointer: fine) {
+  .top .navItem:not(.on):hover { background: #f8fdfc; color: var(--atlas-sea) }
+  .stage #canvasTools button:not([aria-pressed=true]):hover { background: #fff; color: var(--atlas-sea) }
+  .layerRail button:not([aria-pressed=true]):hover { background: #e8f2f1; color: var(--atlas-sea) }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  header.top .nav::before, .stage #canvasTools::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(92px 55px at var(--atlas-glint-x, 16%) var(--atlas-glint-y, 8%), #ffffffed 0%, #ffffff75 40%, transparent 100%);
+    opacity: 0;
+    transition: opacity 180ms var(--atlas-ease);
+  }
+  header.top .nav:hover::before, .stage #canvasTools:hover::before { opacity: 1 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .top .navItem, .layerRail button, .stage #canvasTools button, .stage .viewtools button,
+  .workspace .regionTabs button, .workspace .jointPlaces button {
+    transition: color 130ms, background-color 130ms, box-shadow 150ms, transform 150ms var(--atlas-ease);
+  }
+  .top .navItem:active, .stage #canvasTools button:active, .stage .viewtools button:active,
+  .workspace .jointPlaces button:active { transform: scale(.96) }
+  .workspace .locations button::after { transition: transform 150ms var(--atlas-ease) }
+  .workspace .locations button:focus-visible::after { transform: translateX(2px) }
+  .workspace .inspector > [data-pane]:not([hidden]) { animation: atlas-pane 170ms var(--atlas-ease) }
+  @keyframes atlas-pane { from { opacity: .55; transform: translateY(3px) } }
+}
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  .workspace > .right.open, .workspace > .left.open {
+    animation: atlas-drawer 160ms var(--atlas-ease);
+  }
+  .workspace > .left.open { --atlas-drawer-offset: -10px }
+  @keyframes atlas-drawer { from { transform: translateX(var(--atlas-drawer-offset, 10px)) } }
+}
+@media (update: slow), (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .stage #canvasTools {
+    background: #f7fbfc;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  header.top .nav::before, .stage #canvasTools::before { display: none }
+}
+.workspace :is(button, input, select, summary):focus-visible, header.top :is(a, button):focus-visible {
+  outline: 2px solid #15648b;
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  header.top .navItem.on, .workspace [aria-pressed=true], .workspace .deskTabs [aria-selected=true] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

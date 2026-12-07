@@ -1,0 +1,32 @@
+.atlas-mark {
+  display: inline-block;
+  flex: 0 0 auto;
+  position: relative;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  background: #6979f4;
+  box-shadow: inset 0 -2px 4px #4858a8;
+}
+
+.atlas-mark i {
+  position: absolute;
+  left: 24%;
+  top: 22%;
+  width: 52%;
+  height: 24%;
+  border: 1.4px solid #293163;
+  border-radius: 50%;
+  background: #dde5ff;
+  transform: rotate(-25deg);
+}
+
+.atlas-mark i:nth-child(2) {
+  top: 39%;
+  background: #acbaf0;
+}
+
+.atlas-mark i:nth-child(3) {
+  top: 56%;
+  background: #7c91db;
+}

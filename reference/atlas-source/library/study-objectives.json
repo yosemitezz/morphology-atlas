@@ -1,0 +1,1622 @@
+[
+  {
+    "num": "1.1",
+    "page": 24,
+    "objectives": [
+      "Compare and contrast anatomy and physiology, including their specializations and methods of study",
+      "Discuss the fundamental relationship between anatomy and physiology"
+    ]
+  },
+  {
+    "num": "1.2",
+    "page": 25,
+    "objectives": [
+      "Describe the structure of the human body in terms of six levels of organization",
+      "List the eleven organ systems of the human body and identify at least one organ and one major function of each"
+    ]
+  },
+  {
+    "num": "1.3",
+    "page": 30,
+    "objectives": [
+      "Explain the importance of organization to the function of the human organism",
+      "Distinguish between metabolism, anabolism, and catabolism",
+      "Provide at least two examples of human responsiveness and human movement",
+      "Compare and contrast growth, differentiation, and reproduction"
+    ]
+  },
+  {
+    "num": "1.4",
+    "page": 32,
+    "objectives": [
+      "Discuss the role of oxygen and nutrients in maintaining human survival",
+      "Explain why extreme heat and extreme cold threaten human survival",
+      "Explain how the pressure exerted by gases and fluids influences human survival"
+    ]
+  },
+  {
+    "num": "1.5",
+    "page": 36,
+    "objectives": [
+      "Discuss the role of homeostasis in healthy functioning",
+      "Contrast negative and positive feedback, giving one physiologic example of each mechanism"
+    ]
+  },
+  {
+    "num": "1.6",
+    "page": 39,
+    "objectives": [
+      "Demonstrate the anatomical position",
+      "Describe the human body using directional and regional terms",
+      "Identify three planes most commonly used in the study of anatomy",
+      "Distinguish between the posterior (dorsal) and the anterior (ventral) body cavities, identifying their subdivisions and representative organs found in each",
+      "Describe serous membrane and explain its function"
+    ]
+  },
+  {
+    "num": "1.7",
+    "page": 45,
+    "objectives": [
+      "Discuss the uses and drawbacks of X-ray imaging",
+      "Identify four modern medical imaging techniques and how they are used"
+    ]
+  },
+  {
+    "num": "2.1",
+    "page": 58,
+    "objectives": [
+      "Discuss the relationships between matter, mass, elements, compounds, atoms, and subatomic particles",
+      "Distinguish between atomic number and mass number",
+      "Identify the key distinction between isotopes of the same element",
+      "Explain how electrons occupy electron shells and their contribution to an atom’s relative stability"
+    ]
+  },
+  {
+    "num": "2.2",
+    "page": 65,
+    "objectives": [
+      "Explain the relationship between molecules and compounds",
+      "Distinguish between ions, cations, and anions",
+      "Identify the key difference between ionic and covalent bonds",
+      "Distinguish between nonpolar and polar covalent bonds",
+      "Explain how water molecules link via hydrogen bonds"
+    ]
+  },
+  {
+    "num": "2.3",
+    "page": 69,
+    "objectives": [
+      "Distinguish between kinetic and potential energy, and between exergonic and endergonic chemical reactions",
+      "Identify four forms of energy important in human functioning",
+      "Describe the three basic types of chemical reactions",
+      "Identify several factors influencing the rate of chemical reactions"
+    ]
+  },
+  {
+    "num": "2.4",
+    "page": 72,
+    "objectives": [
+      "Compare and contrast inorganic and organic compounds",
+      "Identify the properties of water that make it essential to life",
+      "Explain the role of salts in body functioning",
+      "Distinguish between acids and bases, and explain their role in pH",
+      "Discuss the role of buffers in helping the body maintain pH homeostasis"
+    ]
+  },
+  {
+    "num": "2.5",
+    "page": 79,
+    "objectives": [
+      "Identify four types of organic molecules essential to human functioning",
+      "Explain the chemistry behind carbon’s affinity for covalently bonding in organic compounds",
+      "Provide examples of three types of carbohydrates, and identify the primary functions of carbohydrates in the body",
+      "Discuss four types of lipids important in human functioning",
+      "Describe the structure of proteins, and discuss their importance to human functioning",
+      "Identify the building blocks of nucleic acids, and the roles of DNA, RNA, and ATP in human functioning"
+    ]
+  },
+  {
+    "num": "3.1",
+    "page": 102,
+    "objectives": [
+      "Describe the molecular components that make up the cell membrane",
+      "Explain the major features and properties of the cell membrane",
+      "Differentiate between materials that can and cannot diffuse through the lipid bilayer",
+      "Compare and contrast different types of passive transport with active transport, providing examples of each"
+    ]
+  },
+  {
+    "num": "3.2",
+    "page": 111,
+    "objectives": [
+      "Describe the structure and function of the cellular organelles associated with the endomembrane system, including the endoplasmic reticulum, Golgi apparatus, and lysosomes",
+      "Describe the structure and function of mitochondria and peroxisomes",
+      "Explain the three components of the cytoskeleton, including their composition and functions"
+    ]
+  },
+  {
+    "num": "3.3",
+    "page": 118,
+    "objectives": [
+      "Describe the structure and features of the nuclear membrane",
+      "List the contents of the nucleus",
+      "Explain the organization of the DNA molecule within the nucleus",
+      "Describe the process of DNA replication"
+    ]
+  },
+  {
+    "num": "3.4",
+    "page": 123,
+    "objectives": [
+      "Explain how the genetic code stored within DNA determines the protein that will form",
+      "Describe the process of transcription",
+      "Describe the process of translation",
+      "Discuss the function of ribosomes"
+    ]
+  },
+  {
+    "num": "3.5",
+    "page": 127,
+    "objectives": [
+      "Describe the stages of the cell cycle",
+      "Discuss how the cell cycle is regulated",
+      "Describe the implications of losing control over the cell cycle",
+      "Describe the stages of mitosis and cytokinesis, in order"
+    ]
+  },
+  {
+    "num": "3.6",
+    "page": 132,
+    "objectives": [
+      "Discuss how the generalized cells of a developing embryo or the stem cells of an adult organism become differentiated into specialized cells",
+      "Distinguish between the categories of stem cells"
+    ]
+  },
+  {
+    "num": "4.1",
+    "page": 146,
+    "objectives": [
+      "Identify the four main tissue types",
+      "Discuss the functions of each tissue type",
+      "Relate the structure of each tissue type to their function",
+      "Discuss the embryonic origin of tissue",
+      "Identify the three major germ layers",
+      "Identify the main types of tissue membranes"
+    ]
+  },
+  {
+    "num": "4.2",
+    "page": 150,
+    "objectives": [
+      "Explain the structure and function of epithelial tissue",
+      "Distinguish between tight junctions, anchoring junctions, and gap junctions",
+      "Distinguish between simple epithelia and stratified epithelia, as well as between squamous, cuboidal, and columnar epithelia",
+      "Describe the structure and function of endocrine and exocrine glands and their respective secretions"
+    ]
+  },
+  {
+    "num": "4.3",
+    "page": 160,
+    "objectives": [
+      "Identify and distinguish between the types of connective tissue: proper, supportive, and fluid",
+      "Explain the functions of connective tissues"
+    ]
+  },
+  {
+    "num": "4.4",
+    "page": 167,
+    "objectives": [
+      "Identify the three types of muscle tissue",
+      "Compare and contrast the functions of each muscle tissue type",
+      "Explain how muscle tissue can enable motion"
+    ]
+  },
+  {
+    "num": "4.5",
+    "page": 169,
+    "objectives": [
+      "Identify the classes of cells that make up nervous tissue",
+      "Discuss how nervous tissue mediates perception and response"
+    ]
+  },
+  {
+    "num": "4.6",
+    "page": 171,
+    "objectives": [
+      "Identify the cardinal signs of inflammation",
+      "List the body’s response to tissue injury",
+      "Explain the process of tissue repair",
+      "Discuss the progressive impact of aging on tissue",
+      "Describe cancerous mutations’ effect on tissue"
+    ]
+  },
+  {
+    "num": "5.1",
+    "page": 183,
+    "objectives": [
+      "Identify the components of the integumentary system",
+      "Describe the layers of the skin and the functions of each layer",
+      "Identify and describe the hypodermis and deep fascia",
+      "Describe the role of keratinocytes and their life cycle",
+      "Describe the role of melanocytes in skin pigmentation"
+    ]
+  },
+  {
+    "num": "5.2",
+    "page": 192,
+    "objectives": [
+      "Identify the accessory structures of the skin",
+      "Describe the structure and function of hair and nails",
+      "Describe the structure and function of sweat glands and sebaceous glands"
+    ]
+  },
+  {
+    "num": "5.3",
+    "page": 196,
+    "objectives": [
+      "Describe the different functions of the skin and the structures that enable them",
+      "Explain how the skin helps maintain body temperature"
+    ]
+  },
+  {
+    "num": "5.4",
+    "page": 200,
+    "objectives": [
+      "Describe several different diseases and disorders of the skin",
+      "Describe the effect of injury to the skin and the process of healing"
+    ]
+  },
+  {
+    "num": "6.1",
+    "page": 213,
+    "objectives": [
+      "Define bone, cartilage, and the skeletal system",
+      "List and describe the functions of the skeletal system"
+    ]
+  },
+  {
+    "num": "6.2",
+    "page": 216,
+    "objectives": [
+      "Classify bones according to their shapes",
+      "Describe the function of each category of bones"
+    ]
+  },
+  {
+    "num": "6.3",
+    "page": 218,
+    "objectives": [
+      "Identify the anatomical features of a bone",
+      "Define and list examples of bone markings",
+      "Describe the histology of bone tissue",
+      "Compare and contrast compact and spongy bone",
+      "Identify the structures that compose compact and spongy bone",
+      "Describe how bones are nourished and innervated"
+    ]
+  },
+  {
+    "num": "6.4",
+    "page": 228,
+    "objectives": [
+      "Explain the function of cartilage",
+      "List the steps of intramembranous ossification",
+      "List the steps of endochondral ossification",
+      "Explain the growth activity at the epiphyseal plate",
+      "Compare and contrast the processes of modeling and remodeling"
+    ]
+  },
+  {
+    "num": "6.5",
+    "page": 234,
+    "objectives": [
+      "Differentiate among the different types of fractures",
+      "Describe the steps involved in bone repair"
+    ]
+  },
+  {
+    "num": "6.6",
+    "page": 237,
+    "objectives": [
+      "Describe the effect exercise has on bone tissue",
+      "List the nutrients that affect bone health",
+      "Discuss the role those nutrients play in bone health",
+      "Describe the effects of hormones on bone tissue"
+    ]
+  },
+  {
+    "num": "6.7",
+    "page": 241,
+    "objectives": [
+      "Describe the effect of too much or too little calcium on the body",
+      "Explain the process of calcium homeostasis"
+    ]
+  },
+  {
+    "num": "7.1",
+    "page": 252,
+    "objectives": [
+      "Discuss the functions of the skeletal system",
+      "Distinguish between the axial skeleton and appendicular skeleton",
+      "Define the axial skeleton and its components",
+      "Define the appendicular skeleton and its components"
+    ]
+  },
+  {
+    "num": "7.2",
+    "page": 253,
+    "objectives": [
+      "List and identify the bones of the brain case and face",
+      "Locate the major suture lines of the skull and name the bones associated with each",
+      "Locate and define the boundaries of the anterior, middle, and posterior cranial fossae, the temporal fossa, and infratemporal fossa",
+      "Define the paranasal sinuses and identify the location of each",
+      "Name the bones that make up the walls of the orbit and identify the openings associated with the orbit",
+      "Identify the bones and structures that form the nasal septum and nasal conchae, and locate the hyoid bone",
+      "Identify the bony openings of the skull"
+    ]
+  },
+  {
+    "num": "7.3",
+    "page": 272,
+    "objectives": [
+      "Describe each region of the vertebral column and the number of bones in each region",
+      "Discuss the curves of the vertebral column and how these change after birth",
+      "Describe a typical vertebra and determine the distinguishing characteristics for vertebrae in each vertebral region and features of the sacrum and the coccyx",
+      "Describe the structure of an intervertebral disc",
+      "Determine the location of the ligaments that provide support for the vertebral column"
+    ]
+  },
+  {
+    "num": "7.4",
+    "page": 283,
+    "objectives": [
+      "Discuss the components that make up the thoracic cage",
+      "Identify the parts of the sternum and define the sternal angle",
+      "Discuss the parts of a rib and rib classifications"
+    ]
+  },
+  {
+    "num": "7.5",
+    "page": 284,
+    "objectives": [
+      "Discuss the two types of embryonic bone development within the skull",
+      "Describe the development of the vertebral column and thoracic cage"
+    ]
+  },
+  {
+    "num": "8.1",
+    "page": 299,
+    "objectives": [
+      "Describe the bones that form the pectoral girdle",
+      "List the functions of the pectoral girdle"
+    ]
+  },
+  {
+    "num": "8.2",
+    "page": 303,
+    "objectives": [
+      "Identify the divisions of the upper limb and describe the bones in each region",
+      "List the bones and bony landmarks that articulate at each joint of the upper limb"
+    ]
+  },
+  {
+    "num": "8.3",
+    "page": 311,
+    "objectives": [
+      "Define the pelvic girdle and describe the bones and ligaments of the pelvis",
+      "Explain the three regions of the hip bone and identify their bony landmarks",
+      "Describe the openings of the pelvis and the boundaries of the greater and lesser pelvis"
+    ]
+  },
+  {
+    "num": "8.4",
+    "page": 316,
+    "objectives": [
+      "Identify the divisions of the lower limb and describe the bones of each region",
+      "Describe the bones and bony landmarks that articulate at each joint of the lower limb"
+    ]
+  },
+  {
+    "num": "8.5",
+    "page": 323,
+    "objectives": [
+      "Describe the growth and development of the embryonic limb buds",
+      "Discuss the appearance of primary and secondary ossification centers"
+    ]
+  },
+  {
+    "num": "9.1",
+    "page": 340,
+    "objectives": [
+      "Distinguish between the functional and structural classifications for joints",
+      "Describe the three functional types of joints and give an example of each",
+      "List the three types of diarthrodial joints"
+    ]
+  },
+  {
+    "num": "9.2",
+    "page": 342,
+    "objectives": [
+      "Describe the structural features of fibrous joints",
+      "Distinguish between a suture, syndesmosis, and gomphosis",
+      "Give an example of each type of fibrous joint"
+    ]
+  },
+  {
+    "num": "9.3",
+    "page": 345,
+    "objectives": [
+      "Describe the structural features of cartilaginous joints",
+      "Distinguish between a synchondrosis and symphysis",
+      "Give an example of each type of cartilaginous joint"
+    ]
+  },
+  {
+    "num": "9.4",
+    "page": 346,
+    "objectives": [
+      "Describe the structural features of a synovial joint",
+      "Discuss the function of additional structures associated with synovial joints",
+      "List the six types of synovial joints and give an example of each"
+    ]
+  },
+  {
+    "num": "9.5",
+    "page": 353,
+    "objectives": [
+      "Define the different types of body movements",
+      "Identify the joints that allow for these motions"
+    ]
+  },
+  {
+    "num": "9.6",
+    "page": 358,
+    "objectives": [
+      "Describe the bones that articulate together to form selected synovial joints",
+      "Discuss the movements available at each joint",
+      "Describe the structures that support and prevent excess movements at each joint"
+    ]
+  },
+  {
+    "num": "9.7",
+    "page": 370,
+    "objectives": [
+      "Describe the two processes by which mesenchyme can give rise to bone",
+      "Discuss the process by which joints of the limbs are formed"
+    ]
+  },
+  {
+    "num": "10.1",
+    "page": 385,
+    "objectives": [
+      "Describe the different types of muscle",
+      "Explain contractibility and extensibility"
+    ]
+  },
+  {
+    "num": "10.2",
+    "page": 387,
+    "objectives": [
+      "Describe the layers of connective tissues packaging skeletal muscle",
+      "Explain how muscles work with tendons to move the body",
+      "Identify areas of the skeletal muscle fibers",
+      "Describe excitation-contraction coupling"
+    ]
+  },
+  {
+    "num": "10.3",
+    "page": 392,
+    "objectives": [
+      "Describe the components involved in a muscle contraction",
+      "Explain how muscles contract and relax",
+      "Describe the sliding filament model of muscle contraction"
+    ]
+  },
+  {
+    "num": "10.4",
+    "page": 400,
+    "objectives": [
+      "Explain concentric, isotonic, and eccentric contractions",
+      "Describe the length-tension relationship",
+      "Describe the three phases of a muscle twitch",
+      "Define wave summation, tetanus, and treppe"
+    ]
+  },
+  {
+    "num": "10.5",
+    "page": 405,
+    "objectives": [
+      "Describe the types of skeletal muscle fibers",
+      "Explain fast and slow muscle fibers"
+    ]
+  },
+  {
+    "num": "10.6",
+    "page": 406,
+    "objectives": [
+      "Describe hypertrophy and atrophy",
+      "Explain how resistance exercise builds muscle",
+      "Explain how performance-enhancing substances affect muscle"
+    ]
+  },
+  {
+    "num": "10.7",
+    "page": 409,
+    "objectives": [
+      "Describe intercalated discs and gap junctions",
+      "Describe a desmosome"
+    ]
+  },
+  {
+    "num": "10.8",
+    "page": 411,
+    "objectives": [
+      "Describe a dense body",
+      "Explain how smooth muscle works with internal organs and passageways through the body",
+      "Explain how smooth muscles differ from skeletal and cardiac muscles",
+      "Explain the difference between single-unit and multi-unit smooth muscle"
+    ]
+  },
+  {
+    "num": "10.9",
+    "page": 414,
+    "objectives": [
+      "Describe the function of satellite cells",
+      "Define fibrosis",
+      "Explain which muscle has the greatest regeneration ability"
+    ]
+  },
+  {
+    "num": "11.1",
+    "page": 425,
+    "objectives": [
+      "Compare and contrast agonist and antagonist muscles",
+      "Describe how fascicles are arranged within a skeletal muscle",
+      "Explain the major events of a skeletal muscle contraction within a muscle in generating force"
+    ]
+  },
+  {
+    "num": "11.2",
+    "page": 430,
+    "objectives": [
+      "Describe the criteria used to name skeletal muscles",
+      "Explain how understanding the muscle names helps describe shapes, location, and actions of various muscles"
+    ]
+  },
+  {
+    "num": "11.3",
+    "page": 433,
+    "objectives": [
+      "Identify the axial muscles of the face, head, and neck",
+      "Identify the movement and function of the face, head, and neck muscles"
+    ]
+  },
+  {
+    "num": "11.4",
+    "page": 444,
+    "objectives": [
+      "Identify the intrinsic skeletal muscles of the back and neck, and the skeletal muscles of the abdominal wall and thorax",
+      "Identify the movement and function of the intrinsic skeletal muscles of the back and neck, and the skeletal muscles of the abdominal wall and thorax"
+    ]
+  },
+  {
+    "num": "11.5",
+    "page": 451,
+    "objectives": [
+      "Identify the muscles of the pectoral girdle and upper limbs",
+      "Identify the movement and function of the pectoral girdle and upper limbs"
+    ]
+  },
+  {
+    "num": "11.6",
+    "page": 462,
+    "objectives": [
+      "Identify the appendicular muscles of the pelvic girdle and lower limb",
+      "Identify the movement and function of the pelvic girdle and lower limb"
+    ]
+  },
+  {
+    "num": "12.1",
+    "page": 484,
+    "objectives": [
+      "Identify the anatomical and functional divisions of the nervous system",
+      "Relate the functional and structural differences between gray matter and white matter structures of the nervous system to the structure of neurons",
+      "List the basic functions of the nervous system"
+    ]
+  },
+  {
+    "num": "12.2",
+    "page": 490,
+    "objectives": [
+      "Describe the basic structure of a neuron",
+      "Identify the different types of neurons on the basis of polarity",
+      "List the glial cells of the CNS and describe their function",
+      "List the glial cells of the PNS and describe their function"
+    ]
+  },
+  {
+    "num": "12.3",
+    "page": 497,
+    "objectives": [
+      "Distinguish the major functions of the nervous system: sensation, integration, and response",
+      "List the sequence of events in a simple sensory receptor–motor response pathway"
+    ]
+  },
+  {
+    "num": "12.4",
+    "page": 500,
+    "objectives": [
+      "Describe the components of the membrane that establish the resting membrane potential",
+      "Describe the changes that occur to the membrane that result in the action potential"
+    ]
+  },
+  {
+    "num": "12.5",
+    "page": 508,
+    "objectives": [
+      "Explain the differences between the types of graded potentials",
+      "Categorize the major neurotransmitters by chemical type and effect"
+    ]
+  },
+  {
+    "num": "13.1",
+    "page": 526,
+    "objectives": [
+      "Describe the growth and differentiation of the neural tube",
+      "Relate the different stages of development to the adult structures of the central nervous system",
+      "Explain the expansion of the ventricular system of the adult brain from the central canal of the neural tube",
+      "Describe the connections of the diencephalon and cerebellum on the basis of patterns of embryonic development"
+    ]
+  },
+  {
+    "num": "13.2",
+    "page": 531,
+    "objectives": [
+      "Name the major regions of the adult brain",
+      "Describe the connections between the cerebrum and brain stem through the diencephalon, and from those regions into the spinal cord",
+      "Recognize the complex connections within the subcortical structures of the basal nuclei",
+      "Explain the arrangement of gray and white matter in the spinal cord"
+    ]
+  },
+  {
+    "num": "13.3",
+    "page": 543,
+    "objectives": [
+      "Describe the vessels that supply the CNS with blood",
+      "Name the components of the ventricular system and the regions of the brain in which each is located",
+      "Explain the production of cerebrospinal fluid and its flow through the ventricles",
+      "Explain how a disruption in circulation would result in a stroke"
+    ]
+  },
+  {
+    "num": "13.4",
+    "page": 551,
+    "objectives": [
+      "Describe the structures found in the PNS",
+      "Distinguish between somatic and autonomic structures, including the special peripheral structures of the enteric nervous system",
+      "Name the twelve cranial nerves and explain the functions associated with each",
+      "Describe the sensory and motor components of spinal nerves and the plexuses that they pass through"
+    ]
+  },
+  {
+    "num": "14.1",
+    "page": 572,
+    "objectives": [
+      "Describe different types of sensory receptors",
+      "Describe the structures responsible for the special senses of taste, smell, hearing, balance, and vision",
+      "Distinguish how different tastes are transduced",
+      "Describe the means of mechanoreception for hearing and balance",
+      "List the supporting structures around the eye and describe the structure of the eyeball",
+      "Describe the processes of phototransduction"
+    ]
+  },
+  {
+    "num": "14.2",
+    "page": 591,
+    "objectives": [
+      "Describe the pathways that sensory systems follow into the central nervous system",
+      "Differentiate between the two major ascending pathways in the spinal cord",
+      "Describe the pathway of somatosensory input from the face and compare it to the ascending pathways in the spinal cord",
+      "Explain topographical representations of sensory information in at least two systems",
+      "Describe two pathways of visual processing and the functions associated with each"
+    ]
+  },
+  {
+    "num": "14.3",
+    "page": 603,
+    "objectives": [
+      "List the components of the basic processing stream for the motor system",
+      "Describe the pathway of descending motor commands from the cortex to the skeletal muscles",
+      "Compare different descending pathways, both by structure and function",
+      "Explain the initiation of movement from the neurological connections",
+      "Describe several reflex arcs and their functional roles"
+    ]
+  },
+  {
+    "num": "15.1",
+    "page": 622,
+    "objectives": [
+      "Name the components that generate the sympathetic and parasympathetic responses of the autonomic nervous system",
+      "Explain the differences in output connections within the two divisions of the autonomic nervous system",
+      "Describe the signaling molecules and receptor proteins involved in communication within the two divisions of the autonomic nervous system"
+    ]
+  },
+  {
+    "num": "15.2",
+    "page": 631,
+    "objectives": [
+      "Compare the structure of somatic and autonomic reflex arcs",
+      "Explain the differences in sympathetic and parasympathetic reflexes",
+      "Differentiate between short and long reflexes",
+      "Determine the effect of the autonomic nervous system on the regulation of the various organ systems on the basis of the signaling molecules involved",
+      "Describe the effects of drugs that affect autonomic function"
+    ]
+  },
+  {
+    "num": "15.3",
+    "page": 639,
+    "objectives": [
+      "Describe the role of higher centers of the brain in autonomic regulation",
+      "Explain the connection of the hypothalamus to homeostasis",
+      "Describe the regions of the CNS that link the autonomic system with emotion",
+      "Describe the pathways important to descending control of the autonomic system"
+    ]
+  },
+  {
+    "num": "15.4",
+    "page": 642,
+    "objectives": [
+      "List the classes of pharmaceuticals that interact with the autonomic nervous system",
+      "Differentiate between cholinergic and adrenergic compounds",
+      "Differentiate between sympathomimetic and sympatholytic drugs",
+      "Relate the consequences of nicotine abuse with respect to autonomic control of the cardiovascular system"
+    ]
+  },
+  {
+    "num": "16.1",
+    "page": 658,
+    "objectives": [
+      "List the major sections of the neurological exam",
+      "Explain the connection between location and function in the nervous system",
+      "Explain the benefit of a rapid assessment for neurological function in a clinical setting",
+      "List the causes of neurological deficits",
+      "Describe the different ischemic events in the nervous system"
+    ]
+  },
+  {
+    "num": "16.2",
+    "page": 661,
+    "objectives": [
+      "Describe the relationship of mental status exam results to cerebral functions",
+      "Explain the categorization of regions of the cortex based on anatomy and physiology",
+      "Differentiate between primary, association, and integration areas of the cerebral cortex",
+      "Provide examples of localization of function related to the cerebral cortex"
+    ]
+  },
+  {
+    "num": "16.3",
+    "page": 667,
+    "objectives": [
+      "Describe the functional grouping of cranial nerves",
+      "Match the regions of the forebrain and brain stem that are connected to each cranial nerve",
+      "Suggest diagnoses that would explain certain losses of function in the cranial nerves",
+      "Relate cranial nerve deficits to damage of adjacent, unrelated structures"
+    ]
+  },
+  {
+    "num": "16.4",
+    "page": 676,
+    "objectives": [
+      "Describe the arrangement of sensory and motor regions in the spinal cord",
+      "Relate damage in the spinal cord to sensory or motor deficits",
+      "Differentiate between upper motor neuron and lower motor neuron diseases",
+      "Describe the clinical indications of common reflexes"
+    ]
+  },
+  {
+    "num": "16.5",
+    "page": 681,
+    "objectives": [
+      "Explain the relationship between the location of the cerebellum and its function in movement",
+      "Chart the major divisions of the cerebellum",
+      "List the major connections of the cerebellum",
+      "Describe the relationship of the cerebellum to axial and appendicular musculature",
+      "Explain the prevalent causes of cerebellar ataxia"
+    ]
+  },
+  {
+    "num": "17.1",
+    "page": 695,
+    "objectives": [
+      "Distinguish the types of intercellular communication, their importance, mechanisms, and effects",
+      "Identify the major organs and tissues of the endocrine system and their location in the body"
+    ]
+  },
+  {
+    "num": "17.2",
+    "page": 698,
+    "objectives": [
+      "Identify the three major classes of hormones on the basis of chemical structure",
+      "Compare and contrast intracellular and cell membrane hormone receptors",
+      "Describe signaling pathways that involve cAMP and IP3",
+      "Identify several factors that influence a target cell’s response",
+      "Discuss the role of feedback loops and humoral, hormonal, and neural stimuli in hormone control"
+    ]
+  },
+  {
+    "num": "17.3",
+    "page": 707,
+    "objectives": [
+      "Explain the interrelationships of the anatomy and functions of the hypothalamus and the posterior and anterior lobes of the pituitary gland",
+      "Identify the two hormones released from the posterior pituitary, their target cells, and their principal actions",
+      "Identify the six hormones produced by the anterior lobe of the pituitary gland, their target cells, their principal actions, and their regulation by the hypothalamus"
+    ]
+  },
+  {
+    "num": "17.4",
+    "page": 714,
+    "objectives": [
+      "Describe the location and anatomy of the thyroid gland",
+      "Discuss the synthesis of triiodothyronine and thyroxine",
+      "Explain the role of thyroid hormones in the regulation of basal metabolism",
+      "Identify the hormone produced by the parafollicular cells of the thyroid"
+    ]
+  },
+  {
+    "num": "17.5",
+    "page": 719,
+    "objectives": [
+      "Describe the location and structure of the parathyroid glands",
+      "Describe the hormonal control of blood calcium levels",
+      "Discuss the physiological response of parathyroid dysfunction"
+    ]
+  },
+  {
+    "num": "17.6",
+    "page": 722,
+    "objectives": [
+      "Describe the location and structure of the adrenal glands",
+      "Identify the hormones produced by the adrenal cortex and adrenal medulla, and summarize their target cells and effects"
+    ]
+  },
+  {
+    "num": "17.7",
+    "page": 725,
+    "objectives": [
+      "Describe the location and structure of the pineal gland",
+      "Discuss the function of melatonin"
+    ]
+  },
+  {
+    "num": "17.8",
+    "page": 726,
+    "objectives": [
+      "Identify the most important hormones produced by the testes and ovaries",
+      "Name the hormones produced by the placenta and state their functions"
+    ]
+  },
+  {
+    "num": "17.9",
+    "page": 727,
+    "objectives": [
+      "Describe the location and structure of the pancreas, and the morphology and function of the pancreatic islets",
+      "Compare and contrast the functions of insulin and glucagon"
+    ]
+  },
+  {
+    "num": "17.10",
+    "page": 731,
+    "objectives": [
+      "Identify the organs with a secondary endocrine function, the hormone they produce, and its effects"
+    ]
+  },
+  {
+    "num": "17.11",
+    "page": 734,
+    "objectives": [
+      "Describe the embryonic origins of the endocrine system",
+      "Discuss the effects of aging on the endocrine system"
+    ]
+  },
+  {
+    "num": "18.1",
+    "page": 747,
+    "objectives": [
+      "Identify the primary functions of blood in transportation, defense, and maintenance of homeostasis",
+      "Name the fluid component of blood and the three major types of formed elements, and identify their relative proportions in a blood sample",
+      "Discuss the unique physical characteristics of blood",
+      "Identify the composition of blood plasma, including its most important solutes and plasma proteins"
+    ]
+  },
+  {
+    "num": "18.2",
+    "page": 752,
+    "objectives": [
+      "Trace the generation of the formed elements of blood from bone marrow stem cells",
+      "Discuss the role of hemopoietic growth factors in promoting the production of the formed elements"
+    ]
+  },
+  {
+    "num": "18.3",
+    "page": 755,
+    "objectives": [
+      "Describe the anatomy of erythrocytes",
+      "Discuss the various steps in the lifecycle of an erythrocyte",
+      "Explain the composition and function of hemoglobin"
+    ]
+  },
+  {
+    "num": "18.4",
+    "page": 763,
+    "objectives": [
+      "Describe the general characteristics of leukocytes",
+      "Classify leukocytes according to their lineage, their main structural features, and their primary functions",
+      "Discuss the most common malignancies involving leukocytes",
+      "Identify the lineage, basic structure, and function of platelets"
+    ]
+  },
+  {
+    "num": "18.5",
+    "page": 769,
+    "objectives": [
+      "Describe the three mechanisms involved in hemostasis",
+      "Explain how the extrinsic and intrinsic coagulation pathways lead to the common pathway, and the coagulation factors involved in each",
+      "Discuss disorders affecting hemostasis"
+    ]
+  },
+  {
+    "num": "18.6",
+    "page": 775,
+    "objectives": [
+      "Describe the two basic physiological consequences of transfusion of incompatible blood",
+      "Compare and contrast ABO and Rh blood groups",
+      "Identify which blood groups may be safely transfused into patients with different ABO types",
+      "Discuss the pathophysiology of hemolytic disease of the newborn"
+    ]
+  },
+  {
+    "num": "19.1",
+    "page": 790,
+    "objectives": [
+      "Describe the location and position of the heart within the body cavity",
+      "Describe the internal and external anatomy of the heart",
+      "Identify the tissue layers of the heart",
+      "Relate the structure of the heart to its function as a pump",
+      "Compare systemic circulation to pulmonary circulation",
+      "Identify the veins and arteries of the coronary circulation system",
+      "Trace the pathway of oxygenated and deoxygenated blood thorough the chambers of the heart"
+    ]
+  },
+  {
+    "num": "19.2",
+    "page": 810,
+    "objectives": [
+      "Describe the structure of cardiac muscle",
+      "Identify and describe the components of the conducting system that distributes electrical impulses through the heart",
+      "Compare the effect of ion movement on membrane potential of cardiac conductive and contractile cells",
+      "Relate characteristics of an electrocardiogram to events in the cardiac cycle",
+      "Identify blocks that can interrupt the cardiac cycle"
+    ]
+  },
+  {
+    "num": "19.3",
+    "page": 822,
+    "objectives": [
+      "Describe the relationship between blood pressure and blood flow",
+      "Summarize the events of the cardiac cycle",
+      "Compare atrial and ventricular systole and diastole",
+      "Relate heart sounds detected by auscultation to action of heart’s valves"
+    ]
+  },
+  {
+    "num": "19.4",
+    "page": 826,
+    "objectives": [
+      "Relate heart rate to cardiac output",
+      "Describe the effect of exercise on heart rate",
+      "Identify cardiovascular centers and cardiac reflexes that regulate heart function",
+      "Describe factors affecting heart rate",
+      "Distinguish between positive and negative factors that affect heart contractility",
+      "Summarize factors affecting stroke volume and cardiac output",
+      "Describe the cardiac response to variations in blood flow and pressure"
+    ]
+  },
+  {
+    "num": "19.5",
+    "page": 837,
+    "objectives": [
+      "Describe the embryological development of heart structures",
+      "Identify five regions of the fetal heart",
+      "Relate fetal heart structures to adult counterparts"
+    ]
+  },
+  {
+    "num": "20.1",
+    "page": 850,
+    "objectives": [
+      "Compare and contrast the three tunics that make up the walls of most blood vessels",
+      "Distinguish between elastic arteries, muscular arteries, and arterioles on the basis of structure, location, and function",
+      "Describe the basic structure of a capillary bed, from the supplying metarteriole to the venule into which it drains",
+      "Explain the structure and function of venous valves in the large veins of the extremities"
+    ]
+  },
+  {
+    "num": "20.2",
+    "page": 861,
+    "objectives": [
+      "Distinguish between systolic pressure, diastolic pressure, pulse pressure, and mean arterial pressure",
+      "Describe the clinical measurement of pulse and blood pressure",
+      "Identify and discuss five variables affecting arterial blood flow and blood pressure",
+      "Discuss several factors affecting blood flow in the venous system"
+    ]
+  },
+  {
+    "num": "20.3",
+    "page": 870,
+    "objectives": [
+      "Identify the primary mechanisms of capillary exchange",
+      "Distinguish between capillary hydrostatic pressure and blood colloid osmotic pressure, explaining the contribution of each to net filtration pressure",
+      "Compare filtration and reabsorption",
+      "Explain the fate of fluid that is not reabsorbed from the tissues into the vascular capillaries"
+    ]
+  },
+  {
+    "num": "20.4",
+    "page": 872,
+    "objectives": [
+      "Discuss the mechanisms involved in the neural regulation of vascular homeostasis",
+      "Describe the contribution of a variety of hormones to the renal regulation of blood pressure",
+      "Identify the effects of exercise on vascular homeostasis",
+      "Discuss how hypertension, hemorrhage, and circulatory shock affect vascular health"
+    ]
+  },
+  {
+    "num": "20.5",
+    "page": 882,
+    "objectives": [
+      "Identify the vessels through which blood travels within the pulmonary circuit, beginning from the right ventricle of the heart and ending at the left atrium",
+      "Create a flow chart showing the major systemic arteries through which blood travels from the aorta and its major branches, to the most significant arteries feeding into the right and left upper and lower limbs",
+      "Create a flow chart showing the major systemic veins through which blood travels from the feet to the right atrium of the heart"
+    ]
+  },
+  {
+    "num": "20.6",
+    "page": 918,
+    "objectives": [
+      "Describe the development of blood vessels",
+      "Describe the fetal circulation"
+    ]
+  },
+  {
+    "num": "21.1",
+    "page": 934,
+    "objectives": [
+      "Describe the structure and function of the lymphatic tissue (lymph fluid, vessels, ducts, and organs)",
+      "Describe the structure and function of the primary and secondary lymphatic organs",
+      "Discuss the cells of the immune system, how they function, and their relationship with the lymphatic system"
+    ]
+  },
+  {
+    "num": "21.2",
+    "page": 945,
+    "objectives": [
+      "Describe the barrier defenses of the body",
+      "Show how the innate immune response is important and how it helps guide and prepare the body for adaptive immune responses",
+      "Describe various soluble factors that are part of the innate immune response",
+      "Explain the steps of inflammation and how they lead to destruction of a pathogen",
+      "Discuss early induced immune responses and their level of effectiveness"
+    ]
+  },
+  {
+    "num": "21.3",
+    "page": 952,
+    "objectives": [
+      "Explain the advantages of the adaptive immune response over the innate immune response",
+      "List the various characteristics of an antigen",
+      "Describe the types of T cell antigen receptors",
+      "Outline the steps of T cell development",
+      "Describe the major T cell types and their functions"
+    ]
+  },
+  {
+    "num": "21.4",
+    "page": 960,
+    "objectives": [
+      "Explain how B cells mature and how B cell tolerance develops",
+      "Discuss how B cells are activated and differentiate into plasma cells",
+      "Describe the structure of the antibody classes and their functions"
+    ]
+  },
+  {
+    "num": "21.5",
+    "page": 966,
+    "objectives": [
+      "Explain the development of immunological competence",
+      "Describe the mucosal immune response",
+      "Discuss immune responses against bacterial, viral, fungal, and animal pathogens",
+      "Describe different ways pathogens evade immune responses"
+    ]
+  },
+  {
+    "num": "21.6",
+    "page": 970,
+    "objectives": [
+      "Discuss inherited and acquired immunodeficiencies",
+      "Explain the four types of hypersensitivity and how they differ",
+      "Give an example of how autoimmune disease breaks tolerance"
+    ]
+  },
+  {
+    "num": "21.7",
+    "page": 974,
+    "objectives": [
+      "Explain why blood typing is important and what happens when mismatched blood is used in a transfusion",
+      "Describe how tissue typing is done during organ transplantation and the role of transplant anti-rejection drugs",
+      "Show how the immune response is able to control some cancers and how this immune response might be enhanced by cancer vaccines"
+    ]
+  },
+  {
+    "num": "22.1",
+    "page": 990,
+    "objectives": [
+      "List the structures that make up the respiratory system",
+      "Describe how the respiratory system processes oxygen and CO2",
+      "Compare and contrast the functions of upper respiratory tract with the lower respiratory tract"
+    ]
+  },
+  {
+    "num": "22.2",
+    "page": 1001,
+    "objectives": [
+      "Describe the overall function of the lung",
+      "Summarize the blood flow pattern associated with the lungs",
+      "Outline the anatomy of the blood supply to the lungs",
+      "Describe the pleura of the lungs and their function"
+    ]
+  },
+  {
+    "num": "22.3",
+    "page": 1003,
+    "objectives": [
+      "Describe the mechanisms that drive breathing",
+      "Discuss how pressure, volume, and resistance are related",
+      "List the steps involved in pulmonary ventilation",
+      "Discuss the physical factors related to breathing",
+      "Discuss the meaning of respiratory volume and capacities",
+      "Define respiratory rate",
+      "Outline the mechanisms behind the control of breathing",
+      "Describe the respiratory centers of the medulla oblongata",
+      "Describe the respiratory centers of the pons",
+      "Discuss factors that can influence the respiratory rate"
+    ]
+  },
+  {
+    "num": "22.4",
+    "page": 1012,
+    "objectives": [
+      "Compare the composition of atmospheric air and alveolar air",
+      "Describe the mechanisms that drive gas exchange",
+      "Discuss the importance of sufficient ventilation and perfusion, and how the body adapts when they are insufficient",
+      "Discuss the process of external respiration",
+      "Describe the process of internal respiration"
+    ]
+  },
+  {
+    "num": "22.5",
+    "page": 1017,
+    "objectives": [
+      "Describe the principles of oxygen transport",
+      "Describe the structure of hemoglobin",
+      "Compare and contrast fetal and adult hemoglobin",
+      "Describe the principles of carbon dioxide transport"
+    ]
+  },
+  {
+    "num": "22.6",
+    "page": 1023,
+    "objectives": [
+      "Define the terms hyperpnea and hyperventilation",
+      "Describe the effect of exercise on the respiratory system",
+      "Describe the effect of high altitude on the respiratory system",
+      "Discuss the process of acclimatization"
+    ]
+  },
+  {
+    "num": "22.7",
+    "page": 1025,
+    "objectives": [
+      "Create a timeline of the phases of respiratory development in the fetus",
+      "Propose reasons for fetal breathing movements",
+      "Explain how the lungs become inflated after birth"
+    ]
+  },
+  {
+    "num": "23.1",
+    "page": 1039,
+    "objectives": [
+      "Identify the organs of the alimentary canal from proximal to distal, and briefly state their function",
+      "Identify the accessory digestive organs and briefly state their function",
+      "Describe the four fundamental tissue layers of the alimentary canal",
+      "Contrast the contributions of the enteric and autonomic nervous systems to digestive system functioning",
+      "Explain how the peritoneum anchors the digestive organs"
+    ]
+  },
+  {
+    "num": "23.2",
+    "page": 1045,
+    "objectives": [
+      "Discuss six fundamental activities of the digestive system, giving an example of each",
+      "Compare and contrast the neural and hormonal controls involved in digestion"
+    ]
+  },
+  {
+    "num": "23.3",
+    "page": 1050,
+    "objectives": [
+      "Describe the structures of the mouth, including its three accessory digestive organs",
+      "Group the 32 adult teeth according to name, location, and function",
+      "Describe the process of swallowing, including the roles of the tongue, upper esophageal sphincter, and epiglottis",
+      "Trace the pathway food follows from ingestion into the mouth through release into the stomach"
+    ]
+  },
+  {
+    "num": "23.4",
+    "page": 1060,
+    "objectives": [
+      "Label on a diagram the four main regions of the stomach, its curvatures, and its sphincter",
+      "Identify the four main types of secreting cells in gastric glands, and their important products",
+      "Explain why the stomach does not digest itself",
+      "Describe the mechanical and chemical digestion of food entering the stomach"
+    ]
+  },
+  {
+    "num": "23.5",
+    "page": 1066,
+    "objectives": [
+      "Compare and contrast the location and gross anatomy of the small and large intestines",
+      "Identify three main adaptations of the small intestine wall that increase its absorptive capacity",
+      "Describe the mechanical and chemical digestion of chyme upon its release into the small intestine",
+      "List three features unique to the wall of the large intestine and identify their contributions to its function",
+      "Identify the beneficial roles of the bacterial flora in digestive system functioning",
+      "Trace the pathway of food waste from its point of entry into the large intestine through its exit from the body as feces"
+    ]
+  },
+  {
+    "num": "23.6",
+    "page": 1076,
+    "objectives": [
+      "State the main digestive roles of the liver, pancreas, and gallbladder",
+      "Identify three main features of liver histology that are critical to its function",
+      "Discuss the composition and function of bile",
+      "Identify the major types of enzymes and buffers present in pancreatic juice"
+    ]
+  },
+  {
+    "num": "23.7",
+    "page": 1081,
+    "objectives": [
+      "Identify the locations and primary secretions involved in the chemical digestion of carbohydrates, proteins, lipids, and nucleic acids",
+      "Compare and contrast absorption of the hydrophilic and hydrophobic nutrients"
+    ]
+  },
+  {
+    "num": "24.1",
+    "page": 1102,
+    "objectives": [
+      "Describe the process by which polymers are broken down into monomers",
+      "Describe the process by which monomers are combined into polymers",
+      "Discuss the role of ATP in metabolism",
+      "Explain oxidation-reduction reactions",
+      "Describe the hormones that regulate anabolic and catabolic reactions"
+    ]
+  },
+  {
+    "num": "24.2",
+    "page": 1107,
+    "objectives": [
+      "Explain the processes of glycolysis",
+      "Describe the pathway of a pyruvate molecule through the Krebs cycle",
+      "Explain the transport of electrons through the electron transport chain",
+      "Describe the process of ATP production through oxidative phosphorylation",
+      "Summarize the process of gluconeogenesis"
+    ]
+  },
+  {
+    "num": "24.3",
+    "page": 1119,
+    "objectives": [
+      "Explain how energy can be derived from fat",
+      "Explain the purpose and process of ketogenesis",
+      "Describe the process of ketone body oxidation",
+      "Explain the purpose and the process of lipogenesis"
+    ]
+  },
+  {
+    "num": "24.4",
+    "page": 1125,
+    "objectives": [
+      "Describe how the body digests proteins",
+      "Explain how the urea cycle prevents toxic concentrations of nitrogen",
+      "Differentiate between glucogenic and ketogenic amino acids",
+      "Explain how protein can be used for energy"
+    ]
+  },
+  {
+    "num": "24.5",
+    "page": 1131,
+    "objectives": [
+      "Describe what defines each of the three metabolic states",
+      "Describe the processes that occur during the absorptive state of metabolism",
+      "Describe the processes that occur during the postabsorptive state of metabolism",
+      "Explain how the body processes glucose when the body is starved of fuel"
+    ]
+  },
+  {
+    "num": "24.6",
+    "page": 1135,
+    "objectives": [
+      "Describe how the body regulates temperature",
+      "Explain the significance of the metabolic rate"
+    ]
+  },
+  {
+    "num": "24.7",
+    "page": 1137,
+    "objectives": [
+      "Explain how different foods can affect metabolism",
+      "Describe a healthy diet, as recommended by the U.S. Department of Agriculture (USDA)",
+      "List reasons why vitamins and minerals are critical to a healthy diet"
+    ]
+  },
+  {
+    "num": "25.1",
+    "page": 1154,
+    "objectives": [
+      "Compare and contrast blood plasma, glomerular filtrate, and urine characteristics",
+      "Describe the characteristics of a normal urine sample, including normal range of pH, osmolarity, and volume"
+    ]
+  },
+  {
+    "num": "25.2",
+    "page": 1157,
+    "objectives": [
+      "Identify the ureters, urinary bladder, and urethra, as well as their location, structure, histology, and function",
+      "Compare and contrast male and female urethras",
+      "Describe the micturition reflex",
+      "Describe voluntary and involuntary neural control of micturition"
+    ]
+  },
+  {
+    "num": "25.3",
+    "page": 1161,
+    "objectives": [
+      "Describe the external structure of the kidney, including its location, support structures, and covering",
+      "Identify the major internal divisions and structures of the kidney",
+      "Identify the major blood vessels associated with the kidney and trace the path of blood through the kidney",
+      "Compare and contrast the cortical and juxtamedullary nephrons",
+      "Name structures found in the cortex and medulla",
+      "Describe the physiological characteristics of the cortex and medulla"
+    ]
+  },
+  {
+    "num": "25.4",
+    "page": 1165,
+    "objectives": [
+      "Distinguish the histological differences between the renal cortex and medulla",
+      "Describe the structure of the filtration membrane",
+      "Identify the major structures and subdivisions of the renal corpuscles, renal tubules, and renal capillaries",
+      "Discuss the function of the peritubular capillaries and vasa recta",
+      "Identify the location of the juxtaglomerular apparatus and describe the cells that line it",
+      "Describe the histology of the proximal convoluted tubule, loop of Henle, distal convoluted tubule, and collecting ducts"
+    ]
+  },
+  {
+    "num": "25.5",
+    "page": 1169,
+    "objectives": [
+      "Describe the hydrostatic and colloid osmotic forces that favor and oppose filtration",
+      "Describe glomerular filtration rate (GFR), state the average value of GFR, and explain how clearance rate can be used to measure GFR",
+      "Predict specific factors that will increase or decrease GFR",
+      "State the percent of the filtrate that is normally reabsorbed and explain why the process of reabsorption is so important",
+      "Calculate daily urine production",
+      "List common symptoms of kidney failure"
+    ]
+  },
+  {
+    "num": "25.6",
+    "page": 1172,
+    "objectives": [
+      "List specific transport mechanisms occurring in different parts of the nephron, including active transport, osmosis, facilitated diffusion, and passive electrochemical gradients",
+      "List the different membrane proteins of the nephron, including channels, transporters, and ATPase pumps",
+      "Compare and contrast passive and active tubular reabsorption",
+      "Explain why the differential permeability or impermeability of specific sections of the nephron tubules is necessary for urine formation",
+      "Describe how and where water, organic compounds, and ions are reabsorbed in the nephron",
+      "Explain the role of the loop of Henle, the vasa recta, and the countercurrent multiplication mechanisms in the concentration of urine",
+      "List the locations in the nephron where tubular secretion occurs"
+    ]
+  },
+  {
+    "num": "25.7",
+    "page": 1181,
+    "objectives": [
+      "Describe the myogenic and tubuloglomerular feedback mechanisms and explain how they affect urine volume and composition",
+      "Describe the function of the juxtaglomerular apparatus"
+    ]
+  },
+  {
+    "num": "25.8",
+    "page": 1183,
+    "objectives": [
+      "Describe how each of the following functions in the extrinsic control of GFR: renin–angiotensin mechanism, natriuretic peptides, and sympathetic adrenergic activity",
+      "Describe how each of the following works to regulate reabsorption and secretion, so as to affect urine volume and composition: renin–angiotensin system, aldosterone, antidiuretic hormone, and natriuretic peptides",
+      "Name and define the roles of other hormones that regulate kidney control"
+    ]
+  },
+  {
+    "num": "25.9",
+    "page": 1185,
+    "objectives": [
+      "Explain the mechanism of action of diuretics",
+      "Explain why the differential permeability or impermeability of specific sections of the nephron tubules is necessary for urine formation"
+    ]
+  },
+  {
+    "num": "25.10",
+    "page": 1187,
+    "objectives": [
+      "Describe the role of the kidneys in vitamin D activation",
+      "Describe the role of the kidneys in regulating erythropoiesis",
+      "Provide specific examples to demonstrate how the urinary system responds to maintain homeostasis in the body",
+      "Explain how the urinary system relates to other body systems in maintaining homeostasis",
+      "Predict factors or situations affecting the urinary system that could disrupt homeostasis",
+      "Predict the types of problems that would occur in the body if the urinary system could not maintain homeostasis"
+    ]
+  },
+  {
+    "num": "26.1",
+    "page": 1201,
+    "objectives": [
+      "Explain the importance of water in the body",
+      "Contrast the composition of the intracellular fluid with that of the extracellular fluid",
+      "Explain the importance of protein channels in the movement of solutes",
+      "Identify the causes and symptoms of edema"
+    ]
+  },
+  {
+    "num": "26.2",
+    "page": 1209,
+    "objectives": [
+      "Explain how water levels in the body influence the thirst cycle",
+      "Identify the main route by which water leaves the body",
+      "Describe the role of ADH and its effect on body water levels",
+      "Define dehydration and identify common causes of dehydration"
+    ]
+  },
+  {
+    "num": "26.3",
+    "page": 1212,
+    "objectives": [
+      "List the role of the six most important electrolytes in the body",
+      "Name the disorders associated with abnormally high and low levels of the six electrolytes",
+      "Identify the predominant extracellular anion",
+      "Describe the role of aldosterone on the level of water in the body"
+    ]
+  },
+  {
+    "num": "26.4",
+    "page": 1217,
+    "objectives": [
+      "Identify the most powerful buffer system in the body",
+      "Explain the way in which the respiratory system affects blood pH"
+    ]
+  },
+  {
+    "num": "26.5",
+    "page": 1222,
+    "objectives": [
+      "Identify the three blood variables considered when making a diagnosis of acidosis or alkalosis",
+      "Identify the source of compensation for blood pH problems of a respiratory origin",
+      "Identify the source of compensation for blood pH problems of a metabolic/renal origin"
+    ]
+  },
+  {
+    "num": "27.1",
+    "page": 1232,
+    "objectives": [
+      "Describe the structure and function of the organs of the testicular reproductive system",
+      "Describe the structure and function of the sperm cell",
+      "Explain the events during spermatogenesis that produce haploid sperm from diploid cells",
+      "Identify the importance of testosterone in reproductive function"
+    ]
+  },
+  {
+    "num": "27.2",
+    "page": 1242,
+    "objectives": [
+      "Describe the structure and function of the organs of the ovarian reproductive system",
+      "List the steps of oogenesis",
+      "Describe the hormonal changes that occur during the ovarian and menstrual cycles",
+      "Trace the path of an oocyte from ovary to fertilization"
+    ]
+  },
+  {
+    "num": "27.3",
+    "page": 1258,
+    "objectives": [
+      "Explain how bipotential tissues are directed to develop into male or female sex organs",
+      "Name the rudimentary duct systems in the embryo that are precursors to male or female internal sex organs",
+      "Describe the hormonal changes that bring about puberty, and the secondary sex characteristics"
+    ]
+  },
+  {
+    "num": "28.1",
+    "page": 1269,
+    "objectives": [
+      "Describe the obstacles that sperm must overcome to reach an oocyte",
+      "Explain capacitation and its importance in fertilization",
+      "Summarize the events that occur as a sperm fertilizes an oocyte"
+    ]
+  },
+  {
+    "num": "28.2",
+    "page": 1274,
+    "objectives": [
+      "Distinguish the stages of embryonic development that occur before implantation",
+      "Describe the process of implantation",
+      "List and describe four embryonic membranes",
+      "Explain gastrulation",
+      "Describe how the placenta is formed and identify its functions",
+      "Explain how an embryo transforms from a flat disc of cells into a three-dimensional shape resembling a human",
+      "Summarize the process of organogenesis"
+    ]
+  },
+  {
+    "num": "28.3",
+    "page": 1285,
+    "objectives": [
+      "Differentiate between the embryonic period and the fetal period",
+      "Briefly describe the process of sexual differentiation",
+      "Describe the fetal circulatory system and explain the role of the shunts",
+      "Trace the development of a fetus from the end of the embryonic period to birth"
+    ]
+  },
+  {
+    "num": "28.4",
+    "page": 1289,
+    "objectives": [
+      "Explain how estrogen, progesterone, and hCG are involved in maintaining pregnancy",
+      "List the contributors to weight gain during pregnancy",
+      "Describe the major changes to the maternal digestive, circulatory, and integumentary systems during pregnancy",
+      "Summarize the events leading to labor",
+      "Identify and describe each of the three stages of childbirth"
+    ]
+  },
+  {
+    "num": "28.5",
+    "page": 1296,
+    "objectives": [
+      "Discuss the importance of an infant’s first breath",
+      "Explain the closing of the cardiac shunts",
+      "Describe thermoregulation in the newborn",
+      "Summarize the importance of intestinal flora in the newborn"
+    ]
+  },
+  {
+    "num": "28.6",
+    "page": 1298,
+    "objectives": [
+      "Describe the structure of the lactating breast",
+      "Summarize the process of lactation",
+      "Explain how the composition of breast milk changes during the first days of lactation and in the course of a single feeding"
+    ]
+  },
+  {
+    "num": "28.7",
+    "page": 1302,
+    "objectives": [
+      "Differentiate between genotype and phenotype",
+      "Describe how alleles determine a person’s traits",
+      "Summarize Mendel’s experiments and relate them to human genetics",
+      "Explain the inheritance of autosomal dominant and recessive and sex-linked genetic disorders"
+    ]
+  }
+]

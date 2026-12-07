@@ -1,0 +1,6 @@
+export const labs=[
+ {name:'肩关节与腋神经',focus:'right glenoid labrum',match:/^(scapula|humerus|clavicle|glenoid labrum|axillary nerve|teres minor muscle|teres major muscle|subscapularis muscle|supraspinatus muscle|infraspinatus muscle|.*glenohumeral.*|.*part of deltoid muscle|long head of triceps brachii.*)$/,task:'把三角肌的三个部分逐个隐藏，从后方找到腋神经。再单看关节盂唇，观察它怎样围绕关节盂。'},
+ {name:'膝关节内部',focus:'right medial meniscus',match:/^(patella|tibia|fibula|femur|.*menisc.*|.*cruciate ligament|(?:.*part of )?tibial collateral ligament|fibular collateral ligament|patellar ligament|articular capsule of knee joint)$/,task:'先找内、外侧半月板，再辨认前、后交叉韧带。选中半月板，点“在此剖切”，试着用冠状面观察它与胫骨的位置关系。'},
+ {name:'腕骨与正中神经',focus:'right scaphoid bone',alternative:'right scaphoid',match:/^(radius|ulna|scaphoid bone|lunate bone|triquetrum bone|pisiform bone|trapezium bone|trapezoid bone|capitate bone|hamate bone|median nerve|ulnar nerve|flexor retinaculum of wrist|transverse carpal ligament)$/,task:'将腕骨逐块着色。沿正中神经观察它与腕掌侧的位置关系，再将视角转到手背侧核对。'},
+ {name:'髋关节与坐骨神经',focus:'right acetabular labrum',match:/^(hip bone|ilium|ischium|pubis|femur|acetabular labrum|.*femoral ligament|ligament of head of femur|transverse acetabular ligament|sciatic nerve|piriformis muscle|articular capsule of hip joint)$/,task:'找出髋臼唇和股骨头。旋转到后面，观察坐骨神经与髋关节的相对位置。'}
+];

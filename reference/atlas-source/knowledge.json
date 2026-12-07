@@ -1,0 +1,2025 @@
+{
+  "scope": "人体大体解剖基础自测，含少量与位置相关的功能、组织层次。知识条目可脱离模型阅读，关键词仅用于匹配已有结构。",
+  "topics": [
+    {
+      "id": "planes",
+      "system": "解剖基础",
+      "region": "全身",
+      "title": "三种切面怎样分身体",
+      "body": "矢状面划分左右，冠状面划分前后，横断面划分上下。只有经过身体正中线的矢状面才是正中矢状面。",
+      "question": "要在同一张切面上比较左右两肺的前后位置，应选哪类切面？",
+      "answer": "横断面。它在同一高度同时呈现左右与前后关系。",
+      "source": "https://training.seer.cancer.gov/anatomy/body/terminology.html",
+      "keywords": []
+    },
+    {
+      "id": "axes",
+      "system": "解剖基础",
+      "region": "全身",
+      "title": "从标本自身判断方位",
+      "body": "内侧和外侧以身体正中面为参照。描述四肢时，近侧更靠近肢体与躯干的连接处，远侧离连接处更远。转动模型后，解剖方位仍依人体本身判定。",
+      "question": "肘与腕，哪一个更靠近上肢根部？",
+      "answer": "肘位于腕的近侧。",
+      "source": "https://training.seer.cancer.gov/anatomy/body/terminology.html",
+      "keywords": []
+    },
+    {
+      "id": "skin-layers",
+      "system": "体被",
+      "region": "全身",
+      "title": "皮肤与皮下组织的界面",
+      "body": "从体表向内依次辨认表皮、真皮，再到富含脂肪的皮下组织。毛囊、汗腺和感觉神经末梢可在真皮内找到。",
+      "question": "沿毛干向深部追踪，毛囊周围常能见到哪一层？",
+      "answer": "真皮。较大的毛囊还可延伸到皮下组织。",
+      "source": "https://www.training.seer.cancer.gov/melanoma/anatomy/layers.html",
+      "keywords": [
+        "skin",
+        "dermis",
+        "epidermis"
+      ]
+    },
+    {
+      "id": "dermal-blood",
+      "system": "体被",
+      "region": "全身",
+      "title": "真皮如何支持表皮",
+      "body": "真皮浅部有毛细血管，深部较厚，富含胶原纤维并容纳皮肤附属器。表皮自身没有血管，其营养由深面的组织供给。",
+      "question": "表皮下方的毛细血管在哪一层？",
+      "answer": "真皮浅部的乳头层。",
+      "source": "https://www.training.seer.cancer.gov/melanoma/anatomy/layers.html",
+      "keywords": [
+        "skin",
+        "dermis",
+        "epidermis"
+      ]
+    },
+    {
+      "id": "cranial-bones",
+      "system": "骨骼",
+      "region": "头颈",
+      "title": "颅顶的前、侧与后",
+      "body": "从外面观察颅顶，额骨在前，两块顶骨构成顶壁的重要部分，枕骨位于后方。颞骨主要位于颅的两侧和底部。",
+      "question": "额骨后方、颅顶正中线两侧的成对骨是哪一对？",
+      "answer": "左右顶骨。",
+      "source": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/axial.html",
+      "keywords": [
+        "frontal bone",
+        "parietal bone",
+        "occipital bone",
+        "temporal bone"
+      ]
+    },
+    {
+      "id": "atlas-axis",
+      "system": "骨骼",
+      "region": "头颈",
+      "title": "寰椎与枢椎",
+      "body": "第一颈椎是环状的寰椎，承托颅底。其下的第二颈椎为枢椎。转头时，寰椎带着头颅相对枢椎旋转。",
+      "question": "“摇头”时，位于枢椎上方并随头颅转动的是哪一块骨？",
+      "answer": "寰椎，即第一颈椎。",
+      "source": "https://my.clevelandclinic.org/health/diseases/22278-cervical-spine",
+      "keywords": [
+        "atlas",
+        "axis",
+        "cervical vertebra"
+      ]
+    },
+    {
+      "id": "vertebral-regions",
+      "system": "骨骼",
+      "region": "背部",
+      "title": "脊柱的分区与计数",
+      "body": "由上而下辨认颈椎、胸椎、腰椎、骶骨和尾骨。成人典型颈椎有7块，胸椎12块，腰椎5块。骶椎通常融合成一块骶骨。",
+      "question": "最后一块胸椎与骶骨之间通常有几块腰椎？",
+      "answer": "5块，即L1至L5。",
+      "source": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/axial.html",
+      "keywords": [
+        "vertebra",
+        "sacrum",
+        "coccyx"
+      ]
+    },
+    {
+      "id": "ribs",
+      "system": "骨骼",
+      "region": "胸部",
+      "title": "肋骨的前端连向哪里",
+      "body": "从胸骨向两侧追踪，前7对肋借各自肋软骨与胸骨相连。第8至10对通常借上位肋软骨间接相连。第11、12对肋前端游离。",
+      "question": "找到最下方两对肋，其前端如何辨认？",
+      "answer": "第11、12对是浮肋，前端不连于胸骨或肋弓。",
+      "source": "https://my.clevelandclinic.org/health/body/rib-cage",
+      "keywords": [
+        "rib",
+        "sternum",
+        "costal cartilage"
+      ]
+    },
+    {
+      "id": "girdle",
+      "system": "骨骼",
+      "region": "上肢",
+      "title": "从锁骨找到肩峰",
+      "body": "锁骨的内侧端朝向胸骨，外侧端与肩胛骨的肩峰相接。沿肩胛骨背面突出的肩胛冈向外追踪，可到达肩峰。",
+      "question": "从肩胛冈向外摸到的骨性突起是什么？",
+      "answer": "肩峰，它与锁骨外侧端相接。",
+      "source": "https://www.umft.ro/wp-content/uploads/2024/12/Human-Anatomy.-Bones-Joints-and-Nerves-of-the-Upper-Limb_editura-2024.pdf",
+      "keywords": [
+        "clavicle",
+        "scapula",
+        "acromion"
+      ]
+    },
+    {
+      "id": "humerus",
+      "system": "骨骼",
+      "region": "上肢",
+      "title": "肱骨近端的三处标志",
+      "body": "肱骨头朝向肩胛骨的关节盂。大结节更偏外侧，小结节偏前方，两者之间的结节间沟可帮助定向。",
+      "question": "从前面看，夹在大结节和小结节之间的沟叫什么？",
+      "answer": "结节间沟。",
+      "source": "https://www.umft.ro/wp-content/uploads/2024/12/Human-Anatomy.-Bones-Joints-and-Nerves-of-the-Upper-Limb_editura-2024.pdf",
+      "keywords": [
+        "humerus",
+        "greater tubercle",
+        "lesser tubercle"
+      ]
+    },
+    {
+      "id": "radius-ulna",
+      "system": "骨骼",
+      "region": "上肢",
+      "title": "从肘端区分桡骨与尺骨",
+      "body": "解剖学姿势下，桡骨位于拇指侧，尺骨位于小指侧。靠肘端，桡骨头呈盘状，尺骨的鹰嘴形成肘后的骨性突起。",
+      "question": "摸到肘尖后沿它向远侧追踪，是哪一块前臂骨？",
+      "answer": "尺骨。肘尖的骨性标志是鹰嘴。",
+      "source": "https://www.umft.ro/wp-content/uploads/2024/12/Human-Anatomy.-Bones-Joints-and-Nerves-of-the-Upper-Limb_editura-2024.pdf",
+      "keywords": [
+        "ulna",
+        "radius",
+        "olecranon"
+      ]
+    },
+    {
+      "id": "hand",
+      "system": "骨骼",
+      "region": "上肢",
+      "title": "手骨分三组",
+      "body": "从近端到远端，手骨分为腕骨、掌骨和指骨。单手通常有8块腕骨、5块掌骨和14块指骨。",
+      "question": "与前臂最近的那一组手骨是什么？每侧通常几块？",
+      "answer": "腕骨，每侧通常8块。",
+      "source": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/appendicular.html",
+      "keywords": [
+        "carpal",
+        "metacarpal",
+        "phalanx",
+        "scaphoid",
+        "lunate"
+      ]
+    },
+    {
+      "id": "tibia-fibula",
+      "system": "骨骼",
+      "region": "下肢",
+      "title": "在小腿区分胫骨和腓骨",
+      "body": "胫骨粗大，位于小腿内侧并承担主要重量。腓骨较细，位于外侧。从膝向踝观察，两骨沿小腿并行。",
+      "question": "站立时，小腿两长骨中哪一块承担主要重量？",
+      "answer": "胫骨，位于腓骨内侧。",
+      "source": "https://my.clevelandclinic.org/health/body/23026-tibia",
+      "keywords": [
+        "tibia",
+        "fibula"
+      ]
+    },
+    {
+      "id": "synovial",
+      "system": "关节",
+      "region": "全身",
+      "title": "滑膜关节的基本构造",
+      "body": "相对的关节面通常覆有关节软骨。两骨之间有含少量滑液的关节腔。关节囊围成边界，其内面的滑膜参与产生滑液。",
+      "question": "贴在骨端、供关节面相对滑动的组织是什么？",
+      "answer": "关节软骨。滑膜位于关节囊内面，两者位置不同。",
+      "source": "https://training.seer.cancer.gov/anatomy/skeletal/articulations.html",
+      "keywords": [
+        "articular cartilage",
+        "synovial membrane",
+        "joint capsule"
+      ]
+    },
+    {
+      "id": "elbow",
+      "system": "关节",
+      "region": "上肢",
+      "title": "肘区的三组关节面",
+      "body": "在肘区依次辨认肱尺、肱桡和桡尺近侧关节。肱骨滑车对着尺骨滑车切迹，肱骨小头对着桡骨头。桡骨头还与尺骨桡切迹相接。",
+      "question": "盘状的桡骨头朝近侧与肱骨哪一处相接？",
+      "answer": "肱骨小头。",
+      "source": "https://www.umft.ro/wp-content/uploads/2024/12/Human-Anatomy.-Bones-Joints-and-Nerves-of-the-Upper-Limb_editura-2024.pdf",
+      "keywords": [
+        "humerus",
+        "ulna",
+        "radius",
+        "capitulum",
+        "trochlea"
+      ]
+    },
+    {
+      "id": "hip-joint",
+      "system": "关节",
+      "region": "下肢",
+      "title": "髋臼如何容纳股骨头",
+      "body": "股骨头与髋骨的髋臼构成球窝关节。沿髋臼边缘有纤维软骨性的髋臼唇，加深关节窝并帮助稳定股骨头。",
+      "question": "髋臼边缘环形的软骨结构叫什么？",
+      "answer": "髋臼唇。",
+      "source": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/hip-labral-tear",
+      "keywords": [
+        "hip bone",
+        "acetabulum",
+        "femur",
+        "acetabular labrum"
+      ]
+    },
+    {
+      "id": "knee",
+      "system": "关节",
+      "region": "下肢",
+      "title": "区分半月板与前交叉韧带",
+      "body": "在股骨与胫骨之间找两块半月板，它们帮助传递负荷。前交叉韧带连接胫骨和股骨，可限制胫骨相对股骨过度向前移动。",
+      "question": "若固定股骨，哪条交叉韧带主要限制胫骨向前移？",
+      "answer": "前交叉韧带。",
+      "source": "https://www.orthoinfo.org/bodypart/kneelower-leg/anterior-cruciate-ligament-acl-injuries/",
+      "keywords": [
+        "femur",
+        "tibia",
+        "meniscus",
+        "anterior cruciate ligament",
+        "patella"
+      ]
+    },
+    {
+      "id": "mastication",
+      "system": "肌肉",
+      "region": "头颈",
+      "title": "颞肌与咬肌的共同目标",
+      "body": "颞肌覆盖颞区，咬肌位于下颌支外侧。二者都附着于下颌骨，参与咀嚼时的闭口动作。",
+      "question": "下颌支外侧和颞区分别可以找到哪块咀嚼肌？",
+      "answer": "下颌支外侧为咬肌，颞区为颞肌。",
+      "source": "https://training.seer.cancer.gov/anatomy/muscular/groups/head_neck.html",
+      "keywords": [
+        "temporalis",
+        "masseter",
+        "mandible"
+      ]
+    },
+    {
+      "id": "rotator-cuff",
+      "system": "肌肉",
+      "region": "上肢",
+      "title": "肩袖的四块肌",
+      "body": "冈上肌、冈下肌、小圆肌和肩胛下肌的肌腱围绕肱骨头，共同帮助稳定肩关节。观察肩胛骨时，肩胛下肌位于朝向胸廓的一面。",
+      "question": "肩袖中，位于肩胛骨前面的肌是哪一块？",
+      "answer": "肩胛下肌。其余三块来自肩胛骨后面或外侧缘附近。",
+      "source": "https://my.clevelandclinic.org/health/diseases/rotator-cuff",
+      "keywords": [
+        "supraspinatus",
+        "infraspinatus",
+        "teres minor",
+        "subscapularis"
+      ]
+    },
+    {
+      "id": "diaphragm",
+      "system": "肌肉",
+      "region": "胸部",
+      "title": "膈把胸腹分开",
+      "body": "膈呈穹隆形，是胸腔的底和腹腔的顶。肋间肌位于相邻两肋之间。看冠状面时，可用膈定位胸腹交界。",
+      "question": "从腹侧向上追踪肝的膈面，哪块肌将肝与胸腔隔开？",
+      "answer": "膈。",
+      "source": "https://training.seer.cancer.gov/anatomy/muscular/groups/trunk.html",
+      "keywords": [
+        "diaphragm",
+        "intercostal"
+      ]
+    },
+    {
+      "id": "ankle-muscles",
+      "system": "肌肉",
+      "region": "下肢",
+      "title": "用足尖运动找到小腿肌群",
+      "body": "抬起足尖靠近小腿前面属于踝背屈，胫骨前肌参与这个动作。踮脚时发生跖屈，腓肠肌和比目鱼肌参与。",
+      "question": "从站立到踮脚，哪两块小腿后方的肌共同参与？",
+      "answer": "腓肠肌和比目鱼肌。",
+      "source": "https://training.seer.cancer.gov/anatomy/muscular/groups/lower.html",
+      "keywords": [
+        "gastrocnemius",
+        "soleus",
+        "tibialis anterior"
+      ]
+    },
+    {
+      "id": "knee-muscles",
+      "system": "肌肉",
+      "region": "下肢",
+      "title": "大腿前后肌群与膝运动",
+      "body": "大腿前方的股四头肌伸膝。大腿后方的腘绳肌参与屈膝。从侧面观察两组肌，可以用膝关节作为共同的定向标志。",
+      "question": "将屈曲的小腿向前伸直时，主要动用哪个肌群？",
+      "answer": "大腿前方的股四头肌。",
+      "source": "https://training.seer.cancer.gov/anatomy/muscular/groups/lower.html",
+      "keywords": [
+        "quadriceps",
+        "rectus femoris",
+        "vastus",
+        "biceps femoris",
+        "semitendinosus",
+        "semimembranosus"
+      ]
+    },
+    {
+      "id": "meninges",
+      "system": "神经",
+      "region": "头颈",
+      "title": "脑膜的顺序与脑脊液",
+      "body": "从颅骨向脑表面依次经过硬脑膜、蛛网膜和软脑膜。蛛网膜下隙位于后两者之间，内有脑脊液和血管。",
+      "question": "哪层膜紧贴脑表面？脑脊液位于它与哪层膜之间？",
+      "answer": "软脑膜贴着脑表面，蛛网膜下隙位于软脑膜和蛛网膜之间。",
+      "source": "https://training.seer.cancer.gov/anatomy/nervous/organization/cns.html",
+      "keywords": [
+        "dura mater",
+        "arachnoid",
+        "pia mater",
+        "meninges"
+      ]
+    },
+    {
+      "id": "brainstem",
+      "system": "神经",
+      "region": "头颈",
+      "title": "从间脑向下追踪脑干",
+      "body": "脑干由上而下分为中脑、脑桥和延髓。小脑位于脑干后方，延髓向下在枕骨大孔附近续于脊髓。",
+      "question": "沿脑干从脑桥向下走，抵达脊髓前经过哪一段？",
+      "answer": "延髓。",
+      "source": "https://training.seer.cancer.gov/anatomy/nervous/organization/cns.html",
+      "keywords": [
+        "midbrain",
+        "pons",
+        "medulla oblongata",
+        "cerebellum",
+        "brainstem"
+      ]
+    },
+    {
+      "id": "insula",
+      "system": "神经",
+      "region": "头颈",
+      "title": "大脑外侧面为什么看不到岛叶",
+      "body": "额叶、顶叶、颞叶和枕叶在大脑表面可辨。岛叶位于外侧沟深部，从外侧直接看时受到沟缘皮质遮盖。",
+      "question": "寻找岛叶应进入哪条沟？",
+      "answer": "大脑外侧沟。",
+      "source": "https://training.seer.cancer.gov/anatomy/nervous/organization/cns.html",
+      "keywords": [
+        "insula",
+        "frontal lobe",
+        "parietal lobe",
+        "temporal lobe",
+        "occipital lobe"
+      ]
+    },
+    {
+      "id": "spinal-roots",
+      "system": "神经",
+      "region": "背部",
+      "title": "脊神经的前根和后根",
+      "body": "后根传入感觉信息，其上的脊神经节含感觉神经元胞体。前根传出运动信息。前、后根合成含两类纤维的脊神经。",
+      "question": "后根上的膨大是什么？其中主要是哪类神经元的胞体？",
+      "answer": "脊神经节，内有初级感觉神经元的胞体。",
+      "source": "https://training.seer.cancer.gov/anatomy/nervous/organization/pns.html",
+      "keywords": [
+        "dorsal root",
+        "ventral root",
+        "spinal ganglion",
+        "spinal nerve"
+      ]
+    },
+    {
+      "id": "cervical-count",
+      "system": "神经",
+      "region": "头颈",
+      "title": "颈椎数与颈神经数",
+      "body": "通常有7块颈椎，却有8对颈神经。全部脊神经分为颈8、胸12、腰5、骶5、尾1，共31对。",
+      "question": "胸神经和颈神经各有多少对？",
+      "answer": "胸神经12对，颈神经8对。",
+      "source": "https://training.seer.cancer.gov/anatomy/nervous/organization/pns.html",
+      "keywords": [
+        "cervical nerve",
+        "spinal nerve"
+      ]
+    },
+    {
+      "id": "axillary-nerve",
+      "system": "神经",
+      "region": "上肢",
+      "title": "腋神经与肱骨外科颈",
+      "body": "腋神经向后绕过肱骨外科颈，支配三角肌和小圆肌。观察肩后面时，可以沿肱骨头下方追踪神经与骨面的邻近关系。",
+      "question": "肱骨外科颈附近，哪条神经同时支配三角肌和小圆肌？",
+      "answer": "腋神经。",
+      "source": "https://www.umft.ro/wp-content/uploads/2024/12/Human-Anatomy.-Bones-Joints-and-Nerves-of-the-Upper-Limb_editura-2024.pdf",
+      "keywords": [
+        "axillary nerve",
+        "humerus",
+        "deltoid",
+        "teres minor"
+      ]
+    },
+    {
+      "id": "radial-nerve",
+      "system": "神经",
+      "region": "上肢",
+      "title": "桡神经在肱骨后方的路段",
+      "body": "桡神经从臂后区沿肱骨桡神经沟斜行，这一段与肱深动脉伴行。转到肱骨后面有助于区分它与近端的腋神经。",
+      "question": "沿肱骨干后面的桡神经沟，可同时追踪哪一神经和动脉？",
+      "answer": "桡神经与肱深动脉。",
+      "source": "https://www.umft.ro/wp-content/uploads/2024/12/Human-Anatomy.-Bones-Joints-and-Nerves-of-the-Upper-Limb_editura-2024.pdf",
+      "keywords": [
+        "radial nerve",
+        "humerus",
+        "deep artery of arm",
+        "profunda brachii"
+      ]
+    },
+    {
+      "id": "ulnar-nerve",
+      "system": "神经",
+      "region": "上肢",
+      "title": "尺神经绕过肘的哪一侧",
+      "body": "尺神经在臂内侧向下，经过肱骨内上髁后方再进入前臂。肱骨内上髁是寻找该段神经的骨性标志。",
+      "question": "尺神经在肘部经过内上髁的前方还是后方？",
+      "answer": "后方。",
+      "source": "https://www.umft.ro/wp-content/uploads/2024/12/Human-Anatomy.-Bones-Joints-and-Nerves-of-the-Upper-Limb_editura-2024.pdf",
+      "keywords": [
+        "ulnar nerve",
+        "medial epicondyle",
+        "humerus"
+      ]
+    },
+    {
+      "id": "median-nerve",
+      "system": "神经",
+      "region": "上肢",
+      "title": "正中神经进入手掌",
+      "body": "正中神经从前臂进入手掌时位于屈肌支持带深面。尺神经进入手部时从该支持带浅面通过。",
+      "question": "在腕部，正中神经和尺神经哪一条从屈肌支持带深面经过？",
+      "answer": "正中神经。",
+      "source": "https://www.umft.ro/wp-content/uploads/2024/12/Human-Anatomy.-Bones-Joints-and-Nerves-of-the-Upper-Limb_editura-2024.pdf",
+      "keywords": [
+        "median nerve",
+        "ulnar nerve",
+        "flexor retinaculum"
+      ]
+    },
+    {
+      "id": "sciatic-branch",
+      "system": "神经",
+      "region": "下肢",
+      "title": "从坐骨神经追踪足背屈",
+      "body": "腓总神经来自坐骨神经。其分支支配使踝背屈的肌，也传导小腿部分区域及足背的感觉。",
+      "question": "腓总神经功能受损时，哪种动作的无力会使足尖容易拖地？",
+      "answer": "踝背屈，也就是向小腿前面抬起足尖。",
+      "source": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/peroneal-nerve-injury",
+      "keywords": [
+        "common fibular nerve",
+        "common peroneal nerve",
+        "sciatic nerve"
+      ]
+    },
+    {
+      "id": "heart-valves",
+      "system": "心血管",
+      "region": "胸部",
+      "title": "心脏的两个入口瓣",
+      "body": "从心房向同侧心室追踪，右侧经过三尖瓣，左侧经过二尖瓣。心室收缩时房室瓣关闭，限制血液反流入心房。",
+      "question": "从左心房进入左心室要通过哪一瓣？",
+      "answer": "二尖瓣，又称左房室瓣。",
+      "source": "https://training.seer.cancer.gov/anatomy/cardiovascular/heart/structure.html",
+      "keywords": [
+        "tricuspid valve",
+        "mitral valve",
+        "left atrium",
+        "right atrium",
+        "left ventricle",
+        "right ventricle"
+      ]
+    },
+    {
+      "id": "circuits",
+      "system": "心血管",
+      "region": "胸部",
+      "title": "肺循环从右心出发",
+      "body": "右心室把血液泵入肺动脉干，血液经过肺内毛细血管，再经肺静脉回到左心房。体循环由左心室经主动脉开始，最终回到右心房。",
+      "question": "在肺内完成气体交换的血液首先回到哪个心腔？",
+      "answer": "左心房，经肺静脉返回。",
+      "source": "https://training.seer.cancer.gov/anatomy/cardiovascular/blood/pathways.html",
+      "keywords": [
+        "pulmonary trunk",
+        "pulmonary artery",
+        "pulmonary vein",
+        "aorta",
+        "left atrium",
+        "right ventricle"
+      ]
+    },
+    {
+      "id": "arch",
+      "system": "心血管",
+      "region": "胸部",
+      "title": "沿主动脉弓数分支",
+      "body": "典型主动脉弓从近端到远端依次发出头臂干、左颈总动脉和左锁骨下动脉。识别特定标本时还需留意分支变异。",
+      "question": "典型主动脉弓的第二支是哪条血管？",
+      "answer": "左颈总动脉。",
+      "source": "https://training.seer.cancer.gov/anatomy/cardiovascular/blood/pathways.html",
+      "keywords": [
+        "aortic arch",
+        "brachiocephalic trunk",
+        "common carotid artery",
+        "subclavian artery"
+      ]
+    },
+    {
+      "id": "liver-supply",
+      "system": "心血管",
+      "region": "腹部",
+      "title": "肝的两路血液输入",
+      "body": "肝通过肝动脉系统和肝门静脉接受血液。消化道吸收的多种水溶性营养物质随门静脉血先到达肝。",
+      "question": "从小肠吸收进入血液的葡萄糖，先经哪条大静脉到肝？",
+      "answer": "肝门静脉。",
+      "source": "https://training.seer.cancer.gov/anatomy/digestive/regions/accessory.html",
+      "keywords": [
+        "hepatic portal vein",
+        "portal vein",
+        "hepatic artery",
+        "liver"
+      ]
+    },
+    {
+      "id": "lymph-duct",
+      "system": "淋巴",
+      "region": "全身",
+      "title": "淋巴回流为何左右不对称",
+      "body": "典型分布中，右侧头颈、右上肢和右半胸的淋巴经右淋巴导管系统回流。两下肢、腹部及左上半身的淋巴主要汇入胸导管。",
+      "question": "从右足向上追踪淋巴，它通常最终汇入哪条导管？",
+      "answer": "胸导管。右下肢也属于胸导管的主要引流范围。",
+      "source": "https://training.seer.cancer.gov/anatomy/lymphatic/components/",
+      "keywords": [
+        "thoracic duct",
+        "right lymphatic duct"
+      ]
+    },
+    {
+      "id": "lymph-node",
+      "system": "淋巴",
+      "region": "全身",
+      "title": "从淋巴结的外周找到门",
+      "body": "输入淋巴管从淋巴结周边进入，淋巴经结内淋巴窦后，由结门处的输出管离开。颈部、腋窝、腹股沟是常见淋巴结群分布区。",
+      "question": "经过淋巴结过滤的淋巴从哪一处离开？",
+      "answer": "由结门处的输出淋巴管离开。",
+      "source": "https://training.seer.cancer.gov/anatomy/lymphatic/components/nodes.html",
+      "keywords": [
+        "lymph node",
+        "lymphatic node"
+      ]
+    },
+    {
+      "id": "spleen",
+      "system": "淋巴",
+      "region": "腹部",
+      "title": "在左上腹寻找脾",
+      "body": "脾位于左上腹、膈下并邻近胃。它监视流经脾的血液，参与免疫应答，也清除衰老红细胞。",
+      "question": "脾和淋巴结分别过滤什么？",
+      "answer": "脾过滤血液，淋巴结过滤淋巴。",
+      "source": "https://training.seer.cancer.gov/anatomy/lymphatic/components/spleen.html",
+      "keywords": [
+        "spleen"
+      ]
+    },
+    {
+      "id": "thymus",
+      "system": "淋巴",
+      "region": "胸部",
+      "title": "胸腺与胸骨的关系",
+      "body": "胸腺位于胸骨后方、心脏上方区域，是T淋巴细胞成熟的场所。成年后胸腺的淋巴组织逐渐减少，大小和外观随年龄改变。",
+      "question": "在胸骨后、心脏上方寻找与T细胞成熟相关的器官，应找什么？",
+      "answer": "胸腺。",
+      "source": "https://training.seer.cancer.gov/anatomy/lymphatic/components/thymus.html",
+      "keywords": [
+        "thymus",
+        "sternum"
+      ]
+    },
+    {
+      "id": "pharynx",
+      "system": "呼吸",
+      "region": "头颈",
+      "title": "咽部的三段",
+      "body": "鼻腔后方为鼻咽，口腔后方为口咽，喉后方为喉咽。由前向后看，口咽与喉咽既是空气通路，也是食物通路。",
+      "question": "三段咽中，正常情况下只作为空气通道的是哪段？",
+      "answer": "鼻咽。",
+      "source": "https://training.seer.cancer.gov/anatomy/respiratory/passages/pharynx.html",
+      "keywords": [
+        "nasopharynx",
+        "oropharynx",
+        "laryngopharynx",
+        "pharynx"
+      ]
+    },
+    {
+      "id": "trachea",
+      "system": "呼吸",
+      "region": "胸部",
+      "title": "区分气管和食管",
+      "body": "气管位于食管前方，管壁有C形软骨支持，软骨环后方开放，邻近食管。向远端追踪气管可见其分为左、右主支气管。",
+      "question": "横断面上看到前方有C形软骨的管道，它后面通常邻近什么？",
+      "answer": "食管。",
+      "source": "https://training.seer.cancer.gov/anatomy/respiratory/passages/larynx.html",
+      "keywords": [
+        "trachea",
+        "tracheal cartilage",
+        "esophagus"
+      ]
+    },
+    {
+      "id": "lung-lobes",
+      "system": "呼吸",
+      "region": "胸部",
+      "title": "从肺叶识别左右",
+      "body": "典型右肺分上、中、下三叶，左肺分上、下两叶。两肺之间是纵隔，支气管、血管等经各自肺门进出。",
+      "question": "哪一侧有中叶？两肺之间的区域叫什么？",
+      "answer": "右肺有中叶，两肺之间是纵隔。",
+      "source": "https://training.seer.cancer.gov/anatomy/respiratory/passages/bronchi.html",
+      "keywords": [
+        "lung",
+        "bronchus",
+        "hilum of lung"
+      ]
+    },
+    {
+      "id": "pleura",
+      "system": "呼吸",
+      "region": "胸部",
+      "title": "胸膜腔在肺的哪一边",
+      "body": "脏胸膜贴覆肺表面，壁胸膜衬于胸壁等处。两层胸膜在肺根处相互移行，正常胸膜腔内有少量起润滑作用的浆液。",
+      "question": "从肋部胸壁向肺前进，先经过壁胸膜还是脏胸膜？",
+      "answer": "先壁胸膜，再经过胸膜腔，随后是紧贴肺的脏胸膜。",
+      "source": "https://training.seer.cancer.gov/anatomy/respiratory/passages/bronchi.html",
+      "keywords": [
+        "visceral pleura",
+        "parietal pleura",
+        "lung"
+      ]
+    },
+    {
+      "id": "salivary",
+      "system": "消化",
+      "region": "头颈",
+      "title": "辨认三对大唾液腺",
+      "body": "三对大唾液腺为腮腺、下颌下腺和舌下腺。它们通过各自导管将分泌物送入口腔，参与食团形成和消化。",
+      "question": "耳前附近、下颌骨下方和舌下各对应哪一对大唾液腺？",
+      "answer": "依次是腮腺、下颌下腺和舌下腺。",
+      "source": "https://training.seer.cancer.gov/anatomy/digestive/regions/accessory.html",
+      "keywords": [
+        "parotid gland",
+        "submandibular gland",
+        "sublingual gland"
+      ]
+    },
+    {
+      "id": "stomach",
+      "system": "消化",
+      "region": "腹部",
+      "title": "沿胃辨认两个开口",
+      "body": "食管经贲门进入胃。胃底在贲门附近向上隆起。胃体向远侧移行为幽门部，内容物经幽门进入十二指肠。",
+      "question": "判断胃的出口时，应找贲门还是幽门？",
+      "answer": "幽门，另一端通向十二指肠。",
+      "source": "https://training.seer.cancer.gov/anatomy/digestive/regions/stomach.html",
+      "keywords": [
+        "stomach",
+        "pylorus",
+        "cardia",
+        "duodenum"
+      ]
+    },
+    {
+      "id": "small-bowel",
+      "system": "消化",
+      "region": "腹部",
+      "title": "沿小肠追踪到大肠起点",
+      "body": "沿食物前进方向，小肠依次为十二指肠、空肠、回肠。回肠末端在回盲部通入盲肠，随后内容物进入结肠。",
+      "question": "沿回肠末端向远侧追踪，直接进入大肠的哪一部？",
+      "answer": "盲肠。",
+      "source": "https://training.seer.cancer.gov/anatomy/digestive/regions/intestine.html",
+      "keywords": [
+        "duodenum",
+        "jejunum",
+        "ileum",
+        "cecum",
+        "caecum"
+      ]
+    },
+    {
+      "id": "gallbladder",
+      "system": "消化",
+      "region": "腹部",
+      "title": "肝与胆囊各做什么",
+      "body": "肝位于膈下，以右上腹为主。肝细胞产生胆汁。胆囊贴近肝的脏面，具有储存、浓缩胆汁的作用。",
+      "question": "胆囊内的胆汁主要来自哪里？",
+      "answer": "来自肝细胞。胆囊储存并浓缩胆汁。",
+      "source": "https://training.seer.cancer.gov/anatomy/digestive/regions/accessory.html",
+      "keywords": [
+        "gallbladder",
+        "gall bladder",
+        "liver"
+      ]
+    },
+    {
+      "id": "kidney",
+      "system": "泌尿",
+      "region": "腹部",
+      "title": "两肾的前后与高低",
+      "body": "肾贴近后腹壁，位于腹膜后。右肾通常比左肾略低。肾内侧缘凹入形成肾门，血管和集合系统由此与外部相连。",
+      "question": "从前方看肾容易被腹内脏器遮住，主要由其哪个位置关系解释？",
+      "answer": "肾在后腹壁的腹膜后位置。",
+      "source": "https://training.seer.cancer.gov/anatomy/urinary/components/kidney.html",
+      "keywords": [
+        "kidney",
+        "renal hilum"
+      ]
+    },
+    {
+      "id": "ureter",
+      "system": "泌尿",
+      "region": "腹部",
+      "title": "从肾盂追到膀胱",
+      "body": "尿液由肾盂进入左右输尿管，再沿后腹壁下行至盆腔，进入膀胱。输尿管壁平滑肌的蠕动推动尿液。",
+      "question": "连接肾盂与膀胱的管道是什么？",
+      "answer": "输尿管，每侧一条。",
+      "source": "https://training.seer.cancer.gov/anatomy/urinary/components/ureters.html",
+      "keywords": [
+        "ureter",
+        "renal pelvis"
+      ]
+    },
+    {
+      "id": "bladder",
+      "system": "泌尿",
+      "region": "盆部与会阴",
+      "title": "膀胱三角的三个角",
+      "body": "在膀胱内面，左右两个输尿管口与尿道内口围成膀胱三角。两个输尿管口是尿液入口，尿道内口通向出口。",
+      "question": "构成膀胱三角的单个、位于下方的开口叫什么？",
+      "answer": "尿道内口，其余两个角为输尿管口。",
+      "source": "https://training.seer.cancer.gov/anatomy/urinary/components/bladder.html",
+      "keywords": [
+        "urinary bladder",
+        "urethra",
+        "ureter"
+      ]
+    },
+    {
+      "id": "male-ducts",
+      "system": "生殖",
+      "region": "盆部与会阴",
+      "title": "从附睾追踪输精通路",
+      "body": "附睾沿睾丸后缘延伸，其尾部续为输精管。输精管末段与精囊的排泄管汇合成射精管，后者穿过前列腺开入尿道。",
+      "question": "输精管与精囊排泄管汇合后，下一段叫什么？",
+      "answer": "射精管，开口于前列腺部尿道。",
+      "source": "https://training.seer.cancer.gov/anatomy/reproductive/male/duct.html",
+      "keywords": [
+        "epididymis",
+        "ductus deferens",
+        "vas deferens",
+        "ejaculatory duct"
+      ]
+    },
+    {
+      "id": "prostate",
+      "system": "生殖",
+      "region": "盆部与会阴",
+      "title": "前列腺和精囊的邻居",
+      "body": "男性盆腔中，前列腺位于膀胱下方并包绕尿道起始段。成对的精囊位于膀胱后方。观察侧面时可用膀胱定位二者。",
+      "question": "位于膀胱下方并包绕尿道的腺体是哪一个？",
+      "answer": "前列腺。",
+      "source": "https://training.seer.cancer.gov/anatomy/reproductive/male/glands.html",
+      "keywords": [
+        "prostate",
+        "seminal vesicle",
+        "urinary bladder"
+      ]
+    },
+    {
+      "id": "uterine-tube",
+      "system": "生殖",
+      "region": "盆部与会阴",
+      "title": "输卵管伞与卵巢之间",
+      "body": "输卵管外侧端呈漏斗形，边缘伸出输卵管伞，靠近卵巢。排卵时卵母细胞先进入腹膜腔，再被输卵管漏斗部接纳。",
+      "question": "卵巢与输卵管之间是否存在一条完全封闭的输送管？",
+      "answer": "没有。漏斗经腹腔口与腹膜腔相通，输卵管伞靠近卵巢。",
+      "source": "https://training.seer.cancer.gov/anatomy/reproductive/female/tract.html",
+      "keywords": [
+        "uterine tube",
+        "fallopian tube",
+        "ovary",
+        "fimbria"
+      ]
+    },
+    {
+      "id": "female-pelvis",
+      "system": "生殖",
+      "region": "盆部与会阴",
+      "title": "从正中矢状面辨认女性盆腔",
+      "body": "阴道位于膀胱后方、直肠前方，上端围绕突入阴道的子宫颈。沿阴道管腔向头侧追踪，可定位子宫颈。",
+      "question": "女性盆腔正中矢状面上，阴道前后各邻近什么器官？",
+      "answer": "前方邻近膀胱（下部邻近尿道），后方邻近直肠。",
+      "source": "https://training.seer.cancer.gov/anatomy/reproductive/female/tract.html",
+      "keywords": [
+        "vagina",
+        "uterus",
+        "cervix",
+        "rectum",
+        "urinary bladder"
+      ]
+    },
+    {
+      "id": "mammary",
+      "system": "生殖",
+      "region": "胸部",
+      "title": "乳腺与胸大肌的前后关系",
+      "body": "乳腺主要位于胸大肌前方。乳腺腺体分为多个腺叶，导管将分泌物输向乳头。",
+      "question": "从胸壁向前追踪乳腺导管，它们朝向哪里？",
+      "answer": "朝向乳头，在乳头表面开口。",
+      "source": "https://training.seer.cancer.gov/anatomy/reproductive/female/glands.html",
+      "keywords": [
+        "mammary gland",
+        "breast",
+        "nipple"
+      ]
+    },
+    {
+      "id": "pituitary",
+      "system": "内分泌",
+      "region": "头颈",
+      "title": "沿垂体柄找到垂体",
+      "body": "垂体位于颅底蝶骨的垂体窝，经垂体柄与上方的下丘脑相连。观察矢状面时，先定位蝶鞍，再向上辨认两者关系。",
+      "question": "垂体所在的骨性窝属于哪块颅骨？",
+      "answer": "蝶骨，垂体窝位于蝶鞍内。",
+      "source": "https://training.seer.cancer.gov/anatomy/endocrine/glands/pituitary.html",
+      "keywords": [
+        "pituitary",
+        "hypophysis",
+        "sphenoid"
+      ]
+    },
+    {
+      "id": "thyroid",
+      "system": "内分泌",
+      "region": "头颈",
+      "title": "气管旁的甲状腺与后方的小腺体",
+      "body": "甲状腺左右叶位于气管上部两侧，通常由前方的峡相连。甲状旁腺多位于甲状腺叶后面，常为四枚，数目和位置可有变异。",
+      "question": "从颈前观察，找甲状旁腺应进一步转向甲状腺哪一面？",
+      "answer": "甲状腺叶后面。",
+      "source": "https://training.seer.cancer.gov/anatomy/endocrine/glands/thyroid.html",
+      "keywords": [
+        "thyroid gland",
+        "parathyroid gland",
+        "trachea"
+      ]
+    },
+    {
+      "id": "adrenal",
+      "system": "内分泌",
+      "region": "腹部",
+      "title": "肾上腺的内外层",
+      "body": "左右肾上腺分别邻近同侧肾的上端。剖开后，外层为皮质，中央为髓质。两部产生的激素种类不同。",
+      "question": "肾上腺中央分泌儿茶酚胺的部分叫什么？",
+      "answer": "肾上腺髓质。",
+      "source": "https://training.seer.cancer.gov/anatomy/endocrine/glands/adrenal.html",
+      "keywords": [
+        "adrenal gland",
+        "suprarenal gland"
+      ]
+    },
+    {
+      "id": "islets",
+      "system": "内分泌",
+      "region": "腹部",
+      "title": "同一胰腺的两种分泌途径",
+      "body": "胰岛散在于胰腺组织中，其激素入血。胰腺外分泌部经导管输送消化液。胰岛属于显微结构，全身大体模型只能帮助定位胰腺。",
+      "question": "胰岛分泌的胰岛素进入胰管还是血液？",
+      "answer": "进入血液。",
+      "source": "https://training.seer.cancer.gov/anatomy/endocrine/glands/pancreas.html",
+      "keywords": [
+        "pancreas",
+        "pancreatic islet"
+      ]
+    },
+    {
+      "id": "eye",
+      "system": "感觉器",
+      "region": "头颈",
+      "title": "把光路和神经通路接起来",
+      "body": "光从角膜进入，穿过瞳孔、晶状体等透明结构，到达视网膜。视网膜把光刺激转为神经信号，信息经视神经传向脑。",
+      "question": "光到达眼底后，由哪一层组织接收光刺激？信号经哪条神经离眼？",
+      "answer": "视网膜接收光刺激，视神经传出视觉信息。",
+      "source": "https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work",
+      "keywords": [
+        "cornea",
+        "lens",
+        "retina",
+        "optic nerve",
+        "eyeball"
+      ]
+    },
+    {
+      "id": "ear",
+      "system": "感觉器",
+      "region": "头颈",
+      "title": "鼓膜到内耳的听骨链",
+      "body": "声波沿外耳道到达鼓膜，振动依次经锤骨、砧骨和镫骨传向内耳，随后在耳蜗内引起液体运动和感觉细胞反应。",
+      "question": "紧接锤骨、再把振动传给镫骨的听小骨是什么？",
+      "answer": "砧骨。",
+      "source": "https://www.nidcd.nih.gov/health/how-do-we-hear",
+      "keywords": [
+        "malleus",
+        "incus",
+        "stapes",
+        "cochlea",
+        "tympanic membrane"
+      ]
+    },
+    {
+      "id": "vestibule",
+      "system": "感觉器",
+      "region": "头颈",
+      "title": "转头与乘电梯刺激哪些感受器",
+      "body": "半规管系统对头部旋转引起的角加速度敏感。椭圆囊和球囊的耳石器感受直线加速度及重力方向，有助于判断头的位置。",
+      "question": "从静止开始垂直乘电梯，主要刺激哪一类前庭感受器？",
+      "answer": "耳石器，包含椭圆囊和球囊的感觉斑。",
+      "source": "https://www.nidcd.nih.gov/health/balance-disorders",
+      "keywords": [
+        "semicircular canal",
+        "utricle",
+        "saccule",
+        "vestibule"
+      ]
+    },
+    {
+      "id": "cribriform",
+      "system": "骨骼",
+      "region": "头颈",
+      "title": "筛板的小孔连接鼻腔与颅腔",
+      "body": "筛骨筛板参与构成鼻腔顶。嗅神经纤维束由鼻腔穿筛孔至颅前窝内的嗅球。",
+      "question": "在颅前窝寻找来自鼻腔的嗅神经纤维，应看哪块骨板？",
+      "answer": "筛骨的筛板。",
+      "source": "https://semmelweis.hu/anatomia/files/2014/04/Connections-of-the-Skull.pdf",
+      "keywords": [
+        "ethmoid",
+        "cribriform plate",
+        "olfactory nerve",
+        "olfactory bulb"
+      ]
+    },
+    {
+      "id": "optic-canal",
+      "system": "骨骼",
+      "region": "头颈",
+      "title": "视神经管与眶上裂",
+      "body": "视神经与眼动脉经视神经管进出眶尖。动眼神经、滑车神经、眼神经和展神经则经过邻近的眶上裂。",
+      "question": "眼动脉进入眶内时与哪条脑神经同行？",
+      "answer": "视神经，两者经视神经管。",
+      "source": "https://semmelweis.hu/anatomia/files/2014/04/Connections-of-the-Skull.pdf",
+      "keywords": [
+        "sphenoid",
+        "optic canal",
+        "optic nerve",
+        "ophthalmic artery"
+      ]
+    },
+    {
+      "id": "trigeminal-exits",
+      "system": "神经",
+      "region": "头颈",
+      "title": "三叉神经三支各走哪一孔裂",
+      "body": "眼神经走眶上裂，上颌神经走圆孔到翼腭窝，下颌神经走卵圆孔到颞下窝。沿蝶骨大翼附近追踪时，注意区分圆孔与卵圆孔。",
+      "question": "从颅中窝进入翼腭窝的三叉神经分支叫什么？",
+      "answer": "上颌神经，经过圆孔。",
+      "source": "https://semmelweis.hu/anatomia/files/2014/04/Connections-of-the-Skull.pdf",
+      "keywords": [
+        "trigeminal nerve",
+        "ophthalmic nerve",
+        "maxillary nerve",
+        "mandibular nerve",
+        "sphenoid"
+      ]
+    },
+    {
+      "id": "spinosum",
+      "system": "骨骼",
+      "region": "头颈",
+      "title": "辨认棘孔与卵圆孔",
+      "body": "颅底蝶骨大翼上的棘孔位于卵圆孔的后外侧，脑膜中动脉通常经棘孔进入颅腔。",
+      "question": "若要沿脑膜中动脉寻找其入颅点，应定位哪个孔？",
+      "answer": "棘孔。",
+      "source": "https://semmelweis.hu/anatomia/files/2014/04/Connections-of-the-Skull.pdf",
+      "keywords": [
+        "sphenoid",
+        "middle meningeal artery",
+        "foramen spinosum"
+      ]
+    },
+    {
+      "id": "jugular-foramen",
+      "system": "神经",
+      "region": "头颈",
+      "title": "颈静脉孔的三条脑神经",
+      "body": "从颅后窝追踪舌咽、迷走和副神经，三者均经颈静脉孔出颅。舌下神经则单独经过附近的舌下神经管。",
+      "question": "在颈静脉孔依次可辨认哪三条脑神经？",
+      "answer": "第IX、X、XI对，即舌咽神经、迷走神经和副神经。",
+      "source": "https://semmelweis.hu/anatomia/files/2014/04/Connections-of-the-Skull.pdf",
+      "keywords": [
+        "glossopharyngeal nerve",
+        "vagus nerve",
+        "accessory nerve",
+        "hypoglossal nerve"
+      ]
+    },
+    {
+      "id": "ear-canal",
+      "system": "神经",
+      "region": "头颈",
+      "title": "沿内耳门区分面神经出颅路径",
+      "body": "面神经与前庭蜗神经共同进入内耳门。面神经后续行于面神经管，主干最后经茎乳孔出颅。",
+      "question": "面神经主干到达腮腺前从哪一孔出颅？",
+      "answer": "茎乳孔。",
+      "source": "https://semmelweis.hu/anatomia/files/2014/04/Connections-of-the-Skull.pdf",
+      "keywords": [
+        "facial nerve",
+        "vestibulocochlear nerve",
+        "temporal bone"
+      ]
+    },
+    {
+      "id": "wrist-rows",
+      "system": "骨骼",
+      "region": "上肢",
+      "title": "两排腕骨从桡侧数",
+      "body": "近侧列从桡侧向尺侧是手舟骨、月骨、三角骨、豌豆骨，豌豆骨位于三角骨掌侧。远侧列依次是大多角骨、小多角骨、头状骨、钩骨。",
+      "question": "在腕掌侧尺侧辨认出豌豆骨，其深面邻接哪块骨？",
+      "answer": "三角骨。",
+      "source": "https://anatomy.ttuhscep.edu/schemes/forearm_tables.html",
+      "keywords": [
+        "scaphoid",
+        "lunate",
+        "triquetrum",
+        "pisiform",
+        "trapezium",
+        "trapezoid",
+        "capitate",
+        "hamate"
+      ]
+    },
+    {
+      "id": "thumb-joint",
+      "system": "关节",
+      "region": "上肢",
+      "title": "拇指对掌从哪一关节开始",
+      "body": "第一掌骨底与大多角骨构成鞍状关节。对掌时拇指掌骨在这里完成复合运动，使拇指指腹能够转向其余各指。",
+      "question": "第一掌骨近端接的是大多角骨还是小多角骨？",
+      "answer": "大多角骨。",
+      "source": "https://anatomy.ttuhscep.edu/schemes/forearm_tables.html",
+      "keywords": [
+        "trapezium",
+        "first metacarpal",
+        "metacarpal bone i"
+      ]
+    },
+    {
+      "id": "shoulder-joint",
+      "system": "关节",
+      "region": "上肢",
+      "title": "肩关节为何需要盂唇",
+      "body": "肩胛骨关节盂浅，肱骨头较大。附着于盂缘的一圈纤维软骨称关节盂唇，可加深关节窝。",
+      "question": "肱骨头对面的骨性关节面和其边缘软骨各叫什么？",
+      "answer": "骨性面为关节盂，边缘的纤维软骨为关节盂唇。",
+      "source": "https://anatomy.ttuhscep.edu/musculoskeletal_system/joints_tables.html",
+      "keywords": [
+        "humerus",
+        "scapula",
+        "glenoid labrum",
+        "glenoid cavity"
+      ]
+    },
+    {
+      "id": "biceps-long",
+      "system": "肌肉",
+      "region": "上肢",
+      "title": "肱二头肌长头腱怎样绕过肩前方",
+      "body": "从肩胛骨盂上结节附近向下，肱二头肌长头腱经过肩关节囊内并转入肱骨结节间沟。短头由喙突起始。",
+      "question": "肩前方结节间沟中走行的是肱二头肌哪个头的肌腱？",
+      "answer": "长头腱。",
+      "source": "https://anatomy.ttuhscep.edu/musculoskeletal_system/axilla_tables.html",
+      "keywords": [
+        "biceps brachii",
+        "humerus",
+        "coracoid process"
+      ]
+    },
+    {
+      "id": "quadrangular",
+      "system": "神经",
+      "region": "上肢",
+      "title": "从肩后面找四边孔",
+      "body": "四边孔的上、下、内、外界分别由小圆肌、大圆肌、肱三头肌长头和肱骨外科颈构成。腋神经和旋肱后血管穿孔。",
+      "question": "四边孔内哪条动脉与腋神经同行？",
+      "answer": "旋肱后动脉。",
+      "source": "https://anatomy.ttuhscep.edu/musculoskeletal_system/axilla_tables.html",
+      "keywords": [
+        "axillary nerve",
+        "posterior circumflex humeral artery",
+        "teres minor",
+        "teres major"
+      ]
+    },
+    {
+      "id": "bicipital-fossa",
+      "system": "心血管",
+      "region": "上肢",
+      "title": "肘窝的三处定向标志",
+      "body": "在肘窝观察肱二头肌腱、肱动脉和正中神经，三者由外侧向内侧依次排列。肱动脉通常在此处分为桡、尺动脉。",
+      "question": "以肱二头肌腱为起点，向内侧先找到肱动脉还是正中神经？",
+      "answer": "先找到肱动脉，再向内侧是正中神经。",
+      "source": "https://learning.medicine.wsu.edu/wp-content/uploads/sites/4/2023/09/PDF-Lab-5.pdf",
+      "keywords": [
+        "brachial artery",
+        "biceps brachii",
+        "median nerve",
+        "radial artery",
+        "ulnar artery"
+      ]
+    },
+    {
+      "id": "radial-head-ring",
+      "system": "关节",
+      "region": "上肢",
+      "title": "桡骨环状韧带与旋转",
+      "body": "环状韧带两端附在尺骨桡切迹的前后缘，环抱桡骨头。桡尺近侧关节运动时，桡骨头可在这个骨纤维环中转动。",
+      "question": "把桡骨头限制在尺骨桡切迹旁的主要韧带是什么？",
+      "answer": "桡骨环状韧带。",
+      "source": "https://anatomy.ttuhscep.edu/musculoskeletal_system/joints_tables.html",
+      "keywords": [
+        "annular ligament",
+        "radius",
+        "ulna"
+      ]
+    },
+    {
+      "id": "carpal-tunnel",
+      "system": "神经",
+      "region": "上肢",
+      "title": "腕管内如何数出九条肌腱",
+      "body": "腕骨沟与掌侧的屈肌支持带围成腕管。其中通常有正中神经、四条指浅屈肌腱、四条指深屈肌腱及一条拇长屈肌腱。",
+      "question": "腕管内只有一条属于拇指的屈肌腱，叫什么？",
+      "answer": "拇长屈肌腱。",
+      "source": "https://anatomy.ttuhscep.edu/schemes/hand_tables.html",
+      "keywords": [
+        "median nerve",
+        "flexor digitorum superficialis",
+        "flexor digitorum profundus",
+        "flexor pollicis longus"
+      ]
+    },
+    {
+      "id": "snuffbox",
+      "system": "心血管",
+      "region": "上肢",
+      "title": "解剖学鼻烟窝在手背哪里",
+      "body": "拇指伸直时，桡侧腕背出现三角形凹窝。拇长展肌腱与拇短伸肌腱在一侧，拇长伸肌腱在另一侧。桡动脉经过窝底。",
+      "question": "在鼻烟窝底，哪条动脉从手背转向手掌深部？",
+      "answer": "桡动脉。",
+      "source": "https://anatomy.ttuhscep.edu/schemes/forearm_tables.html",
+      "keywords": [
+        "radial artery",
+        "scaphoid",
+        "extensor pollicis longus",
+        "extensor pollicis brevis",
+        "abductor pollicis longus"
+      ]
+    },
+    {
+      "id": "hip-bones",
+      "system": "骨骼",
+      "region": "盆部与会阴",
+      "title": "髋骨的三个组成部分",
+      "body": "成人每侧髋骨由髂骨、坐骨和耻骨融合而成，三者在髋臼区域会合。形状宽展的髂骨翼位于上方，坐骨结节位于后下方。",
+      "question": "髋臼所在位置汇合了哪三部分？",
+      "answer": "髂骨、坐骨、耻骨。",
+      "source": "https://anatomy.ttuhscep.edu/musculoskeletal_system/joints_lower_tables.html",
+      "keywords": [
+        "hip bone",
+        "ilium",
+        "ischium",
+        "pubis",
+        "acetabulum"
+      ]
+    },
+    {
+      "id": "trochanters",
+      "system": "骨骼",
+      "region": "下肢",
+      "title": "在股骨近端辨认大小转子",
+      "body": "股骨头朝内侧，与骨干之间以股骨颈相连。大转子向外侧突出，小转子在颈与体交界的后内侧。",
+      "question": "从股骨的前面转到后内侧，更容易看到哪个转子？",
+      "answer": "小转子。",
+      "source": "https://anatomy.ttuhscep.edu/musculoskeletal_system/thigh_tables.html",
+      "keywords": [
+        "femur",
+        "greater trochanter",
+        "lesser trochanter"
+      ]
+    },
+    {
+      "id": "hip-ligaments",
+      "system": "关节",
+      "region": "下肢",
+      "title": "髋关节囊前面的强韧带",
+      "body": "髂股韧带从髂前下棘附近走向股骨转子间线，位于髋关节前面。髋伸展时它逐渐绷紧，有助于限制过伸。",
+      "question": "从髋关节前面寻找限制髋过伸的强韧带，应选哪一条？",
+      "answer": "髂股韧带。",
+      "source": "https://anatomy.ttuhscep.edu/musculoskeletal_system/joints_lower_tables.html",
+      "keywords": [
+        "iliofemoral ligament",
+        "femur",
+        "ilium"
+      ]
+    },
+    {
+      "id": "knee-meniscus",
+      "system": "关节",
+      "region": "下肢",
+      "title": "内侧半月板与哪条副韧带相连",
+      "body": "内侧半月板近似C形，与胫侧副韧带深部相连。腓侧副韧带自股骨外上髁至腓骨头，与外侧半月板之间没有这种直接附着。",
+      "question": "从腓骨头向近侧追踪到股骨外上髁，可见哪条副韧带？",
+      "answer": "腓侧副韧带。",
+      "source": "https://anatomy.ttuhscep.edu/musculoskeletal_system/joints_lower_tables.html",
+      "keywords": [
+        "medial meniscus",
+        "lateral meniscus",
+        "tibial collateral ligament",
+        "fibular collateral ligament",
+        "fibula"
+      ]
+    },
+    {
+      "id": "knee-pcl",
+      "system": "关节",
+      "region": "下肢",
+      "title": "交叉韧带如何按胫骨端命名",
+      "body": "前、后交叉韧带按胫骨附着点的前后命名。前者向股骨外侧髁内侧面走行，后者从胫骨髁间后区走向股骨内侧髁外侧面。",
+      "question": "从胫骨髁间后区追踪韧带，到股骨内侧髁的是哪条？",
+      "answer": "后交叉韧带。",
+      "source": "https://anatomy.ttuhscep.edu/musculoskeletal_system/joints_lower_tables.html",
+      "keywords": [
+        "posterior cruciate ligament",
+        "anterior cruciate ligament",
+        "tibia",
+        "femur"
+      ]
+    },
+    {
+      "id": "talocrural",
+      "system": "关节",
+      "region": "下肢",
+      "title": "距小腿关节的踝穴",
+      "body": "胫骨远端、内踝和腓骨外踝围成踝穴，容纳距骨滑车。该关节以背屈和跖屈为主，属于距小腿关节。",
+      "question": "与胫骨远端和腓骨外踝直接相接的是距骨还是跟骨？",
+      "answer": "距骨。",
+      "source": "https://anatomy.ttuhscep.edu/musculoskeletal_system/joints_lower_tables.html",
+      "keywords": [
+        "talus",
+        "tibia",
+        "fibula",
+        "talocrural joint"
+      ]
+    },
+    {
+      "id": "ankle-ligaments",
+      "system": "关节",
+      "region": "下肢",
+      "title": "比较踝内外侧的韧带",
+      "body": "踝内侧由三角韧带加固。外侧主要有距腓前韧带、跟腓韧带和距腓后韧带，均可从外踝附近追踪。",
+      "question": "一条韧带从外踝连向跟骨，它叫什么？",
+      "answer": "跟腓韧带。",
+      "source": "https://anatomy.ttuhscep.edu/musculoskeletal_system/joints_lower_tables.html",
+      "keywords": [
+        "deltoid ligament",
+        "anterior talofibular ligament",
+        "calcaneofibular ligament",
+        "posterior talofibular ligament"
+      ]
+    },
+    {
+      "id": "knee-fossa",
+      "system": "解剖基础",
+      "region": "下肢",
+      "title": "画出腘窝的四条边",
+      "body": "膝后方的菱形腘窝，上外侧是股二头肌，上内侧是半腱肌和半膜肌，下方两边由腓肠肌的内、外侧头构成。",
+      "question": "在腘窝上外侧缘应辨认哪条肌腱？",
+      "answer": "股二头肌腱。",
+      "source": "https://anatomy.ttuhscep.edu/anatomytables/topogr_lowerlimb.html",
+      "keywords": [
+        "biceps femoris",
+        "gastrocnemius",
+        "semitendinosus",
+        "semimembranosus"
+      ]
+    },
+    {
+      "id": "femoral-triangle",
+      "system": "解剖基础",
+      "region": "下肢",
+      "title": "在三个边界内定位股三角",
+      "body": "腹股沟韧带为上界，缝匠肌构成外侧界，长收肌构成内侧界。腹股沟韧带下方，股神经位于股动脉外侧。",
+      "question": "从股动脉向外侧沿腹股沟韧带下方寻找，可见哪条主要神经？",
+      "answer": "股神经。",
+      "source": "https://anatomy.ttuhscep.edu/musculoskeletal_system/thigh_tables.html",
+      "keywords": [
+        "femoral nerve",
+        "femoral artery",
+        "sartorius",
+        "adductor longus",
+        "inguinal ligament"
+      ]
+    },
+    {
+      "id": "adductor-hiatus",
+      "system": "心血管",
+      "region": "下肢",
+      "title": "股动脉在哪里更名",
+      "body": "股动脉经收肌管向远端，在大收肌的收肌腱裂孔转至膝后，续为腘动脉。隐神经也经过收肌管，但提前离开，不穿该裂孔。",
+      "question": "在大收肌腱裂孔两端，动脉分别叫什么？",
+      "answer": "近端是股动脉，穿孔后是腘动脉。",
+      "source": "https://anatomy.ttuhscep.edu/anatomytables/topogr_lowerlimb.html",
+      "keywords": [
+        "femoral artery",
+        "popliteal artery",
+        "adductor magnus",
+        "saphenous nerve"
+      ]
+    },
+    {
+      "id": "lateral-leg",
+      "system": "神经",
+      "region": "下肢",
+      "title": "用小腿的肌间隔记神经",
+      "body": "小腿前群以踝背屈为主要动作，由腓深神经支配。外侧群的腓骨长肌和短肌主要参与足外翻，由腓浅神经支配。",
+      "question": "腓骨长肌和短肌主要归在哪个肌群，由哪条神经支配？",
+      "answer": "小腿外侧群，由腓浅神经支配。",
+      "source": "https://anatomy.ttuhscep.edu/anatomytables/topogr_lowerlimb.html",
+      "keywords": [
+        "deep fibular nerve",
+        "superficial fibular nerve",
+        "fibularis longus",
+        "fibularis brevis",
+        "tibialis anterior"
+      ]
+    },
+    {
+      "id": "tarsal-tunnel",
+      "system": "神经",
+      "region": "下肢",
+      "title": "内踝后方的踝管",
+      "body": "内踝后方，屈肌支持带覆盖深屈肌腱和胫后血管、胫神经。沿胫神经穿过这里可追踪到足底神经。",
+      "question": "在内踝后方通过踝管进入足底的是胫神经还是腓深神经？",
+      "answer": "胫神经。",
+      "source": "https://anatomy.ttuhscep.edu/schemes/leg_tables.html",
+      "keywords": [
+        "tibial nerve",
+        "posterior tibial artery",
+        "medial plantar nerve",
+        "lateral plantar nerve"
+      ]
+    },
+    {
+      "id": "scalenes",
+      "system": "解剖基础",
+      "region": "头颈",
+      "title": "前斜角肌是颈根的重要界标",
+      "body": "锁骨下动脉与臂丛根部经过前、中斜角肌之间。锁骨下静脉从前斜角肌前方经过，分辨这两条血管时可先找肌肉。",
+      "question": "锁骨下静脉是否和锁骨下动脉一起走斜角肌间隙？",
+      "answer": "静脉从前斜角肌前方经过。动脉和臂丛经过斜角肌间隙。",
+      "source": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-head-and-neck/",
+      "keywords": [
+        "anterior scalene",
+        "middle scalene",
+        "subclavian artery",
+        "subclavian vein",
+        "brachial plexus"
+      ]
+    },
+    {
+      "id": "neck-triangles",
+      "system": "解剖基础",
+      "region": "头颈",
+      "title": "胸锁乳突肌如何分隔颈侧区",
+      "body": "胸锁乳突肌的前缘、颈前正中线及下颌骨下缘围成颈前三角。其后缘、斜方肌前缘与锁骨围成颈后三角。",
+      "question": "颈前三角和颈后三角各以哪块肌的一条边缘为界？",
+      "answer": "胸锁乳突肌，前缘邻颈前三角，后缘邻颈后三角。",
+      "source": "https://anatomy.ttuhscep.edu/nervous_system/antneck_tables.html",
+      "keywords": [
+        "sternocleidomastoid",
+        "trapezius",
+        "clavicle",
+        "mandible"
+      ]
+    },
+    {
+      "id": "carotid-triangle",
+      "system": "心血管",
+      "region": "头颈",
+      "title": "定位颈总动脉分叉",
+      "body": "颈动脉三角由胸锁乳突肌前缘、二腹肌后腹和肩胛舌骨肌上腹围成。常见颈总动脉在这一区域分为颈内动脉和颈外动脉。",
+      "question": "在颈动脉三角看见颈总动脉分叉，两条分支分别叫什么？",
+      "answer": "颈内动脉和颈外动脉。",
+      "source": "https://anatomy.ttuhscep.edu/nervous_system/antneck_tables.html",
+      "keywords": [
+        "common carotid artery",
+        "internal carotid artery",
+        "external carotid artery"
+      ]
+    },
+    {
+      "id": "submandibular-triangle",
+      "system": "解剖基础",
+      "region": "头颈",
+      "title": "二腹肌怎样围出下颌下三角",
+      "body": "上界是下颌骨下缘，下方两边是二腹肌前腹和后腹。下颌下腺位于这一三角区内，紧邻下颌骨体的下方。",
+      "question": "以二腹肌前、后腹为两边，还缺哪一边可围成下颌下三角？",
+      "answer": "下颌骨下缘。",
+      "source": "https://anatomy.ttuhscep.edu/nervous_system/antneck_tables.html",
+      "keywords": [
+        "digastric",
+        "mandible",
+        "submandibular gland"
+      ]
+    },
+    {
+      "id": "carotid-sheath",
+      "system": "解剖基础",
+      "region": "头颈",
+      "title": "颈动脉鞘装着哪三类结构",
+      "body": "在颈总动脉分叉以下，鞘内有颈总动脉、颈内静脉和迷走神经。向上追踪时，鞘内的动脉续为颈内动脉。",
+      "question": "在颈部伴颈内静脉和颈总动脉同行的脑神经是哪条？",
+      "answer": "迷走神经，第X对脑神经。",
+      "source": "https://anatomy.ttuhscep.edu/nervous_system/deepneck_tables.html",
+      "keywords": [
+        "vagus nerve",
+        "internal jugular vein",
+        "common carotid artery",
+        "internal carotid artery"
+      ]
+    },
+    {
+      "id": "olfactory-bulb",
+      "system": "感觉器",
+      "region": "头颈",
+      "title": "在额叶底面定位嗅球",
+      "body": "嗅球位于额叶底面、筛板上方。来自鼻腔嗅黏膜的嗅神经纤维在嗅球内与下一组神经元联系，信号经嗅束继续向后传。",
+      "question": "筛板上面、嗅束前端的膨大是什么？",
+      "answer": "嗅球。",
+      "source": "https://nba.uth.tmc.edu/neuroscience/s2/chapter09.html",
+      "keywords": [
+        "olfactory bulb",
+        "olfactory tract",
+        "ethmoid"
+      ]
+    },
+    {
+      "id": "circle",
+      "system": "心血管",
+      "region": "头颈",
+      "title": "从脑底辨认大脑动脉环",
+      "body": "典型大脑动脉环前方借前交通动脉连接两侧大脑前动脉，后方借左右后交通动脉连通同侧颈内动脉与大脑后动脉。组成方式可有变异。",
+      "question": "把左右两条大脑前动脉连接起来的是哪条小动脉？",
+      "answer": "前交通动脉。",
+      "source": "https://nba.uth.tmc.edu/neuroanatomy/l4/Lab04p06_index.html",
+      "keywords": [
+        "anterior communicating artery",
+        "posterior communicating artery",
+        "anterior cerebral artery",
+        "internal carotid artery"
+      ]
+    },
+    {
+      "id": "cerebral-arteries",
+      "system": "心血管",
+      "region": "头颈",
+      "title": "从大脑半球表面定位供血区",
+      "body": "大脑前动脉主要供应额、顶叶内侧面，大脑中动脉主要供应半球外侧面，大脑后动脉主要供应枕叶及颞叶下内侧等区域。各区边界存在个体差异。",
+      "question": "枕叶视觉皮质的主要血供来自哪一支？",
+      "answer": "大脑后动脉。",
+      "source": "https://open.umich.edu/sites/default/files/downloads/031909.m1-cns.limbicsystem.pdf",
+      "keywords": [
+        "anterior cerebral artery",
+        "middle cerebral artery",
+        "posterior cerebral artery",
+        "occipital lobe"
+      ]
+    },
+    {
+      "id": "carotid-branches",
+      "system": "心血管",
+      "region": "头颈",
+      "title": "在颈内动脉颅内末端找两大终支",
+      "body": "颈内动脉在脑底的主要终支为大脑前动脉和大脑中动脉。前者朝向半球间裂，后者进入外侧沟方向。",
+      "question": "从颈内动脉末端追踪至大脑外侧沟，主要经过哪一支？",
+      "answer": "大脑中动脉。",
+      "source": "https://nba.uth.tmc.edu/neuroanatomy/l4/Lab04p06_index.html",
+      "keywords": [
+        "internal carotid artery",
+        "middle cerebral artery",
+        "anterior cerebral artery"
+      ]
+    },
+    {
+      "id": "corticospinal",
+      "system": "神经",
+      "region": "背部",
+      "title": "皮质脊髓束在哪里交叉",
+      "body": "来自大脑皮质的下行运动纤维经过放射冠、内囊后肢及脑干。多数皮质脊髓束纤维在延髓尾侧的锥体交叉处越到对侧，随后在脊髓外侧索下行。",
+      "question": "右侧运动皮质发出的主要皮质脊髓束纤维在哪一水平越向左侧？",
+      "answer": "延髓尾侧的锥体交叉。",
+      "source": "https://nba.uth.tmc.edu/neuroanatomy/L6/Lab06p02_index.html",
+      "keywords": [
+        "corticospinal tract",
+        "pyramid",
+        "internal capsule",
+        "medulla oblongata"
+      ]
+    },
+    {
+      "id": "dcml",
+      "system": "神经",
+      "region": "背部",
+      "title": "后索传入何时交叉",
+      "body": "躯干与四肢的精细触觉、振动觉和意识性本体感觉沿同侧脊髓后索上行。换元后的纤维在延髓交叉，组成对侧内侧丘系。",
+      "question": "来自左脚的振动觉信息，在到达延髓之前主要走哪一侧后索？",
+      "answer": "左侧后索，来自下肢的纤维进入薄束。",
+      "source": "https://nba.uth.tmc.edu/neuroscience/s2/chapter04.html",
+      "keywords": [
+        "fasciculus gracilis",
+        "fasciculus cuneatus",
+        "gracile fasciculus",
+        "cuneate fasciculus",
+        "medial lemniscus"
+      ]
+    },
+    {
+      "id": "pain-temp",
+      "system": "神经",
+      "region": "背部",
+      "title": "痛温觉在哪里越过中线",
+      "body": "躯干和四肢的痛温觉传入后先在脊髓后角换元。多数第二级纤维在附近节段经白质前连合交叉，再沿对侧前外侧系统上行。",
+      "question": "与后索通路相比，躯体痛温觉的主要上行纤维更早在哪里交叉？",
+      "answer": "脊髓内，经白质前连合交叉。",
+      "source": "https://nba.uth.tmc.edu/neuroanatomy/L3/Lab03p03_index.html",
+      "keywords": [
+        "spinothalamic tract",
+        "anterior white commissure",
+        "spinal cord"
+      ]
+    },
+    {
+      "id": "visual-chiasm",
+      "system": "神经",
+      "region": "头颈",
+      "title": "视交叉只交叉哪些纤维",
+      "body": "两眼鼻侧半视网膜发出的纤维在视交叉越向对侧。颞侧半视网膜纤维主要留在同侧，因此一侧视束传递对侧半视野的信息。",
+      "question": "左侧视束携带哪一侧半视野的信息？",
+      "answer": "右半视野，来自两眼。",
+      "source": "https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html",
+      "keywords": [
+        "optic chiasm",
+        "optic tract",
+        "optic nerve"
+      ]
+    },
+    {
+      "id": "visual-radiation",
+      "system": "神经",
+      "region": "头颈",
+      "title": "从外侧膝状体到枕叶",
+      "body": "主视觉通路沿视束到丘脑的外侧膝状体换元，再由视辐射投射至枕叶距状沟两侧的初级视觉皮质。",
+      "question": "从外侧膝状体通向枕叶的这组白质纤维叫什么？",
+      "answer": "视辐射。",
+      "source": "https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html",
+      "keywords": [
+        "lateral geniculate body",
+        "optic radiation",
+        "calcarine sulcus",
+        "occipital lobe"
+      ]
+    },
+    {
+      "id": "ventricles",
+      "system": "神经",
+      "region": "头颈",
+      "title": "脑室之间的三个通道",
+      "body": "每侧侧脑室经室间孔通向第三脑室。第三脑室经穿行于中脑的中脑水管通向第四脑室，第四脑室再经正中孔、外侧孔与蛛网膜下隙相通。",
+      "question": "哪一段脑脊液通路穿过中脑？",
+      "answer": "中脑水管，连接第三与第四脑室。",
+      "source": "https://histology.oit.duke.edu/MBS/Videos/Neuro/1-25%20Ventricles%20%2808_34%29/01_25_Ventricles-NOTES.pdf",
+      "keywords": [
+        "lateral ventricle",
+        "third ventricle",
+        "cerebral aqueduct",
+        "fourth ventricle"
+      ]
+    },
+    {
+      "id": "intercostal-bundle",
+      "system": "心血管",
+      "region": "胸部",
+      "title": "在肋沟内排列血管和神经",
+      "body": "主要肋间血管神经束沿肋骨下缘的肋沟走行，常位于肋间内肌与肋间最内肌之间。自上而下依次是静脉、动脉、神经。",
+      "question": "从肋沟内的肋间静脉向下依次会看到什么？",
+      "answer": "肋间动脉，再到肋间神经。",
+      "source": "https://anatomy.ttuhscep.edu/cardiovascular_system/thorax_wall_tables.html",
+      "keywords": [
+        "intercostal vein",
+        "intercostal artery",
+        "intercostal nerve",
+        "rib"
+      ]
+    },
+    {
+      "id": "pericardium",
+      "system": "心血管",
+      "region": "胸部",
+      "title": "从心表面向外辨认心包",
+      "body": "紧贴心表的是浆膜性心包的脏层，也称心外膜。向外依次是心包腔、浆膜性心包壁层及纤维性心包。正常心包腔含少量液体。",
+      "question": "心包腔内侧直接邻接哪一层？",
+      "answer": "浆膜性心包脏层，也就是心外膜。",
+      "source": "https://anatomy.ttuhscep.edu/cardiovascular_system/thorax_wall_tables.html",
+      "keywords": [
+        "visceral pericardium",
+        "parietal pericardium",
+        "pericardium",
+        "epicardium"
+      ]
+    },
+    {
+      "id": "costodiaphragmatic",
+      "system": "呼吸",
+      "region": "胸部",
+      "title": "肋膈隐窝怎样形成",
+      "body": "肋胸膜折转到膈胸膜时在胸腔下部形成肋膈隐窝。平静呼吸时肺下缘未完全填满此处，深吸气时可向下进入。",
+      "question": "肋膈隐窝位于哪两部分壁胸膜的转折处？",
+      "answer": "肋胸膜与膈胸膜。",
+      "source": "https://anatomy.ttuhscep.edu/cardiovascular_system/thorax_wall_tables.html",
+      "keywords": [
+        "costal pleura",
+        "diaphragmatic pleura",
+        "costodiaphragmatic recess",
+        "lung"
+      ]
+    },
+    {
+      "id": "abdominal-wall",
+      "system": "肌肉",
+      "region": "腹部",
+      "title": "辨认腹前外侧壁的三层扁肌",
+      "body": "从外侧腹壁表面向深方，三层扁肌依次为腹外斜肌、腹内斜肌和腹横肌。向前内侧，其腱膜参与形成腹直肌鞘。",
+      "question": "从腹外斜肌继续向深部追踪，先到腹内斜肌还是腹横肌？",
+      "answer": "先到腹内斜肌，再到腹横肌。",
+      "source": "https://anatomy.ttuhscep.edu/schemes/abdo_wall_ing_tables.html",
+      "keywords": [
+        "external oblique",
+        "internal oblique",
+        "transversus abdominis",
+        "rectus abdominis"
+      ]
+    },
+    {
+      "id": "inguinal-rings",
+      "system": "解剖基础",
+      "region": "腹部",
+      "title": "腹股沟管的两个口",
+      "body": "腹股沟管位于腹前外侧壁下部，走向从外上到内下。深环是腹横筋膜上的开口，浅环是腹外斜肌腱膜上的裂隙。",
+      "question": "在腹外斜肌腱膜看到的腹股沟管开口是深环还是浅环？",
+      "answer": "浅环。",
+      "source": "https://anatomy.ttuhscep.edu/schemes/abdo_wall_ing_tables.html",
+      "keywords": [
+        "inguinal canal",
+        "external oblique",
+        "transversalis fascia"
+      ]
+    },
+    {
+      "id": "inguinal-vessels",
+      "system": "解剖基础",
+      "region": "腹部",
+      "title": "腹壁下血管是腹股沟区的分界标志",
+      "body": "腹股沟深环位于腹壁下血管外侧。腹股沟三角位于其内侧，另两边为腹直肌外侧缘和腹股沟韧带。",
+      "question": "腹股沟斜疝与直疝的起始路径分居腹壁下血管哪一侧？",
+      "answer": "斜疝从其外侧的深环进入，直疝从其内侧的腹股沟三角突出。",
+      "source": "https://anatomy.ttuhscep.edu/schemes/inguinal_lecture.html",
+      "keywords": [
+        "inferior epigastric artery",
+        "inguinal ligament",
+        "rectus abdominis"
+      ]
+    },
+    {
+      "id": "inguinal-contents",
+      "system": "生殖",
+      "region": "腹部",
+      "title": "比较腹股沟管的主要通过结构",
+      "body": "男性的精索经过腹股沟管。女性的子宫圆韧带经此管趋向大阴唇。髂腹股沟神经行经管的一部分，通常从浅环穿出。",
+      "question": "女性腹股沟管内，哪条韧带从子宫走向大阴唇？",
+      "answer": "子宫圆韧带。",
+      "source": "https://anatomy.ttuhscep.edu/schemes/inguinal_lecture.html",
+      "keywords": [
+        "spermatic cord",
+        "round ligament of uterus",
+        "ilioinguinal nerve"
+      ]
+    },
+    {
+      "id": "femoral-canal",
+      "system": "解剖基础",
+      "region": "下肢",
+      "title": "股管和股环的位置",
+      "body": "腹股沟韧带下方，股管是股鞘最内侧的间隙，上口为股环。股环位于股静脉内侧，可用股静脉帮助定位。",
+      "question": "股环与股静脉相比，更靠内侧还是外侧？",
+      "answer": "内侧。",
+      "source": "https://anatomy.ttuhscep.edu/anatomytables/topogr_lowerlimb.html",
+      "keywords": [
+        "femoral vein",
+        "femoral canal",
+        "inguinal ligament"
+      ]
+    },
+    {
+      "id": "portal-triad",
+      "system": "消化",
+      "region": "腹部",
+      "title": "肝十二指肠韧带内可追踪三条管道",
+      "body": "小网膜的右侧游离缘形成肝十二指肠韧带。肝门静脉、肝固有动脉、胆总管位于其中，是进入或离开肝的三类管道。",
+      "question": "在肝十二指肠韧带内，哪一条管道输送胆汁？",
+      "answer": "胆总管。",
+      "source": "https://anatomy.ttuhscep.edu/schemes/celiac_tables.html",
+      "keywords": [
+        "hepatoduodenal ligament",
+        "common bile duct",
+        "hepatic portal vein",
+        "proper hepatic artery"
+      ]
+    },
+    {
+      "id": "lesser-sac",
+      "system": "解剖基础",
+      "region": "腹部",
+      "title": "网膜囊在哪里与其余腹膜腔相通",
+      "body": "网膜囊位于胃和小网膜后方。其右侧经网膜孔与腹膜腔其他部分相通。肝十二指肠韧带构成该孔前界。",
+      "question": "在肝十二指肠韧带后方找到的小通道叫什么？",
+      "answer": "网膜孔，通入网膜囊。",
+      "source": "https://anatomy.ttuhscep.edu/schemes/celiac_tables.html",
+      "keywords": [
+        "stomach",
+        "lesser omentum",
+        "omental foramen",
+        "hepatoduodenal ligament"
+      ]
+    },
+    {
+      "id": "colon-features",
+      "system": "消化",
+      "region": "腹部",
+      "title": "从外观辨认结肠",
+      "body": "结肠常可辨认结肠带、结肠袋和肠脂垂。沿盲肠表面的三条结肠带向下追踪，它们在阑尾根部会聚。",
+      "question": "阑尾游离端的位置有变化，可用盲肠表面哪一标志定位其根部？",
+      "answer": "三条结肠带的会聚处。",
+      "source": "https://learning.medicine.wsu.edu/wp-content/uploads/sites/4/2023/10/PDF-Lab-24.pdf",
+      "keywords": [
+        "colon",
+        "cecum",
+        "caecum",
+        "vermiform appendix"
+      ]
+    },
+    {
+      "id": "pancreas-neighbors",
+      "system": "消化",
+      "region": "腹部",
+      "title": "胰腺头尾的两个定向标志",
+      "body": "胰头位于十二指肠的C形弯内，胰体横过后腹壁、位于胃后方，胰尾朝向脾门。可由十二指肠出发沿胰腺找到脾侧。",
+      "question": "从胰头沿胰腺长轴追向胰尾，逐渐靠近哪一器官？",
+      "answer": "脾。",
+      "source": "https://anatomy.ttuhscep.edu/schemes/celiac_tables.html",
+      "keywords": [
+        "pancreas",
+        "duodenum",
+        "spleen"
+      ]
+    },
+    {
+      "id": "mesenteric-arteries",
+      "system": "心血管",
+      "region": "腹部",
+      "title": "沿三支不成对的腹主动脉分支辨认肠管血供",
+      "body": "腹腔干、肠系膜上动脉、肠系膜下动脉自上而下起于腹主动脉，分别对应前肠、中肠和后肠的主要血供。后两者的供区在结肠存在吻合。",
+      "question": "空肠的主要动脉供应起自哪一不成对分支？",
+      "answer": "肠系膜上动脉，其空肠支进入小肠系膜。",
+      "source": "https://anatomy.ttuhscep.edu/anatomytables/arteries_abdomen.html",
+      "keywords": [
+        "celiac trunk",
+        "superior mesenteric artery",
+        "inferior mesenteric artery",
+        "abdominal aorta"
+      ]
+    },
+    {
+      "id": "celiac-branches",
+      "system": "心血管",
+      "region": "腹部",
+      "title": "腹腔干的典型三大分支",
+      "body": "从腹主动脉向上腹部脏器追踪，腹腔干典型分为胃左动脉、肝总动脉和脾动脉。脾动脉向左走向脾。",
+      "question": "向右侧肝区追踪腹腔干的典型分支，会先进入哪条主要动脉？",
+      "answer": "肝总动脉。",
+      "source": "https://anatomy.ttuhscep.edu/anatomytables/arteries_abdomen.html",
+      "keywords": [
+        "celiac trunk",
+        "left gastric artery",
+        "common hepatic artery",
+        "splenic artery"
+      ]
+    },
+    {
+      "id": "renal-hilum",
+      "system": "泌尿",
+      "region": "腹部",
+      "title": "肾门从前向后怎样排列",
+      "body": "肾门位于肾内侧缘。典型情况下从前向后依次为肾静脉、肾动脉和肾盂。分支和属支可使具体标本的形态更复杂。",
+      "question": "从前方朝肾门看，通常位于肾动脉前方的是哪条血管？",
+      "answer": "肾静脉。",
+      "source": "https://mapkmc.manipal.edu/specimen/exc001/",
+      "keywords": [
+        "renal vein",
+        "renal artery",
+        "renal pelvis",
+        "kidney"
+      ]
+    },
+    {
+      "id": "uterine-ureter",
+      "system": "泌尿",
+      "region": "盆部与会阴",
+      "title": "输尿管与子宫动脉在盆内交叉",
+      "body": "女性输尿管在子宫颈外侧向前走向膀胱。子宫动脉从其上方跨过，故从上向下观察交叉点时先见动脉。",
+      "question": "在子宫颈旁，两者交叉处下方是哪条管道？",
+      "answer": "输尿管。",
+      "source": "https://anatomy.ttuhscep.edu/reproductive_system/pelvicvisc_tables.html",
+      "keywords": [
+        "uterine artery",
+        "ureter",
+        "cervix"
+      ]
+    },
+    {
+      "id": "peritoneal-pouches",
+      "system": "解剖基础",
+      "region": "盆部与会阴",
+      "title": "从矢状面辨认盆内腹膜陷凹",
+      "body": "女性盆内腹膜在膀胱与子宫之间形成膀胱子宫陷凹，在子宫与直肠之间形成直肠子宫陷凹。男性可在膀胱与直肠之间见直肠膀胱陷凹。",
+      "question": "子宫后方、直肠前方的腹膜陷凹是哪一个？",
+      "answer": "直肠子宫陷凹。",
+      "source": "https://anatomy.ttuhscep.edu/reproductive_system/pelvicvisc_tables.html",
+      "keywords": [
+        "urinary bladder",
+        "uterus",
+        "rectum",
+        "rectouterine pouch",
+        "rectovesical pouch"
+      ]
+    },
+    {
+      "id": "perineal-triangles",
+      "system": "解剖基础",
+      "region": "盆部与会阴",
+      "title": "会阴的前、后两部分",
+      "body": "在两侧坐骨结节之间作横线，可将菱形会阴分为前方的尿生殖三角和后方的肛门三角。肛管末段位于后者。",
+      "question": "划分会阴前后两个三角的假想连线，连接哪两个骨性标志？",
+      "answer": "左右坐骨结节。",
+      "source": "https://anatomy.ttuhscep.edu/anatomytables/topogr_alpha.html",
+      "keywords": [
+        "ischial tuberosity",
+        "ischium",
+        "perineum"
+      ]
+    },
+    {
+      "id": "ischioanal-fossa",
+      "system": "解剖基础",
+      "region": "盆部与会阴",
+      "title": "坐骨肛门窝的脂肪位于何处",
+      "body": "肛管两侧、盆膈下方各有一处充满脂肪的坐骨肛门窝。外侧壁邻闭孔内肌及其筋膜，内侧邻肛管、肛门外括约肌和肛提肌。",
+      "question": "辨认肛管两旁的脂肪后，要找坐骨肛门窝外侧壁，应追向哪块肌？",
+      "answer": "闭孔内肌及其筋膜。",
+      "source": "https://anatomy.ttuhscep.edu/anatomytables/topogr_alpha.html",
+      "keywords": [
+        "obturator internus",
+        "levator ani",
+        "external anal sphincter",
+        "anal canal"
+      ]
+    },
+    {
+      "id": "pudendal-canal",
+      "system": "神经",
+      "region": "盆部与会阴",
+      "title": "阴部神经如何进入会阴",
+      "body": "阴部神经与阴部内血管绕过坐骨棘附近，经坐骨小孔进入会阴，继而沿坐骨肛门窝外侧壁的阴部管前行。阴部管由闭孔内肌筋膜形成。",
+      "question": "在坐骨肛门窝外侧壁，与阴部内血管同行的神经是哪条？",
+      "answer": "阴部神经。",
+      "source": "https://anatomy.ttuhscep.edu/reproductive_system/perineum_tables.html",
+      "keywords": [
+        "pudendal nerve",
+        "internal pudendal artery",
+        "ischial spine",
+        "obturator internus"
+      ]
+    },
+    {
+      "id": "perineal-membrane",
+      "system": "解剖基础",
+      "region": "盆部与会阴",
+      "title": "会阴膜上下各在何处",
+      "body": "会阴膜张于左右坐耻骨支之间，位于尿生殖三角。会阴浅隙在膜下方，会阴深隙在膜上方。尿道穿过此膜，女性阴道也穿过。",
+      "question": "女性尿生殖三角中，除尿道以外哪一管道穿过会阴膜？",
+      "answer": "阴道。",
+      "source": "https://anatomy.ttuhscep.edu/reproductive_system/perineum_tables.html",
+      "keywords": [
+        "perineal membrane",
+        "urethra",
+        "vagina"
+      ]
+    },
+    {
+      "id": "anal-sphincters",
+      "system": "肌肉",
+      "region": "盆部与会阴",
+      "title": "内、外肛门括约肌的层次",
+      "body": "肛门内括约肌是肛管环形平滑肌层的增厚。其外侧是骨骼肌构成的肛门外括约肌，可参与随意收缩。",
+      "question": "两层括约肌中，哪一层由骨骼肌构成？",
+      "answer": "外层的肛门外括约肌。",
+      "source": "https://anatomy.ttuhscep.edu/reproductive_system/perineum_tables.html",
+      "keywords": [
+        "internal anal sphincter",
+        "external anal sphincter",
+        "anal canal"
+      ]
+    },
+    {
+      "id": "pelvic-floor",
+      "system": "肌肉",
+      "region": "盆部与会阴",
+      "title": "盆膈与直肠交界的肌袢",
+      "body": "肛提肌与尾骨肌共同构成盆膈的主要肌性部分。肛提肌中的耻骨直肠肌从两侧绕到直肠与肛管交界处后方，形成肌袢。",
+      "question": "参与维持肛直肠角的U形肌袢由哪块肌形成？",
+      "answer": "耻骨直肠肌。",
+      "source": "https://anatomy.ttuhscep.edu/schemes/rectum_tables.html",
+      "keywords": [
+        "levator ani",
+        "puborectalis",
+        "coccygeus",
+        "rectum"
+      ]
+    },
+    {
+      "id": "taste-afferents",
+      "system": "感觉器",
+      "region": "头颈",
+      "title": "从舌面追踪味觉神经",
+      "body": "舌前约三分之二的味觉主要经面神经的鼓索传入，舌后约三分之一的味觉主要经舌咽神经传入。味蕾也分布在口腔及咽喉的部分黏膜中。",
+      "question": "舌前部味觉的传入纤维，主要经面神经的哪一支？",
+      "answer": "鼓索。",
+      "source": "https://nba.uth.tmc.edu/neuroscience/s2/chapter09.html",
+      "keywords": ["tongue", "chorda tympani", "facial nerve", "glossopharyngeal nerve"]
+    },
+    {
+      "id": "pectoral-girdle-motion",
+      "system": "肌肉",
+      "region": "上肢",
+      "title": "抬高手臂时肩胛骨也会运动",
+      "body": "抬臂时，肱骨在肩关节活动，肩胛骨也相对胸壁向上旋转，使关节盂更朝向上方。前锯肌和斜方肌参与肩胛骨的上旋。",
+      "question": "上举手臂时，肩胛骨上旋会使关节盂更朝向哪个方向？",
+      "answer": "更朝向上方，配合肩关节继续抬高手臂。",
+      "source": "https://anatomy.ttuhscep.edu/anatomytables/muscles_upperlimb.html",
+      "keywords": ["scapula", "serratus anterior", "trapezius", "humerus"]
+    }
+  ]
+}

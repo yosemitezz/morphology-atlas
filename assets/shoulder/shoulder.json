@@ -1,0 +1,441 @@
+{
+  "version": 1,
+  "units": "m",
+  "side": "right",
+  "binary": "shoulder.bin.gz",
+  "decodedBytes": 573420,
+  "compressedBytes": 413351,
+  "sha256": "f3e67854aaf351f7258e8060662977cd25c6c0b75df51d7d56b611c99d3dda3a",
+  "quantizationMaxErrorMm": 0.00251,
+  "source": {
+    "atlas": "Z-Anatomy",
+    "revision": "236f3a183108bcccc1f95fda1558be19d7486d00",
+    "license": "CC BY-SA 4.0",
+    "credit": "Gauthier Kervyn and Z-Anatomy contributors; BodyParts3D; atlas-proto by pernelluvsya",
+    "url": "https://github.com/pernelluvsya/atlas-proto/tree/236f3a183108bcccc1f95fda1558be19d7486d00"
+  },
+  "parts": [
+    {
+      "id": "ZA-SkeletalSystem100-1120-0",
+      "group": "humerus",
+      "name": "Right Humerus",
+      "sourceName": "Humerus.r",
+      "bounds": [
+        [
+          -0.24882942,
+          1.08702254,
+          -0.05363081
+        ],
+        [
+          -0.14460993,
+          1.40460443,
+          -0.00125459
+        ]
+      ],
+      "vertexCount": 2290,
+      "indexCount": 12840,
+      "positions": 0,
+      "normals": 13740,
+      "indices": 20612,
+      "surfaceFaces": 46292
+    },
+    {
+      "id": "ZA-SkeletalSystem100-1118-0",
+      "group": "scapula",
+      "name": "Right Scapula",
+      "sourceName": "Scapula.r",
+      "bounds": [
+        [
+          -0.17357507,
+          1.25427485,
+          -0.11280224
+        ],
+        [
+          -0.06061143,
+          1.41784,
+          0.00125951
+        ]
+      ],
+      "vertexCount": 12746,
+      "indexCount": 75972,
+      "positions": 50572,
+      "normals": 127048,
+      "indices": 165288,
+      "surfaceFaces": 317232
+    },
+    {
+      "id": "ZA-SkeletalSystem100-1116-0",
+      "group": "clavicle",
+      "name": "Right Clavicle",
+      "sourceName": "Clavicle.r",
+      "bounds": [
+        [
+          -0.15433063,
+          1.3891145,
+          -0.05226183
+        ],
+        [
+          -0.01121452,
+          1.42521346,
+          0.05050986
+        ]
+      ],
+      "vertexCount": 829,
+      "indexCount": 4650,
+      "positions": 342556,
+      "normals": 347532,
+      "indices": 350020
+    },
+    {
+      "id": "ZA-Joints100-171-0",
+      "group": "labrum",
+      "name": "Right Glenoid labrum",
+      "sourceName": "Glenoid labrum.r",
+      "bounds": [
+        [
+          -0.1585727,
+          1.35998833,
+          -0.04850361
+        ],
+        [
+          -0.1395351,
+          1.39577746,
+          -0.02328401
+        ]
+      ],
+      "vertexCount": 424,
+      "indexCount": 2544,
+      "positions": 359320,
+      "normals": 361864,
+      "indices": 363136
+    },
+    {
+      "id": "ZA-MuscularSystem100-437-0",
+      "group": "supraspinatus",
+      "name": "Right Supraspinatus muscle",
+      "sourceName": "Supraspinatus muscle.r",
+      "bounds": [
+        [
+          -0.19478793,
+          1.37852263,
+          -0.09588165
+        ],
+        [
+          -0.06973345,
+          1.41128707,
+          -0.01110247
+        ]
+      ],
+      "vertexCount": 717,
+      "indexCount": 4290,
+      "positions": 368224,
+      "normals": 372528,
+      "indices": 374680
+    },
+    {
+      "id": "ZA-MuscularSystem100-439-0",
+      "group": "infraspinatus",
+      "name": "Right Infraspinatus muscle",
+      "sourceName": "Infraspinatus muscle.r",
+      "bounds": [
+        [
+          -0.19554918,
+          1.28593051,
+          -0.1170481
+        ],
+        [
+          -0.06298727,
+          1.39949429,
+          -0.02525366
+        ]
+      ],
+      "vertexCount": 1624,
+      "indexCount": 9498,
+      "positions": 383260,
+      "normals": 393004,
+      "indices": 397876
+    },
+    {
+      "id": "ZA-MuscularSystem100-438-0",
+      "group": "teresMinor",
+      "name": "Right Teres minor muscle",
+      "sourceName": "Teres minor muscle.r",
+      "bounds": [
+        [
+          -0.19722734,
+          1.2947154,
+          -0.09728482
+        ],
+        [
+          -0.10110706,
+          1.38421786,
+          -0.02140537
+        ]
+      ],
+      "vertexCount": 763,
+      "indexCount": 4566,
+      "positions": 416872,
+      "normals": 421452,
+      "indices": 423744
+    },
+    {
+      "id": "ZA-MuscularSystem100-436-0",
+      "group": "subscapularis",
+      "name": "Right Subscapularis muscle",
+      "sourceName": "Subscapularis muscle.r",
+      "bounds": [
+        [
+          -0.17015599,
+          1.27751029,
+          -0.10633122
+        ],
+        [
+          -0.06513461,
+          1.39208448,
+          -0.00136584
+        ]
+      ],
+      "vertexCount": 1471,
+      "indexCount": 8862,
+      "positions": 432876,
+      "normals": 441704,
+      "indices": 446120
+    },
+    {
+      "id": "ZA-MuscularSystem100-429-0",
+      "group": "deltoid",
+      "name": "Right Acromial part of deltoid muscle",
+      "sourceName": "Acromial part of deltoid muscle.r",
+      "bounds": [
+        [
+          -0.23491439,
+          1.2686069,
+          -0.06286378
+        ],
+        [
+          -0.15944296,
+          1.41621172,
+          0.00053058
+        ]
+      ],
+      "vertexCount": 1515,
+      "indexCount": 8892,
+      "positions": 463844,
+      "normals": 472936,
+      "indices": 477484
+    },
+    {
+      "id": "ZA-MuscularSystem100-430-0",
+      "group": "deltoid",
+      "name": "Right Clavicular part of deltoid muscle",
+      "sourceName": "Clavicular part of deltoid muscle.r",
+      "bounds": [
+        [
+          -0.21047214,
+          1.26823795,
+          -0.03444031
+        ],
+        [
+          -0.08445767,
+          1.42370737,
+          0.02037519
+        ]
+      ],
+      "vertexCount": 1472,
+      "indexCount": 8706,
+      "positions": 495268,
+      "normals": 504100,
+      "indices": 508516
+    },
+    {
+      "id": "ZA-MuscularSystem100-431-0",
+      "group": "deltoid",
+      "name": "Right Scapular spinal part of deltoid muscle",
+      "sourceName": "Scapular spinal part of deltoid muscle.r",
+      "bounds": [
+        [
+          -0.22707178,
+          1.25076187,
+          -0.1030785
+        ],
+        [
+          -0.0903028,
+          1.40720081,
+          -0.02301374
+        ]
+      ],
+      "vertexCount": 2358,
+      "indexCount": 13134,
+      "positions": 525928,
+      "normals": 540076,
+      "indices": 547152
+    }
+  ],
+  "landmarks": {
+    "head": [
+      -0.15463967,
+      1.39691536,
+      -0.01694291
+    ],
+    "glenoid": [
+      -0.14541237,
+      1.37570449,
+      -0.03707223
+    ],
+    "labrum": [
+      -0.15000778,
+      1.36546532,
+      -0.03115316
+    ],
+    "shaft": [
+      -0.19034226,
+      1.31847215,
+      -0.01580569
+    ],
+    "scapula": [
+      -0.11827131,
+      1.31496056,
+      -0.07089308
+    ],
+    "clavicle": [
+      -0.0942363,
+      1.40796181,
+      0.00435359
+    ],
+    "deltoid": [
+      -0.21447741,
+      1.34498894,
+      -0.00343654
+    ],
+    "supraspinatus": [
+      -0.11718751,
+      1.39309839,
+      -0.07889643
+    ],
+    "infraspinatus": [
+      -0.10521111,
+      1.34221617,
+      -0.11013554
+    ],
+    "subscapularis": [
+      -0.11171035,
+      1.34681412,
+      -0.06158774
+    ],
+    "teresMinor": [
+      -0.14233374,
+      1.32809611,
+      -0.08419579
+    ],
+    "humerus": [
+      -0.19034226,
+      1.31847215,
+      -0.01580569
+    ]
+  },
+  "anchorFaces": {
+    "head": {
+      "id": "ZA-SkeletalSystem100-1120-0",
+      "face": 202,
+      "view": "head"
+    },
+    "glenoid": {
+      "id": "ZA-SkeletalSystem100-1118-0",
+      "face": 270,
+      "view": "glenoid"
+    },
+    "labrum": {
+      "id": "ZA-Joints100-171-0",
+      "face": 443,
+      "view": "glenoid"
+    },
+    "shaft": {
+      "id": "ZA-SkeletalSystem100-1120-0",
+      "face": 2490,
+      "view": "overview"
+    },
+    "scapula": {
+      "id": "ZA-SkeletalSystem100-1118-0",
+      "face": 9140,
+      "view": "overview"
+    },
+    "clavicle": {
+      "id": "ZA-SkeletalSystem100-1116-0",
+      "face": 978,
+      "view": "overview"
+    },
+    "deltoid": {
+      "id": "ZA-MuscularSystem100-429-0",
+      "face": 2171,
+      "view": "overview"
+    },
+    "supraspinatus": {
+      "id": "ZA-MuscularSystem100-437-0",
+      "face": 99,
+      "view": "superior"
+    },
+    "infraspinatus": {
+      "id": "ZA-MuscularSystem100-439-0",
+      "face": 742,
+      "view": "cuff"
+    },
+    "subscapularis": {
+      "id": "ZA-MuscularSystem100-436-0",
+      "face": 2118,
+      "view": "anterior"
+    },
+    "teresMinor": {
+      "id": "ZA-MuscularSystem100-438-0",
+      "face": 372,
+      "view": "cuff"
+    },
+    "humerus": {
+      "id": "ZA-SkeletalSystem100-1120-0",
+      "face": 2490,
+      "view": "overview"
+    }
+  },
+  "views": {
+    "overview": [
+      -0.62882815,
+      0.22866478,
+      0.74316054
+    ],
+    "head": [
+      0.27855526,
+      0.61680093,
+      0.73618176
+    ],
+    "glenoid": [
+      -0.8397873,
+      0.22234436,
+      0.49529817
+    ],
+    "cuff": [
+      -0.33949114,
+      0.1497755,
+      -0.92860813
+    ],
+    "anterior": [
+      -0.18009908,
+      0.16008807,
+      0.97053394
+    ],
+    "superior": [
+      -0.30135918,
+      0.91412285,
+      -0.27122326
+    ]
+  },
+  "jointCenter": [
+    -0.15705336,
+    1.37913448,
+    -0.03122507
+  ],
+  "surfaceCheck": {
+    "headFaces": 321,
+    "glenoidFaces": 634,
+    "humeralRadiusMm": 22.698,
+    "humeralRadialSDmm": 0.539
+  }
+}

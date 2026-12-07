@@ -1,0 +1,35 @@
+.jointPins{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.jointPins .jointPin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:26px;height:26px;border:0;padding:0;border-radius:50%;background:transparent;color:#355b76;pointer-events:auto;touch-action:manipulation}
+.jointPins .jointPin::before{content:"";width:6px;height:6px;box-sizing:content-box;border:1.5px solid #376b91;border-radius:50%;background:#ffffffdc;box-shadow:0 0 0 1px #ffffffb3}
+.jointPins .jointPin span{display:none;pointer-events:none;position:absolute;left:calc(50% + 26px);top:50%;transform:translateY(-50%);font:500 11px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color:#36536c;background:#f5f8fbec;padding:2px 6px;white-space:nowrap;border-radius:3px;text-shadow:none}
+.jointPins .jointPin span::before{content:"";position:absolute;right:100%;top:50%;border-top:1px solid #7892a6;width:20px}
+.jointPins .captionLeft span{right:calc(50% + 26px);left:auto}.jointPins .captionLeft span::before{left:100%;right:auto}
+.jointPins .jointPin.showCaption span,.jointPins .jointPin:focus-visible span,.jointPins .jointPin:hover span{display:block}
+.jointPins .jointPin:focus-visible,.jointPins .jointPin:hover{z-index:3;background:#ffffffbd}
+.jointPins .jointPin:focus-visible{outline:2px solid #2875b0;outline-offset:1px}
+.jointPins .jointPin:hover::before,.jointPins .jointPin:focus-visible::before{background:#2974a7;border-color:#fff;box-shadow:0 0 0 1px #2974a7}
+.jointPins .cranialPin{width:17px;height:17px}
+.jointPins .cranialPin::before{display:none}
+.jointPins .cranialPin:hover,.jointPins .cranialPin:focus-visible{background:transparent;outline:0}
+.jointPins .cranialPin:focus-visible span,.jointPins .cranialPin:hover span{background:#fff;box-shadow:0 0 0 1px #a3bdce}
+.jointPins:has(.cranialPin:is(:hover,:focus-visible)) .jointHeadGroup:not(:focus-within){visibility:hidden}
+.jointHeadGroup{position:absolute;z-index:2;pointer-events:auto}
+.jointHeadGroup::before{content:"";position:absolute;top:11px;right:100%;width:13px;border-top:1px solid #8298aa}
+.jointHeadGroup.toLeft{transform:translateX(-100%)}.jointHeadGroup.toLeft::before{left:100%;right:auto}
+.jointHeadGroup .jointHeadSwitch{display:flex;align-items:center;gap:6px;min-height:24px;padding:2px 7px;border:1px solid #c2d0db;border-radius:5px;background:#f9fbfcf5;color:#36536c;font:500 11px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+.jointHeadSwitch::after{content:"";width:5px;height:5px;border:solid #52718b;border-width:0 1px 1px 0;transform:translateY(-1px) rotate(45deg)}
+.jointHeadSwitch[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+.jointHeadMenu{position:absolute;top:calc(100% + 4px);left:0;min-width:102px;padding:3px;background:white;border:1px solid #c8d4df;border-radius:6px;box-shadow:0 3px 9px #29445b19}
+.jointHeadGroup.toLeft .jointHeadMenu{right:0;left:auto}
+.jointHeadMenu button{display:block;width:100%;padding:5px 8px;border:0;border-radius:4px;background:transparent;color:#33536c;text-align:left;white-space:nowrap;font:500 12px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+.jointHeadMenu button:hover,.jointHeadMenu button:focus-visible{background:#e6eff6}
+.jointMapBar{position:absolute;top:13px;left:16px;z-index:3;display:flex;gap:5px}
+.jointMapBar button{color:#3b566f;background:#fbfcfded;border:1px solid #bdcbd6;border-radius:6px;padding:5px 9px;font-size:12px;line-height:1.45}
+.jointMapBar .jointToggle::before{display:inline-block;content:"";width:7px;height:7px;border:1.5px solid currentColor;border-radius:50%;margin:0 7px 1px 0}
+.jointMapBar .jointToggle[aria-pressed=true]::before{border-color:#376b91;background:#eef6fb}
+.jointMapBar button:hover{color:#173d5b;background:#fff}.jointMapBar .jointInspect{display:none}
+.jointPins[hidden],.jointMapBar[hidden],.jointMapBar button[hidden],.jointPins button[hidden],.jointHeadGroup[hidden],.jointHeadMenu[hidden]{display:none!important}
+@media(max-width:800px){
+  .jointMapBar{left:10px;top:8px}.jointMapBar button{font-size:11px}.jointMapBar .jointInspect{display:inline-block}
+  .jointHeadGroup .jointHeadSwitch{min-height:27px}.jointHeadMenu button{min-height:32px}
+}
